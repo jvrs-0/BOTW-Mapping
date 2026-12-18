@@ -31,7 +31,7 @@
     gBtn.type = 'button';
     gBtn.className = 'lg-btn';
     gBtn.dataset.group = '任务';
-    gBtn.title = (global.I18N && global.I18N.getLang() === 'en') ? 'Toggle all quests' : '一键勾选 / 取消本组全部任务分类';
+    gBtn.title = (global.I18N && global.I18N.getLang() === 'en') ? __L('Toggle all quests') : '一键勾选 / 取消本组全部任务分类';
     g.appendChild(gLabel); g.appendChild(gBtn);
     grp.appendChild(g);
     var lrows = document.createElement('div');
@@ -49,7 +49,7 @@
         '<img class="lg-ic" src="' + D.CAT_ICON[cat] + '" alt="" loading="lazy">' +
         '<span class="lname">' + cname + '</span>' +
         '<span class="lprog" id="qprog_' + cat + '">' + done + '/' + total + '</span>';
-      row.title = (global.I18N && global.I18N.getLang() === 'en') ? ('Click row to toggle (' + cname + ')') : '点击整行切换显示 / 隐藏';
+      row.title = (global.I18N && global.I18N.getLang() === 'en') ? (__L('Click row to toggle (') + cname + ')') : '点击整行切换显示 / 隐藏';
       if (cat === 'dlc') {
         var g1 = 0, g2 = 0, gc = 0;
         D.QUESTS.forEach(function (q) { if (q.dlc === '1') g1++; else if (q.dlc === '2') g2++; else if (q.dlc) gc++; });
@@ -81,12 +81,12 @@
       global.I18N.onChange(function () {
         var gEl = grp.querySelector('.lg span');
         if (gEl) gEl.textContent = global.I18N.t('group.任务', '任务');
-        gBtn.title = (global.I18N.getLang() === 'en') ? 'Toggle all quests' : '一键勾选 / 取消本组全部任务分类';
+        gBtn.title = (global.I18N.getLang() === 'en') ? __L('Toggle all quests') : '一键勾选 / 取消本组全部任务分类';
         grp.querySelectorAll('.lrow[data-qcat]').forEach(function (r) {
           var cat = r.dataset.qcat;
           var ln = r.querySelector('.lname');
           if (ln) ln.textContent = D.catName(cat);
-          r.title = (global.I18N.getLang() === 'en') ? ('Click row to toggle (' + D.catName(cat) + ')') : '点击整行切换显示 / 隐藏';
+          r.title = (global.I18N.getLang() === 'en') ? (__L('Click row to toggle (') + D.catName(cat) + ')') : '点击整行切换显示 / 隐藏';
         });
       });
     }

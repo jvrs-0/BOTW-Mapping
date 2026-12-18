@@ -312,7 +312,7 @@
      空 / 缺失 → 显示「无」（tk-dash 样式） */
   function linkList(arr, tip) {
     var isEn = (global.I18N && global.I18N.getLang() === 'en');
-    var noneText = isEn ? 'None' : '无';
+    var noneText = isEn ? __L('None') : '无';
     if (!arr || !arr.length) return '<span class="tk-dash">' + noneText + '</span>';
     var sep = isEn ? ', ' : '、';
     return arr.map(function (r) {
@@ -401,17 +401,17 @@
     h += '<span class="tk-chip ' + chipCls + '">' + catDisplay + '</span>';
     /* DLC 徽章（全站统一橙色；DLC1/DLC2 靠文字区分，联动保留青绿） */
     var dlg = D.dlcBadgeOf(q);
-    var dlgText = dlg === '联动' ? (isEn ? 'Collab' : '联动') : dlg;
+    var dlgText = dlg === '联动' ? (isEn ? __L('Collab') : '联动') : dlg;
     if (dlg === 'DLC1' || dlg === 'DLC2') h += '<span class="q-badge-hard" style="background:rgba(249,115,22,.16);border-color:#f97316;color:#fb923c">' + dlg + '</span>';
     else if (dlg === '联动') h += '<span class="q-badge-hard" style="background:rgba(126,200,169,.16);border-color:#4e9c7c;color:#7ec8a9">' + dlgText + '</span>';
     var doneTickTitle = src === 'save'
-      ? (isEn ? 'Completed (from save)' : '已完成（来自存档）')
-      : (isEn ? 'Completed (manual)' : '已完成（手动标记）');
+      ? (isEn ? __L('Completed (from save)') : '已完成（来自存档）')
+      : (isEn ? __L('Completed (manual)') : '已完成（手动标记）');
     if (done) h += '<span class="tk-done-tick" title="' + doneTickTitle + '">✓</span>';
     h += '<span class="tk-grip-acts">' +
       '<button type="button" class="tk-icon-btn tk-nav" id="qPrev" title="' + (global.I18N ? global.I18N.t('card.prev', '上一个') : '上一个任务') + '">‹</button>' +
       '<button type="button" class="tk-icon-btn tk-nav" id="qNext" title="' + (global.I18N ? global.I18N.t('card.next', '下一个') : '下一个任务') + '">›</button>' +
-      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="qMobExpand" title="' + (isEn ? 'Expand / Collapse' : '展开 / 收起') + '">⤢</button>' +
+      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="qMobExpand" title="' + (isEn ? __L('Expand / Collapse') : '展开 / 收起') + '">⤢</button>' +
       '<button type="button" class="tk-close" id="qcardClose" title="' + (global.I18N ? global.I18N.t('side.close', '关闭') : '关闭') + '">×</button></span>';
     h += '</div><div class="mob-scroll">';
 
@@ -420,7 +420,7 @@
 
     /* 标题行：#N 编号徽章 + 任务名 + 复制（对齐 TOTKmap） */
     h += '<div class="tk-title-row">' +
-      '<span class="tk-no-badge" title="' + (isEn ? 'Quest #' + seq : ('本档第 ' + seq + ' 个任务')) + '">#' + seq + '</span>' +
+      '<span class="tk-no-badge" title="' + (isEn ? __L('Quest #') + seq : ('本档第 ' + seq + ' 个任务')) + '">#' + seq + '</span>' +
       '<h3 class="tk-name">' + esc(mainTitle) + '</h3>' +
       '<button type="button" class="tk-copy" id="qCopy" title="' + (global.I18N ? global.I18N.t('card.copy.title', '复制任务名') : '复制任务名') + '">' + (global.I18N ? global.I18N.t('card.copy', '[复制]') : '[复制]') + '</button></div>';
     if (subTitle && subTitle !== mainTitle) {
@@ -439,7 +439,7 @@
       var placeName = isEn
         ? ((place.mk && place.mk.en) ? place.mk.en : translateLocation(place.name))
         : place.name;
-      var placeTip = place.mk ? (isEn ? 'Click to locate and open shrine' : '点击定位并打开该神庙') : (isEn ? 'Click to locate' : '点击定位到该地点');
+      var placeTip = place.mk ? (isEn ? __L('Click to locate and open shrine') : '点击定位并打开该神庙') : (isEn ? __L('Click to locate') : '点击定位到该地点');
       h += '<div class="tk-mrow"><span class="tk-mk">' + tPos + '</span><span class="co-link" data-q-locate="1" title="' + placeTip + '">' + esc(placeName) + '</span></div>';
     }
     h += '</div>';
@@ -447,7 +447,7 @@
     /* 方案 A（2026-12-10）：神庙已通关但神庙挑战存档 flag 未点亮（BOTW 允许不对话 NPC 直接开庙）→ 卡片显式提示 */
     if (q.cat === 'shrine' && !done && shrineMk && map && map._mkDone && map._mkDone(shrineMk)) {
       var shrineTip = isEn
-        ? 'The shrine is already cleared, but the Shrine Quest is not yet completed in-game. Talk to the quest NPC to complete it in your Adventure Log, or mark it done manually below.'
+        ? __L('The shrine is already cleared, but the Shrine Quest is not yet completed in-game. Talk to the quest NPC to complete it in your Adventure Log, or mark it done manually below.')
         : '对应神庙已通关，但游戏内尚未点亮该神庙挑战（未与接取 NPC 对话）；回 NPC 处对话即可在游戏内完成，或直接点下方手动标记隐藏。';
       h += '<div style="margin:6px 0 8px;padding:6px 8px;border-radius:6px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.42);color:#fbbf24;font-size:12px;line-height:1.45;">💡 ' + esc(shrineTip) + '</div>';
     }
@@ -458,8 +458,8 @@
     if (hasReqs || hasUnlocks) {
       var tReqs = global.I18N ? global.I18N.t('quest.reqs', '前置') : '前置';
       var tUnlocks = global.I18N ? global.I18N.t('quest.unlocks', '解锁') : '解锁';
-      var reqTip = isEn ? 'Click to view prerequisite quest' : '点击查看前置任务';
-      var unlTip = isEn ? 'Click to view follow-up quest' : '点击查看后续任务';
+      var reqTip = isEn ? __L('Click to view prerequisite quest') : '点击查看前置任务';
+      var unlTip = isEn ? __L('Click to view follow-up quest') : '点击查看后续任务';
       if (hasReqs) {
         h += '<div class="tk-kv tk-kv-div"><span class="tk-k">' + tReqs + '</span><span class="tk-v">' +
           linkList(q.reqs, reqTip) + '</span></div>';
@@ -476,13 +476,14 @@
     var tNote = global.I18N ? global.I18N.t('quest.note', '注意') : '注意';
     var tReward = global.I18N ? global.I18N.t('quest.reward', '奖励') : '奖励';
     var qEn = (window.BOTW_QUESTS_EN && window.BOTW_QUESTS_EN[q.key]) || {};
-    var descText = isEn ? (qEn.desc || q.desc_en || q.desc) : q.desc;
-    var noteText = isEn ? (qEn.note || q.note_en || q.note) : q.note;
+    var qId = (global.I18N && global.I18N.getUiLang && global.I18N.getUiLang() === 'id' && window.BOTW_QUESTS_ID && window.BOTW_QUESTS_ID[q.key]) || {};
+    var descText = isEn ? (qId.desc || qEn.desc || q.desc_en || q.desc) : q.desc;
+    var noteText = isEn ? (qId.note || qEn.note || q.note_en || q.note) : q.note;
     var tips = '';
     if (descText) tips += '<div class="tk-sec-b">' + esc(descText).replace(/\n/g, '<br>') + '</div>';
     if (q.npc) {
       var npcText = (isEn && NPC_EN[q.npc]) ? NPC_EN[q.npc] : q.npc;
-      tips += '<div class="tk-kv"><span class="tk-k">' + tStart + '</span><span class="tk-v">' + (isEn ? 'Talk to ' : '对话') + esc(npcText) + '</span></div>';
+      tips += '<div class="tk-kv"><span class="tk-k">' + tStart + '</span><span class="tk-v">' + (isEn ? __L('Talk to ') : '对话') + esc(npcText) + '</span></div>';
     }
     if (noteText) tips += '<div class="tk-kv"><span class="tk-k">' + tNote + '</span><span class="tk-v">' + esc(noteText).replace(/\n/g, '<br>') + '</span></div>';
     if (q.reward) {
@@ -529,12 +530,12 @@
       var fpts = flowList.map(function (f, i) {
         var typeLabel = isEn ? (TYPE_EN[f.type] || f.type) : typeCn(f.type);
         var label = isEn ? translateFlowNote(f.note, f.type) : (f.note || typeLabel);
-        var tipText = typeLabel + (isEn ? ' · Click to locate' : ' · 点击定位');
+        var tipText = typeLabel + (isEn ? __L(' · Click to locate') : ' · 点击定位');
         return '<span class="fp fp-t-' + f.type + '" data-q-pt="' + i + '" title="' + tipText + '">' +
           '<span class="num">' + (QNUM[i] || (i + 1)) + '</span><span class="txt">' + esc(label) + '</span></span>';
       }).join('');
       var tFlowPts = global.I18N ? global.I18N.t('quest.flowPts', '流程地点') : '流程地点';
-      var spotsUnit = isEn ? ' spots' : ' 处';
+      var spotsUnit = isEn ? __L(' spots') : ' 处';
       h += '<div class="tk-sec"><div class="tk-sec-t">' + tFlowPts + '<span class="tk-src">' + flowList.length + spotsUnit + '</span></div><div class="flow-pts">' + fpts + '</div></div>';
     }
 
@@ -662,8 +663,8 @@
       if (typeof UI !== 'undefined' && UI.toast) {
         var toastTitle = isEn ? (q.en || q.name) : q.name;
         UI.toast(st.done
-          ? (st.src === 'save' ? (isEn ? 'Completed (from save)' : '已完成（来自存档）') : (isEn ? 'Marked complete: ' + toastTitle : '已标记完成：' + q.name))
-          : (isEn ? 'Marked incomplete: ' + toastTitle : '已取消完成：' + q.name));
+          ? (st.src === 'save' ? (isEn ? __L('Completed (from save)') : '已完成（来自存档）') : (isEn ? __L('Marked complete: ') + toastTitle : '已标记完成：' + q.name))
+          : (isEn ? __L('Marked incomplete: ') + toastTitle : '已取消完成：' + q.name));
       }
     });
     /* 关闭 */
@@ -679,7 +680,7 @@
       var copyText = isEn ? (q.en || q.name) : q.name;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(copyText).catch(function () {});
-        if (typeof UI !== 'undefined' && UI.toast) UI.toast((isEn ? 'Copied: ' : '已复制：') + copyText);
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast((isEn ? __L('Copied: ') : '已复制：') + copyText);
       }
     });
     /* 上一个 / 下一个（本档内按 no 排序后 ±1，同 TOTKmap 任务卡） */
@@ -688,7 +689,7 @@
       if (i < 0) return;
       var j = i + delta;
       if (j < 0 || j >= seqList.length) {
-        if (typeof UI !== 'undefined' && UI.toast) UI.toast(delta < 0 ? (isEn ? 'First quest in group' : '已是本档第一个任务') : (isEn ? 'Last quest in group' : '已是本档最后一个任务'));
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast(delta < 0 ? (isEn ? __L('First quest in group') : '已是本档第一个任务') : (isEn ? __L('Last quest in group') : '已是本档最后一个任务'));
         return;
       }
       openCard(seqList[j]);
