@@ -43,7 +43,7 @@
   const FLAGS_BASE = { weapons: 'FLAGS_WEAPON', bows: 'FLAGS_BOW', shields: 'FLAGS_SHIELD' };
   const FLAGSV_BASE = { weapons: 'FLAGSV_WEAPON', bows: 'FLAGSV_BOW', shields: 'FLAGSV_SHIELD' };
   const EQUIP_CATS = ['weapons', 'bows', 'shields'];
-  const HIDDEN_MODS = new Set([0x1f, 0x3d, 0x20]); // 10发散射/10连狙击/未知 0x20，不进普通下拉
+  const HIDDEN_MODS = new Set([0x1f, 0x3d, 0x20]); // 10发散射/10连狙击/未知 0x20, 不进普通下拉
 
   function isArrow(id) {
     return /Arrow/.test(id) && id.indexOf('Weapon_Bow_') !== 0;
@@ -185,7 +185,7 @@
 
     static staminaLabel(bits) {
       for (var i = 0; i < STAMINA_PRESETS.length; i++) if (STAMINA_PRESETS[i].bits === bits) return STAMINA_PRESETS[i].label;
-      return '自定义';
+      return 'Kustom';
     }
 
     /* ===== 克洛格果实（背包持有，不是收集计数） ===== */
@@ -314,7 +314,7 @@
           return { name: MODIFIERS[i].name, enhanced: enhanced, base: base, value: flags };
         }
       }
-      return { name: '特殊属性 0x' + flags.toString(16), enhanced: enhanced, base: base, value: flags };
+      return { name: 'Atribut khusus 0x' + flags.toString(16), enhanced: enhanced, base: base, value: flags };
     }
 
     // 该分类可用的常规修饰（隐藏 0x1F/0x3D/0x20 特殊组合）
@@ -339,8 +339,8 @@
     static modifierDefaultValue(flags) {
       var base = (flags >>> 0) & 0x7fffffff;
       if (base === 0x1 || base === 0x2 || base === 0x100) return 10;
-      if (base === 0x8) return 0x6db;   // 远投：样例里的常见值
-      if (base === 0x40) return 0x497;  // 速射：样例里的常见值
+      if (base === 0x8) return 0x6db;   // 远投: 样例里的常见值
+      if (base === 0x40) return 0x497;  // 速射: 样例里的常见值
       return 0;
     }
 

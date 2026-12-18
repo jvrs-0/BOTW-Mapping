@@ -58,7 +58,7 @@
   function formatTime(ms) {
     if (!ms) return '—';
     try {
-      return new Date(ms).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      return new Date(ms).toLocaleString('id-ID', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
     } catch (e) { return '—'; }
   }
   function slotFromPath(path) {
@@ -104,12 +104,12 @@
   }
 
   /* ================= 改动明细 ================= */
-  function fmtRupee(n) { return Number(n || 0).toLocaleString('zh-CN'); }
+  function fmtRupee(n) { return Number(n || 0).toLocaleString('id-ID'); }
   function posText(p) { return p.x.toFixed(2) + ' / ' + p.y.toFixed(2) + ' / ' + p.z.toFixed(2); }
   function qtyGroup(it) {
-    if (it.cat === 'food') return '料理和药物';
-    if (it.cat === 'ammo') return '箭矢';
-    return '材料和道具';
+    if (it.cat === 'food') return 'Masakan & Obat';
+    if (it.cat === 'ammo') return 'Panah';
+    return 'Bahan & Item';
   }
 
   // 结构化改动清单（原始档 vs 当前档）；面板与导出摘要共用这一个数据源
@@ -121,21 +121,21 @@
     if (origSave.getRupees() !== save.getRupees()) {
       var ru = origSave.getRupees();
       out.push({
-        g: '基础数值', n: '卢比', from: fmtRupee(ru), to: fmtRupee(save.getRupees()),
+        g: 'Nilai Dasar', n: 'Rupee', from: fmtRupee(ru), to: fmtRupee(save.getRupees()),
         undo: function () { save.setRupees(ru); }
       });
     }
     if (origSave.getHearts() !== save.getHearts()) {
       var he = origSave.getHearts();
       out.push({
-        g: '基础数值', n: '生命上限', from: he + ' 心', to: save.getHearts() + ' 心',
+        g: 'Nilai Dasar', n: 'Batas Hati', from: he + ' hati', to: save.getHearts() + ' hati',
         undo: function () { save.setHearts(he); }
       });
     }
     if (origSave.getStaminaBits() !== save.getStaminaBits()) {
       var st = origSave.getStaminaBits();
       out.push({
-        g: '基础数值', n: '精力上限',
+        g: 'Nilai Dasar', n: 'Batas Stamina',
         from: BotWSave.staminaLabel(st), to: BotWSave.staminaLabel(save.getStaminaBits()),
         undo: function () { save.setStaminaBits(st); }
       });
@@ -145,14 +145,14 @@
       var o = origIndex[it.gi];
       var name = save.nameOf(it.id);
       // 克洛格特例新增的物品没有「原值」，不给撤销按钮
-      if (!o) { out.push({ g: qtyGroup(it), n: name, from: '—', to: '新增 ' + it.qty }); return; }
+      if (!o) { out.push({ g: qtyGroup(it), n: name, from: '—', to: 'Baru ' + it.qty }); return; }
 
       if (o.qty !== it.qty) {
         var oq = o.qty;
         var undoQty = function () { save.setQuantity(it.gi, oq); it.qty = oq; };
         if (it.cat === 'weapons' || it.cat === 'bows' || it.cat === 'shields') {
           out.push({
-            g: '装备强化', n: name + ' 耐久',
+            g: 'Penguatan Perlengkapan', n: name + ' Ketahanan',
             from: BotWSave.durabilityToPercent(oq) + '%',
             to: BotWSave.durabilityToPercent(it.qty) + '%',
             undo: undoQty
@@ -170,14 +170,14 @@
         };
         if (o.flags !== it.flags) {
           out.push({
-            g: '装备强化', n: name + ' 附加属性',
+            g: 'Penguatan Perlengkapan', n: name + ' Atribut Tambahan',
             from: BotWSave.modifierInfo(of).name,
             to: BotWSave.modifierInfo(it.flags).name,
             undo: undoMod
           });
         } else {
           out.push({
-            g: '装备强化', n: name + ' 属性值',
+            g: 'Penguatan Perlengkapan', n: name + ' Nilai Atribut',
             from: String(ov), to: String(it.flagsV),
             undo: undoMod
           });
@@ -189,7 +189,7 @@
     if (op && np && (op.x !== np.x || op.y !== np.y || op.z !== np.z)) {
       var ox = op.x, oy = op.y, oz = op.z;
       out.push({
-        g: '坐标瞬移', n: '坐标', from: posText(op), to: posText(np),
+        g: 'Teleportasi Koordinat', n: 'Koordinat', from: posText(op), to: posText(np),
         undo: function () {
           save.setPosition(ox, oy, oz);
           save.setMap(origSave.getMap(), origSave.getMapType());
@@ -201,7 +201,7 @@
     if (origSave.getMap() !== save.getMap() || origSave.getMapType() !== save.getMapType()) {
       var om = origSave.getMap(), ot = origSave.getMapType();
       out.push({
-        g: '坐标瞬移', n: '地图格', from: om || '—', to: save.getMap() || '—',
+        g: 'Teleportasi Koordinat', n: 'Kotak Peta', from: om || '—', to: save.getMap() || '—',
         undo: function () { save.setMap(om, ot); }
       });
     }
@@ -219,15 +219,15 @@
     var body = order.map(function (g) {
       return '<div class="cgroup">' + esc(g) + '</div>' + groups[g].map(function (c) {
         var btn = c.undo
-          ? '<button type="button" class="c-undo" data-undo="' + c._i + '" title="只还原这一项">撤销</button>'
+          ? '<button type="button" class="c-undo" data-undo="' + c._i + '" title="Urungkan hanya item ini">Urungkan</button>'
           : '';
         return '<div class="citem"><span class="cn" title="' + esc(c.n) + '">' + esc(c.n) + '</span>' +
           '<span class="citem-right"><span class="cval">' + esc(c.from) + ' → ' + esc(c.to) + '</span>' + btn + '</span></div>';
       }).join('');
     }).join('');
     return '<div class="change-box' + (state.changeOpen ? ' open' : '') + '" id="changeBox">' +
-      '<div class="change-head" id="changeHead" role="button" tabindex="0">改动明细（<b>' + list.length + '</b>）' +
-      '<span class="ch-hint">' + (state.changeOpen ? '点击收起' : '点击展开核对 / 单项撤销') + '</span>' +
+      '<div class="change-head" id="changeHead" role="button" tabindex="0">Rincian Perubahan (<b>' + list.length + '</b>)' +
+      '<span class="ch-hint">' + (state.changeOpen ? 'Ketuk untuk ciutkan' : 'Ketuk untuk buka / periksa / urungkan satuan') + '</span>' +
       '<span class="chev">›</span></div>' +
       '<div class="change-list">' + (state.changeOpen ? body : '') + '</div></div>';
   }
@@ -256,7 +256,7 @@
         // 重建当前模块让输入框回填，但保留滚动位置（撤销时不跳回顶部）
         renderModule(true);
         updateDirty();
-        toast('已撤销：' + target.n);
+        toast('Dibatalkan: ' + target.n);
       };
     });
 
@@ -265,12 +265,12 @@
   }
 
   function typeLabel(id) {
-    if (/^Weapon_Sword_/.test(id)) return '单手剑';
-    if (/^Weapon_Lsword_/.test(id)) return '双手剑';
-    if (/^Weapon_Spear_/.test(id)) return '枪';
-    if (/^Weapon_Bow_/.test(id)) return '弓';
-    if (/^Weapon_Shield_/.test(id)) return '盾';
-    return '装备';
+    if (/^Weapon_Sword_/.test(id)) return 'Pedang Satu Tangan';
+    if (/^Weapon_Lsword_/.test(id)) return 'Pedang Dua Tangan';
+    if (/^Weapon_Spear_/.test(id)) return 'Tombak';
+    if (/^Weapon_Bow_/.test(id)) return 'Busur';
+    if (/^Weapon_Shield_/.test(id)) return 'Perisai';
+    return 'Perlengkapan';
   }
 
   function itemCatOf(it) {
@@ -285,20 +285,20 @@
   }
 
   var ITEM_CATS = [
-    { id: 'ingredient', name: '食材' },
-    { id: 'monster', name: '怪物素材' },
-    { id: 'ore', name: '矿石宝石' },
-    { id: 'bug', name: '虫与生物' },
-    { id: 'other', name: '其他' },
-    { id: 'arrow', name: '箭矢' }
+    { id: 'ingredient', name: 'Bahan Masak' },
+    { id: 'monster', name: 'Bagian Monster' },
+    { id: 'ore', name: 'Mineral & Permata' },
+    { id: 'bug', name: 'Serangga & Hewan' },
+    { id: 'other', name: 'Lainnya' },
+    { id: 'arrow', name: 'Panah' }
   ];
 
   function foodCatOf(it) {
     return /^Item_Cook_C_/.test(it.id) ? 'drug' : 'dish';
   }
   var FOOD_CATS = [
-    { id: 'dish', name: '料理' },
-    { id: 'drug', name: '药物' }
+    { id: 'dish', name: 'Masakan' },
+    { id: 'drug', name: 'Obat' }
   ];
 
   function itemPool() {
@@ -320,20 +320,20 @@
 
   /* ================= 导航 / 外壳 ================= */
   var MODULES = [
-    { id: 'info', no: '01', title: '存档信息', sub: '游戏时长 / 卢比 / 生命 / 精力 / 克洛格', render: renderInfo },
-    { id: 'items', no: '02', title: '材料和道具', sub: '食材 / 素材 / 矿石 / 虫 / 其他 / 箭矢', render: renderItems },
-    { id: 'food', no: '03', title: '料理和药物', sub: '料理 / 药物', render: renderFood },
-    { id: 'equip', no: '04', title: '装备强化', sub: '武器 / 弓 / 盾', render: renderEquip },
-    { id: 'teleport', no: '05', title: '坐标瞬移', sub: '实验性 · 读档后生效', render: renderTeleport }
+    { id: 'info', no: '01', title: 'Info Save', sub: 'Waktu main / Rupee / Hati / Stamina / Korok', render: renderInfo },
+    { id: 'items', no: '02', title: 'Bahan & Item', sub: 'Bahan masak / Bahan / Mineral / Serangga / Lainnya / Panah', render: renderItems },
+    { id: 'food', no: '03', title: 'Masakan & Obat', sub: 'Masakan / Obat', render: renderFood },
+    { id: 'equip', no: '04', title: 'Penguatan Perlengkapan', sub: 'Senjata / Busur / Perisai', render: renderEquip },
+    { id: 'teleport', no: '05', title: 'Teleportasi Koordinat', sub: 'Eksperimental · berlaku setelah load save', render: renderTeleport }
   ];
 
   function navCount(id) {
-    if (!save) return id === 'teleport' ? '实验' : '';
-    if (id === 'info') return save.items.length + ' 件';
-    if (id === 'items') return itemPool().length + ' 件';
-    if (id === 'food') return foodPool().length + ' 件';
-    if (id === 'equip') return save.items.filter(function (it) { return it.cat === 'weapons' || it.cat === 'bows' || it.cat === 'shields'; }).length + ' 件';
-    if (id === 'teleport') return '实验';
+    if (!save) return id === 'teleport' ? 'Eksp.' : '';
+    if (id === 'info') return save.items.length + ' item';
+    if (id === 'items') return itemPool().length + ' item';
+    if (id === 'food') return foodPool().length + ' item';
+    if (id === 'equip') return save.items.filter(function (it) { return it.cat === 'weapons' || it.cat === 'bows' || it.cat === 'shields'; }).length + ' item';
+    if (id === 'teleport') return 'Eksp.';
     return '';
   }
 
@@ -359,30 +359,30 @@
   function renderSaveCard() {
     var el = $('saveCard');
     if (!save) {
-      el.innerHTML = '<div class="sc-empty">未载入存档</div>';
+      el.innerHTML = '<div class="sc-empty">Save belum dimuat</div>';
       return;
     }
     var n = getDirty();
     var nonStandard = fileName !== 'game_data.sav';
     var sourceBadge = saveSource === 'xnavi'
-      ? '<span class="badge xnavi">xnavi' + (saveSlot ? ' · 槽 ' + esc(saveSlot) : '') + '</span>'
+      ? '<span class="badge xnavi">xnavi' + (saveSlot ? ' · Slot ' + esc(saveSlot) : '') + '</span>'
       : '';
     el.innerHTML = '<div class="sc-file" title="' + esc(savePath || fileName) + '">' + esc(fileName) + '</div>' +
       '<div class="sc-meta">v' + esc(save.version) + ' · ' + esc(save.platform) + (fileSize ? ' · ' + formatBytes(fileSize) : '') + '</div>' +
-      '<div class="sc-chips"><span class="badge dim">' + save.items.length + ' 件</span>' +
-      '<span class="badge ' + (n ? '' : 'ok') + '">' + (n ? n + ' 项修改' : '未修改') + '</span>' +
+      '<div class="sc-chips"><span class="badge dim">' + save.items.length + ' item</span>' +
+      '<span class="badge ' + (n ? '' : 'ok') + '">' + (n ? n + ' perubahan' : 'Belum diubah') + '</span>' +
       sourceBadge +
-      (nonStandard ? '<span class="badge warn">非标准文件名</span>' : '') + '</div>';
+      (nonStandard ? '<span class="badge warn">Nama file non-standar</span>' : '') + '</div>';
   }
 
   function updateDirty() {
     var n = getDirty();
     var line = $('dirtyLine');
     if (!save) {
-      line.textContent = '未载入存档';
+      line.textContent = 'Save belum dimuat';
       line.classList.remove('dirty');
     } else {
-      line.textContent = n ? (n + ' 项修改待导出') : '没有修改';
+      line.textContent = n ? (n + ' perubahan menunggu ekspor') : 'Tidak ada perubahan';
       line.classList.toggle('dirty', n > 0);
     }
     $('btnDownload').disabled = !save || n === 0;
@@ -391,11 +391,11 @@
     $('btnBackup').disabled = !save;
     var hb = $('headDirty');
     if (hb) {
-      hb.textContent = n ? n + ' 项修改' : '未修改';
+      hb.textContent = n ? n + ' perubahan' : 'Belum diubah';
       hb.className = 'badge ' + (n ? '' : 'ok');
     }
     var ds = $('dirtyState');
-    if (ds) ds.textContent = n ? n + ' 项待导出' : '没有修改';
+    if (ds) ds.textContent = n ? n + ' menunggu ekspor' : 'Tidak ada perubahan';
     renderSaveCard();
     refreshChangePanel();
   }
@@ -407,19 +407,19 @@
     var fn = $('lbFileName'), st = $('lbState'), sub = $('lbSub');
     if (!save) {
       if (fn) fn.textContent = 'game_data.sav';
-      if (st) { st.textContent = '· 未载入'; st.className = 'lb-badge'; }
-      if (sub) sub.textContent = '把 game_data.sav 拖进页面，或点击右侧选择文件 · 支持 v1.0–v1.9 · Wii U / Switch';
+      if (st) { st.textContent = '· Belum dimuat'; st.className = 'lb-badge'; }
+      if (sub) sub.textContent = 'Seret game_data.sav ke halaman ini, atau klik tombol di kanan untuk memilih file · Mendukung v1.0–v1.9 · Wii U / Switch';
       return;
     }
     if (fn) fn.textContent = fileName;
     if (st) {
-      st.textContent = '· 已就绪' + (saveSource === 'xnavi' && saveSlot ? '（槽 ' + saveSlot + '）' : '');
+      st.textContent = '· Siap' + (saveSource === 'xnavi' && saveSlot ? ' (Slot ' + saveSlot + ')' : '');
       st.className = 'lb-badge ok';
     }
     if (sub) {
       sub.textContent = 'v' + save.version + ' · ' + save.platform +
         (fileSize ? ' · ' + formatBytes(fileSize) : '') +
-        ' · ' + save.items.length + ' 件物品（可随时拖入或重选新档）';
+        ' · ' + save.items.length + ' item (bisa seret atau pilih save baru kapan saja)';
     }
   }
 
@@ -457,42 +457,42 @@
   /* ================= 01 存档信息（概览 + 基础数值修改） ================= */
   function renderInfo() {
     if (!save) {
-      var emptyBadges = '<span class="badge dim">未载入存档</span>';
-      var emptyStamina = '<option value="" selected>载入存档后选择</option>' +
+      var emptyBadges = '<span class="badge dim">Save belum dimuat</span>';
+      var emptyStamina = '<option value="" selected>Pilih setelah save dimuat</option>' +
         BotWSave.staminaPresets().map(function (p) {
           return '<option value="' + p.bits + '">' + esc(p.label) + '</option>';
         }).join('');
       $('moduleView').innerHTML =
-        moduleHead('01', '存档信息', '只读概览 + 基础数值修改；只改上限和持有数量，不碰任务、神庙、事件标记。', emptyBadges) +
+        moduleHead('01', 'Info Save', 'Ringkasan baca-saja + ubah nilai dasar; hanya mengubah batas dan jumlah yang dimiliki, tidak menyentuh quest, shrine, atau flag event.', emptyBadges) +
         '<div class="panel-card">' +
-        '<div class="card-head"><h3>基础数值</h3><span class="card-sub">载入存档后可编辑</span></div>' +
+        '<div class="card-head"><h3>Nilai Dasar</h3><span class="card-sub">Bisa diedit setelah save dimuat</span></div>' +
         '<div class="info-grid">' +
-        '<div class="stat-tile"><div class="st-label">游戏时长</div><div class="st-value">—</div></div>' +
-        '<div class="tile-field"><div class="tf-k"><label for="inpRupees">卢比</label></div>' +
+        '<div class="stat-tile"><div class="st-label">Waktu Bermain</div><div class="st-value">—</div></div>' +
+        '<div class="tile-field"><div class="tf-k"><label for="inpRupees">Rupee</label></div>' +
         '<input id="inpRupees" type="number" placeholder="—" disabled>' +
         '<div class="tf-h">0–999999</div></div>' +
-        '<div class="tile-field"><div class="tf-k"><label for="inpHearts">生命上限</label></div>' +
+        '<div class="tile-field"><div class="tf-k"><label for="inpHearts">Batas Hati</label></div>' +
         '<input id="inpHearts" type="number" placeholder="—" disabled>' +
-        '<div class="tf-h">1–30 心；进游戏按上限回满</div></div>' +
-        '<div class="tile-field"><div class="tf-k"><label for="inpStamina">精力上限</label></div>' +
+        '<div class="tf-h">1–30 hati; di dalam game otomatis terisi penuh sesuai batas</div></div>' +
+        '<div class="tile-field"><div class="tf-k"><label for="inpStamina">Batas Stamina</label></div>' +
         '<select id="inpStamina" disabled>' + emptyStamina + '</select>' +
-        '<div class="tf-h">耐力圈，1/5 圈步进</div></div>' +
-        '<div class="tile-field"><div class="tf-k"><label for="inpKorok">克洛格果实</label></div>' +
+        '<div class="tf-h">Roda stamina, kelipatan 1/5 roda</div></div>' +
+        '<div class="tile-field"><div class="tf-k"><label for="inpKorok">Korok Seed</label></div>' +
         '<input id="inpKorok" type="number" placeholder="—" disabled>' +
-        '<div class="tf-h">背包持有数量 · 0–900</div></div>' +
+        '<div class="tf-h">Jumlah di tas · 0–900</div></div>' +
         '</div>' +
-        '<p class="note"><b>克洛格果实</b>改的是背包持有数量，不是收集进度；不会补全未收集的克洛格。</p>' +
+        '<p class="note"><b>Korok Seed</b>mengubah jumlah yang ada di tas, bukan progres koleksi; tidak akan melengkapi Korok yang belum ditemukan.</p>' +
         '</div>' +
         '<div class="panel-card">' +
-        '<div class="card-head"><h3>存档文件</h3><span class="card-sub">核对是不是当前存档槽</span></div>' +
+        '<div class="card-head"><h3>File Save</h3><span class="card-sub">Pastikan ini slot save yang sedang dipakai</span></div>' +
         '<div class="file-card" style="margin-top:0;padding-top:0;border-top:none">' +
-        '<div class="file-row"><span class="k">存档文件</span><span class="v">未载入</span></div>' +
-        '<div class="file-row"><span class="k">版本 / 平台</span><span class="v">—</span></div>' +
-        '<div class="file-row"><span class="k">背包物品</span><span class="v">—</span></div>' +
-        '<div class="file-row"><span class="k">当前地图</span><span class="v">—</span></div>' +
+        '<div class="file-row"><span class="k">File Save</span><span class="v">Belum dimuat</span></div>' +
+        '<div class="file-row"><span class="k">Versi / Platform</span><span class="v">—</span></div>' +
+        '<div class="file-row"><span class="k">Item di Tas</span><span class="v">—</span></div>' +
+        '<div class="file-row"><span class="k">Peta Saat Ini</span><span class="v">—</span></div>' +
         '</div>' +
-        '<p class="note">Eden / Yuzu 的 <b>0–7</b> 是不同存档槽；载入后看上面的「游戏时长」，和游戏内读档界面一致的那个槽才是当前存档。改错槽位不会生效。</p>' +
-        '<p class="note">改完 → 左下角「下载修改档」；下载后：<b>完全关闭模拟器</b> → 覆盖对应槽位的 game_data.sav → 启动读档。运行中替换会被退出保存覆盖。</p>' +
+        '<p class="note">Pada Eden / Yuzu, <b>0–7</b> adalah slot save yang berbeda; setelah dimuat, lihat "Waktu Bermain" di atas — slot yang sama dengan layar load di dalam game adalah save yang aktif. Salah slot tidak akan berpengaruh.</p>' +
+        '<p class="note">Setelah selesai → tombol "Unduh Save Modifikasi" di kiri bawah; setelah diunduh: <b>tutup emulator sepenuhnya</b> → timpa game_data.sav di slot yang sesuai → jalankan dan load. Mengganti saat emulator berjalan akan tertimpa oleh save saat keluar.</p>' +
         '</div>' +
         convertCardHtml();
       return;
@@ -503,72 +503,72 @@
     var korokItem = save.getKorokItem();
     var bits = save.getStaminaBits();
     var badges = '<span class="badge dim">v' + esc(save.version) + ' · ' + esc(save.platform) + '</span>' +
-      '<span id="headDirty" class="badge ' + (dirty ? '' : 'ok') + '">' + (dirty ? dirty + ' 项修改' : '未修改') + '</span>';
+      '<span id="headDirty" class="badge ' + (dirty ? '' : 'ok') + '">' + (dirty ? dirty + ' perubahan' : 'Belum diubah') + '</span>';
     var nameWarn = fileName !== 'game_data.sav'
-      ? '<div class="warn-box">当前载入的是 <b>' + esc(fileName) + '</b>，不是标准的 <b>game_data.sav</b>。测试副本 / 备份改了不会进游戏；请确认载入的是模拟器实际读取的存档。</div>'
+      ? '<div class="warn-box">File yang dimuat saat ini: <b>' + esc(fileName) + '</b>, bukan <b>game_data.sav</b> standar. Salinan uji / backup yang diubah tidak akan masuk ke game; pastikan yang dimuat adalah save yang benar-benar dibaca emulator.</div>'
       : '';
 
     var staminaOpts = BotWSave.staminaPresets().map(function (p) {
       return '<option value="' + p.bits + '"' + (p.bits === bits ? ' selected' : '') + '>' + esc(p.label) + '</option>';
     }).join('');
     if (!BotWSave.staminaPresets().some(function (p) { return p.bits === bits; })) {
-      staminaOpts = '<option value="' + bits + '" selected>当前值（自定义）</option>' + staminaOpts;
+      staminaOpts = '<option value="' + bits + '" selected>Nilai saat ini (kustom)</option>' + staminaOpts;
     }
 
     var korokTile;
     if (korokItem) {
-      korokTile = '<div class="tile-field"><div class="tf-k"><label for="inpKorok">克洛格果实</label></div>' +
+      korokTile = '<div class="tile-field"><div class="tf-k"><label for="inpKorok">Korok Seed</label></div>' +
         '<input id="inpKorok" type="number" min="0" max="900" value="' + korokItem.qty + '">' +
-        '<div class="tf-h">背包持有数量 · 0–900</div></div>';
+        '<div class="tf-h">Jumlah di tas · 0–900</div></div>';
     } else {
-      korokTile = '<div class="tile-field"><div class="tf-k">克洛格果实</div>' +
-        '<div class="tf-h">背包里没有（可能已全交给伯库林）</div>' +
-        '<button id="btnAddKorok" class="btn ghost mini" type="button" style="margin-top:6px">放入 1 个</button></div>';
+      korokTile = '<div class="tile-field"><div class="tf-k">Korok Seed</div>' +
+        '<div class="tf-h">Tidak ada di tas (mungkin sudah diserahkan semua ke Hestu)</div>' +
+        '<button id="btnAddKorok" class="btn ghost mini" type="button" style="margin-top:6px">Tambah 1</button></div>';
     }
 
     $('moduleView').innerHTML =
-      moduleHead('01', '存档信息', '只读概览 + 基础数值修改；只改上限和持有数量，不碰任务、神庙、事件标记。', badges) +
+      moduleHead('01', 'Info Save', 'Ringkasan baca-saja + ubah nilai dasar; hanya mengubah batas dan jumlah yang dimiliki, tidak menyentuh quest, shrine, atau flag event.', badges) +
       nameWarn +
       '<div class="panel-card">' +
-      '<div class="card-head"><h3>基础数值</h3><span class="card-sub">改完自动进上方「改动明细」</span></div>' +
+      '<div class="card-head"><h3>Nilai Dasar</h3><span class="card-sub">Perubahan otomatis masuk ke "Rincian Perubahan" di atas</span></div>' +
       '<div class="info-grid">' +
-      '<div class="stat-tile"><div class="st-label">游戏时长</div>' +
+      '<div class="stat-tile"><div class="st-label">Waktu Bermain</div>' +
       '<div class="st-value">' + esc(BotWSave.formatPlaytime(save.getPlaytime())) + '</div></div>' +
-      '<div class="tile-field"><div class="tf-k"><label for="inpRupees">卢比</label></div>' +
+      '<div class="tile-field"><div class="tf-k"><label for="inpRupees">Rupee</label></div>' +
       '<input id="inpRupees" type="number" min="0" max="999999" value="' + save.getRupees() + '">' +
       '<div class="tf-h">0–999999</div></div>' +
-      '<div class="tile-field"><div class="tf-k"><label for="inpHearts">生命上限</label></div>' +
+      '<div class="tile-field"><div class="tf-k"><label for="inpHearts">Batas Hati</label></div>' +
       '<input id="inpHearts" type="number" min="1" max="30" value="' + save.getHearts() + '">' +
-      '<div class="tf-h">1–30 心；进游戏按上限回满</div></div>' +
-      '<div class="tile-field"><div class="tf-k"><label for="inpStamina">精力上限</label></div>' +
+      '<div class="tf-h">1–30 hati; di dalam game otomatis terisi penuh sesuai batas</div></div>' +
+      '<div class="tile-field"><div class="tf-k"><label for="inpStamina">Batas Stamina</label></div>' +
       '<select id="inpStamina">' + staminaOpts + '</select>' +
-      '<div class="tf-h">耐力圈，1/5 圈步进</div></div>' +
+      '<div class="tf-h">Roda stamina, kelipatan 1/5 roda</div></div>' +
       korokTile +
       '</div>' +
-      '<p class="note"><b>克洛格果实</b>改的是背包持有数量，不是收集进度；不会补全未收集的克洛格。</p>' +
+      '<p class="note"><b>Korok Seed</b>mengubah jumlah yang ada di tas, bukan progres koleksi; tidak akan melengkapi Korok yang belum ditemukan.</p>' +
       '</div>' +
       '<div class="panel-card">' +
-      '<div class="card-head"><h3>存档文件</h3><span class="card-sub">核对是不是当前存档槽</span></div>' +
+      '<div class="card-head"><h3>File Save</h3><span class="card-sub">Pastikan ini slot save yang sedang dipakai</span></div>' +
       '<div class="info-chips">' +
-      '<span class="badge dim">武器 ' + save.items.filter(function (x) { return x.cat === 'weapons'; }).length + '</span>' +
-      '<span class="badge dim">弓 ' + save.items.filter(function (x) { return x.cat === 'bows'; }).length + '</span>' +
-      '<span class="badge dim">盾 ' + save.items.filter(function (x) { return x.cat === 'shields'; }).length + '</span>' +
-      '<span class="badge dim">材料 ' + save.items.filter(function (x) { return x.cat === 'materials'; }).length + '</span>' +
-      '<span class="badge dim">料理 ' + save.items.filter(function (x) { return x.cat === 'food'; }).length + '</span>' +
-      '<span class="badge dim">箭矢 ' + save.items.filter(function (x) { return x.cat === 'ammo'; }).length + '</span>' +
+      '<span class="badge dim">Senjata ' + save.items.filter(function (x) { return x.cat === 'weapons'; }).length + '</span>' +
+      '<span class="badge dim">Busur ' + save.items.filter(function (x) { return x.cat === 'bows'; }).length + '</span>' +
+      '<span class="badge dim">Perisai ' + save.items.filter(function (x) { return x.cat === 'shields'; }).length + '</span>' +
+      '<span class="badge dim">Bahan ' + save.items.filter(function (x) { return x.cat === 'materials'; }).length + '</span>' +
+      '<span class="badge dim">Masakan ' + save.items.filter(function (x) { return x.cat === 'food'; }).length + '</span>' +
+      '<span class="badge dim">Panah ' + save.items.filter(function (x) { return x.cat === 'ammo'; }).length + '</span>' +
       '</div>' +
       '<div class="file-card">' +
-      '<div class="file-row"><span class="k">存档文件</span><span class="v">' + esc(fileName) + '</span></div>' +
-      '<div class="file-row"><span class="k">来源</span><span class="v">' + (saveSource === 'xnavi' ? 'xnavi 最新档' + (saveSlot ? ' · 槽 ' + esc(saveSlot) : '') : '手动选择') + '</span></div>' +
-      (savePath ? '<div class="file-row"><span class="k">路径</span><span class="v" title="' + esc(savePath) + '">' + esc(savePath) + '</span></div>' : '') +
-      '<div class="file-row"><span class="k">版本 / 平台</span><span class="v">v' + esc(save.version) + ' · ' + esc(save.platform) + '</span></div>' +
-      '<div class="file-row"><span class="k">文件大小 / 时间</span><span class="v">' + (fileSize ? formatBytes(fileSize) : '—') + ' · ' + (saveSource === 'xnavi' ? '读取于 ' + formatTime(loadedAt) : formatTime(fileModified)) + '</span></div>' +
-      '<div class="file-row"><span class="k">背包物品</span><span class="v">' + save.items.length + ' 件</span></div>' +
-      '<div class="file-row"><span class="k">当前地图</span><span class="v">' + esc(save.getMapType() || '—') + (pos && save.getMapType() === 'MainField' ? ' · ' + esc(BotWSave.guessMapGrid(pos.x, pos.z)) : '') + '</span></div>' +
-      '<div class="file-row"><span class="k">修改状态</span><span class="v" id="dirtyState">' + (dirty ? dirty + ' 项待导出' : '没有修改') + '</span></div>' +
+      '<div class="file-row"><span class="k">File Save</span><span class="v">' + esc(fileName) + '</span></div>' +
+      '<div class="file-row"><span class="k">Sumber</span><span class="v">' + (saveSource === 'xnavi' ? 'xnavi (save terbaru)' + (saveSlot ? ' · Slot ' + esc(saveSlot) : '') : 'Pilih manual') + '</span></div>' +
+      (savePath ? '<div class="file-row"><span class="k">Path</span><span class="v" title="' + esc(savePath) + '">' + esc(savePath) + '</span></div>' : '') +
+      '<div class="file-row"><span class="k">Versi / Platform</span><span class="v">v' + esc(save.version) + ' · ' + esc(save.platform) + '</span></div>' +
+      '<div class="file-row"><span class="k">Ukuran / Waktu</span><span class="v">' + (fileSize ? formatBytes(fileSize) : '—') + ' · ' + (saveSource === 'xnavi' ? 'Dibaca ' + formatTime(loadedAt) : formatTime(fileModified)) + '</span></div>' +
+      '<div class="file-row"><span class="k">Item di Tas</span><span class="v">' + save.items.length + ' item</span></div>' +
+      '<div class="file-row"><span class="k">Peta Saat Ini</span><span class="v">' + esc(save.getMapType() || '—') + (pos && save.getMapType() === 'MainField' ? ' · ' + esc(BotWSave.guessMapGrid(pos.x, pos.z)) : '') + '</span></div>' +
+      '<div class="file-row"><span class="k">Status Perubahan</span><span class="v" id="dirtyState">' + (dirty ? dirty + ' menunggu ekspor' : 'Tidak ada perubahan') + '</span></div>' +
       '</div>' +
-      '<p class="note">Eden / Yuzu 的 <b>0–7</b> 是不同存档槽；载入后看上面的「游戏时长」，和游戏内读档界面一致的那个槽才是当前存档。改错槽位不会生效。</p>' +
-      '<p class="note">改完 → 左下角「下载修改档」；下载后：<b>完全关闭模拟器</b> → 覆盖对应槽位的 game_data.sav → 启动读档。运行中替换会被退出保存覆盖。</p>' +
+      '<p class="note">Pada Eden / Yuzu, <b>0–7</b> adalah slot save yang berbeda; setelah dimuat, lihat "Waktu Bermain" di atas — slot yang sama dengan layar load di dalam game adalah save yang aktif. Salah slot tidak akan berpengaruh.</p>' +
+      '<p class="note">Setelah selesai → tombol "Unduh Save Modifikasi" di kiri bawah; setelah diunduh: <b>tutup emulator sepenuhnya</b> → timpa game_data.sav di slot yang sesuai → jalankan dan load. Mengganti saat emulator berjalan akan tertimpa oleh save saat keluar.</p>' +
       '</div>' +
       convertCardHtml();
 
@@ -592,11 +592,11 @@
     var addBtn = $('btnAddKorok');
     if (addBtn) {
       addBtn.addEventListener('click', function () {
-        if (!window.confirm('背包里没有克洛格果实。要往空槽放入 1 个吗？\n这是“添加物品”的唯一特例，其他物品仍然不能添加。')) return;
+        if (!window.confirm('Tidak ada Korok Seed di tas. Tambahkan 1 ke slot kosong?\nIni satu-satunya pengecualian untuk "menambah item"; item lain tetap tidak bisa ditambahkan.')) return;
         var item = save.ensureKorokItem();
-        if (!item) { toast('没有可用的空槽，无法放入克洛格果实', true); return; }
+        if (!item) { toast('Tidak ada slot kosong, tidak bisa menambah Korok Seed', true); return; }
         renderAll();
-        toast('已放入 1 个克洛格果实，可继续调整数量');
+        toast('1 Korok Seed ditambahkan, jumlah bisa disesuaikan lagi');
       });
     }
     var convBtn = $('btnConvert');
@@ -607,9 +607,9 @@
 
   /* ================= 01b 存档转换（Switch ↔ Wii U） ================= */
   var CONVERT_FORMATS = [
-    { key: 'wiiu15', label: 'Wii U · v1.5.0（Cemu）', platform: 'Wii U', version: '1.5' },
+    { key: 'wiiu15', label: 'Wii U · v1.5.0 (Cemu)', platform: 'Wii U', version: '1.5' },
     { key: 'switch16', label: 'Switch · v1.6.0', platform: 'Switch', version: '1.6' },
-    { key: 'switch19', label: 'Switch · v1.9.0（最新）', platform: 'Switch', version: '1.9' }
+    { key: 'switch19', label: 'Switch · v1.9.0 (terbaru)', platform: 'Switch', version: '1.9' }
   ];
 
   function versionNum(v) {
@@ -629,7 +629,7 @@
     if (!dup && keepValid) {
       opts.push({
         key: 'keep',
-        label: '保持 v' + save.version + '（只换字节序 → ' + keepPlatform + '）',
+        label: 'Pertahankan v' + save.version + ' (hanya ganti endianness → ' + keepPlatform + ')',
         platform: keepPlatform, version: 'keep'
       });
     }
@@ -640,18 +640,18 @@
     if (!opt) return '';
     var plat = opt.platform === 'Wii U' ? 'Cemu' : 'Eden / Ryujinx';
     if (opt.version === 'keep') {
-      return '保持 <b>v' + esc(save.version) + '</b>，只把字节序换成 ' + plat + ' 的；' +
-        '目标端游戏版本需不低于它，读档时由游戏自行升级。';
+      return 'Pertahankan <b>v' + esc(save.version) + '</b>, hanya mengganti endianness menjadi milik ' + plat + '; ' +
+        'Versi game di sisi target harus tidak lebih rendah; game akan meng-upgrade sendiri saat load.';
     }
     var d = window.SaveConvert ? SaveConvert.deltaInfo(save.version, opt.version) : null;
-    var parts = ['转换为 <b>' + esc(plat) + ' · v' + esc(opt.version) + '</b>，保留全部进度与物品'];
+    var parts = ['Konversi ke <b>' + esc(plat) + ' · v' + esc(opt.version) + '</b>, semua progres dan item dipertahankan'];
     if (d && d.dropped.length) {
-      parts.push('丢弃 ' + d.dropped.length + ' 条新版本 flag（' + d.dropped.map(function (x) { return esc(x.name); }).join('、') + '）');
+      parts.push('Membuang ' + d.dropped.length + ' flag versi baru (' + d.dropped.map(function (x) { return esc(x.name); }).join(', ') + ')');
     }
     if (d && d.added.length) {
-      parts.push('补齐 ' + d.added.length + ' 条 flag（值 0）');
+      parts.push('Menambahkan ' + d.added.length + ' flag (nilai 0)');
     }
-    return parts.join('；') + '。';
+    return parts.join('; ') + '. ';
   }
 
   function updateConvertHint() {
@@ -664,34 +664,34 @@
 
   function convertCardHtml() {
     if (!window.SaveConvert) return '';
-    var head = '<div class="card-head"><h3>存档转换</h3><span class="card-sub">Switch ↔ Wii U · <b>测试中</b></span></div>';
-    var beta = '<div class="warn-box"><b>功能测试中</b>：转换前先备份目标槽；转换后进游戏确认进度、物品、装备无误再继续玩。</div>';
+    var head = '<div class="card-head"><h3>Konversi Save</h3><span class="card-sub">Switch ↔ Wii U · <b>Uji coba</b></span></div>';
+    var beta = '<div class="warn-box"><b>Fitur uji coba</b>: backup slot target sebelum konversi; setelah konversi, cek progres, item, dan perlengkapan di game sebelum lanjut bermain.</div>';
     if (!save) {
       return '<div class="panel-card">' + head + beta +
-        '<p class="note">载入存档后自动识别版本与平台，支持 <b>Wii U v1.5.0 / Switch v1.6.0 / Switch v1.9.0</b> 互转（1.0–1.4 支持仅换字节序转 Switch）。</p>' +
+        '<p class="note">Versi dan platform dikenali otomatis setelah save dimuat; mendukung konversi dua arah <b>Wii U v1.5.0 / Switch v1.6.0 / Switch v1.9.0</b> (1.0–1.4 hanya bisa ganti endianness ke Switch).</p>' +
         '</div>';
     }
     var opts = convertOptions();
     if (!opts.length) {
       return '<div class="panel-card">' + head + beta +
-        '<p class="note">当前存档 <b>v' + esc(save.version) + ' · ' + esc(save.platform) + '</b> 还不在已适配的版本表里：' +
-        '工具目前支持 <b>v1.5 / v1.6 / v1.9</b> 互转（1.8.x 未采集样本）。</p>' +
-        '<p class="note">可选：① 用 v1.5 / v1.6 / v1.9 的游戏存一次档再转换；② 把这份存档发我，补齐版本表后即可支持。</p>' +
+        '<p class="note">Save saat ini <b>v' + esc(save.version) + ' · ' + esc(save.platform) + '</b> belum ada di tabel versi yang didukung: ' +
+        'Alat ini saat ini mendukung konversi dua arah <b>v1.5 / v1.6 / v1.9</b> (1.8.x belum ada sampel).</p>' +
+        '<p class="note">Opsi: ① simpan sekali di game v1.5 / v1.6 / v1.9 lalu konversi; ② kirim save ini kepada pembuat alat agar tabel versi dilengkapi.</p>' +
         '</div>';
     }
     return '<div class="panel-card">' + head + beta +
       '<div class="convert-row">' +
-      '<div class="convert-src">当前 <b>v' + esc(save.version) + ' · ' + esc(save.platform) + '</b></div>' +
+      '<div class="convert-src">Saat ini <b>v' + esc(save.version) + ' · ' + esc(save.platform) + '</b></div>' +
       '<div class="convert-pick">' +
-      '<label for="selConvert">导出格式</label>' +
+      '<label for="selConvert">Format Ekspor</label>' +
       '<select id="selConvert">' + opts.map(function (o, i) {
         return '<option value="' + i + '">' + esc(o.label) + '</option>';
       }).join('') + '</select>' +
-      '<button id="btnConvert" class="btn gold" type="button">导出</button>' +
+      '<button id="btnConvert" class="btn gold" type="button">Ekspor</button>' +
       '</div></div>' +
       '<p class="note" id="convertHint">' + convertHintFor(opts[0]) + '</p>' +
-      '<p class="note">官方 Wii U 最高 <b>v1.5.0</b>；Switch 最新 <b>v1.9.0</b>（2026-02，Switch 2 Edition 时期）——' +
-      '当前支持 v1.5 / v1.6 / v1.9 互转。包含你在本页做过的修改；不改原文件、不上传，下载后<b>完全关闭模拟器</b>再覆盖目标槽位。</p>' +
+      '<p class="note">Wii U resmi maksimal <b>v1.5.0</b>; Switch terbaru <b>v1.9.0</b> (2026-02, era Switch 2 Edition) — ' +
+      'Saat ini mendukung konversi v1.5 / v1.6 / v1.9. Termasuk perubahan yang kamu buat di halaman ini; file asli tidak diubah dan tidak diunggah; setelah diunduh, <b>tutup emulator sepenuhnya</b> lalu timpa slot target.</p>' +
       '</div>';
   }
 
@@ -705,27 +705,27 @@
     try {
       res = SaveConvert.convert(new Uint8Array(save.getArrayBuffer()), { platform: opt.platform, version: opt.version });
     } catch (e) {
-      toast('转换失败：' + (e && e.message ? e.message : e), true, 6500);
+      toast('Konversi gagal: ' + (e && e.message ? e.message : e), true, 6500);
       return;
     }
     var info = res.info;
     var lines = [
-      '源：v' + info.srcVersion + '（' + info.srcPlatform + '）',
-      '目标：v' + info.targetVersion + '（' + info.targetPlatform + '）',
-      '条目：' + info.count + ' · ' + formatBytes(info.size)
+      'Sumber: v' + info.srcVersion + ' (' + info.srcPlatform + ')',
+      'Target: v' + info.targetVersion + ' (' + info.targetPlatform + ')',
+      'Entri: ' + info.count + ' · ' + formatBytes(info.size)
     ];
     if (info.dropped.length) {
-      lines.push('丢弃：' + info.dropped.map(function (x) { return x.name; }).join('、'));
+      lines.push('Dibuang: ' + info.dropped.map(function (x) { return x.name; }).join(', '));
     }
     if (info.added.length) {
-      lines.push('补齐：' + info.added.map(function (x) { return x.name; }).join('、') + '（值 0）');
+      lines.push('Ditambahkan: ' + info.added.map(function (x) { return x.name; }).join(', ') + ' (nilai 0)');
     }
-    if (info.keepVersion) lines.push('保持源版本，仅换字节序');
-    lines.push('包含当前编辑中的修改');
-    lines.push('文件名：' + info.fileName);
-    if (!window.confirm(lines.join('\n') + '\n\n继续下载？')) return;
+    if (info.keepVersion) lines.push('Versi sumber dipertahankan, hanya ganti endianness');
+    lines.push('Termasuk perubahan yang sedang diedit');
+    lines.push('Nama file: ' + info.fileName);
+    if (!window.confirm(lines.join('\n') + '\n\nLanjutkan unduh?')) return;
     downloadBytes(res.bytes, info.fileName);
-    toast('已生成 ' + info.fileName + ' —— 覆盖目标槽位后读档生效', false, 5200);
+    toast('Dibuat ' + info.fileName + ' — timpa slot target lalu load agar berlaku', false, 5200);
   }
 
   /* ================= 02 材料和道具 ================= */
@@ -743,7 +743,7 @@
   function updateItemResults() {
     var shown = currentItemShown();
     $('itemGrid').innerHTML = itemTilesHtml(shown, 'material');
-    $('itemCount').textContent = shown.length + ' 件';
+    $('itemCount').textContent = shown.length + ' item';
     bindQtyInputs();
   }
 
@@ -761,20 +761,20 @@
     var shown = currentItemShown();
     var gridHtml = save
       ? itemTilesHtml(shown, 'material')
-      : '<div class="empty-mini">载入存档后显示背包已有物品（可点击上方或左侧栏选择存档，或直接拖入 game_data.sav）。</div>';
+      : '<div class="empty-mini">Item yang ada di tas akan tampil setelah save dimuat (klik di atas atau sidebar kiri untuk memilih save, atau langsung seret game_data.sav ke sini).</div>';
 
     $('moduleView').innerHTML =
-      moduleHead('02', '材料和道具', '六类分组；只显示背包里已有的物品，数量 0–999。',
-        '<span class="badge dim">' + (save ? pool.length + ' 件' : '未载入') + '</span>') +
+      moduleHead('02', 'Bahan & Item', 'Enam kelompok; hanya menampilkan item yang ada di tas, jumlah 0–999.',
+        '<span class="badge dim">' + (save ? pool.length + ' item' : 'Belum dimuat') + '</span>') +
       '<div class="panel-card">' + tabs +
       '<div class="toolbar-row"><div class="search">' +
-      '<input id="itemSearch" type="text" placeholder="搜索食材 / 素材 / 箭矢…" value="' + esc(state.itemSearch) + '"' + (!save ? ' disabled' : '') + '>' +
-      (state.itemSearch ? '<button type="button" class="search-clear" id="itemClear" aria-label="清空搜索">×</button>' : '') +
+      '<input id="itemSearch" type="text" placeholder="Cari bahan masak / bahan / panah…" value="' + esc(state.itemSearch) + '"' + (!save ? ' disabled' : '') + '>' +
+      (state.itemSearch ? '<button type="button" class="search-clear" id="itemClear" aria-label="Hapus pencarian">×</button>' : '') +
       '</div>' +
-      (state.itemSearch ? '<span class="badge">全部类别</span>' : '') +
-      '<span class="badge dim" id="itemCount">' + (save ? shown.length + ' 件' : '—') + '</span></div>' +
+      (state.itemSearch ? '<span class="badge">Semua kategori</span>' : '') +
+      '<span class="badge dim" id="itemCount">' + (save ? shown.length + ' item' : '—') + '</span></div>' +
       '<div id="itemGrid">' + gridHtml + '</div>' +
-      '<p class="note">数量直接写背包堆叠数；格子上「+10 / +100 / 满」是快捷步进，改错了可在顶部改动明细里单项撤销。</p>' +
+      '<p class="note">Jumlah langsung menulis tumpukan di tas; tombol "+10 / +100 / Maks" di kotak adalah langkah cepat, kalau salah bisa diurungkan satuan di Rincian Perubahan di atas.</p>' +
       '</div>';
 
     $('moduleView').querySelectorAll('.tab').forEach(function (b) {
@@ -816,7 +816,7 @@
   }
 
   function itemTilesHtml(items, kind) {
-    if (!items.length) return '<div class="empty-mini">这个分类里没有背包现有的物品。</div>';
+    if (!items.length) return '<div class="empty-mini">Tidak ada item di tas pada kategori ini.</div>';
     var nameCounts = {};
     items.forEach(function (it) {
       var n = save.nameOf(it.id);
@@ -832,14 +832,14 @@
         (sub ? '<div class="itile-sub">' + esc(sub) + '</div>' : '') +
         '</div></div>' +
         '<div class="itile-step">' +
-        '<button type="button" class="step-btn js-step" data-step="-1" aria-label="' + esc(name) + ' 数量减一">−</button>' +
-        '<input class="js-qty" type="number" inputmode="numeric" min="0" max="999" value="' + it.qty + '" aria-label="' + esc(name) + ' 数量">' +
-        '<button type="button" class="step-btn js-step" data-step="1" aria-label="' + esc(name) + ' 数量加一">+</button>' +
+        '<button type="button" class="step-btn js-step" data-step="-1" aria-label="' + esc(name) + ' jumlah kurang 1">−</button>' +
+        '<input class="js-qty" type="number" inputmode="numeric" min="0" max="999" value="' + it.qty + '" aria-label="' + esc(name) + ' jumlah">' +
+        '<button type="button" class="step-btn js-step" data-step="1" aria-label="' + esc(name) + ' jumlah tambah 1">+</button>' +
         '</div>' +
         '<div class="itile-quick">' +
-        '<button type="button" class="q-btn js-step" data-step="10" aria-label="' + esc(name) + ' 加 10">+10</button>' +
-        '<button type="button" class="q-btn js-step" data-step="100" aria-label="' + esc(name) + ' 加 100">+100</button>' +
-        '<button type="button" class="q-btn js-step" data-step="999" aria-label="' + esc(name) + ' 拉满 999">满</button>' +
+        '<button type="button" class="q-btn js-step" data-step="10" aria-label="' + esc(name) + ' tambah 10">+10</button>' +
+        '<button type="button" class="q-btn js-step" data-step="100" aria-label="' + esc(name) + ' tambah 100">+100</button>' +
+        '<button type="button" class="q-btn js-step" data-step="999" aria-label="' + esc(name) + ' set 999">Maks</button>' +
         '</div></div>';
     }).join('') + '</div>';
   }
@@ -890,7 +890,7 @@
   function updateFoodResults() {
     var shown = currentFoodShown();
     $('itemGrid').innerHTML = itemTilesHtml(shown, 'food');
-    $('itemCount').textContent = shown.length + ' 件';
+    $('itemCount').textContent = shown.length + ' item';
     bindQtyInputs();
   }
 
@@ -906,20 +906,20 @@
     var shown = currentFoodShown();
     var gridHtml = save
       ? itemTilesHtml(shown, 'food')
-      : '<div class="empty-mini">载入存档后显示背包已有料理与药物。</div>';
+      : '<div class="empty-mini">Masakan dan obat yang ada di tas akan tampil setelah save dimuat.</div>';
 
     $('moduleView').innerHTML =
-      moduleHead('03', '料理和药物', '只改数量；不改食谱、效果或图标。',
-        '<span class="badge dim">' + (save ? pool.length + ' 件' : '未载入') + '</span>') +
+      moduleHead('03', 'Masakan & Obat', 'Hanya mengubah jumlah; tidak mengubah resep, efek, atau ikon.',
+        '<span class="badge dim">' + (save ? pool.length + ' item' : 'Belum dimuat') + '</span>') +
       '<div class="panel-card">' + tabs +
       '<div class="toolbar-row"><div class="search">' +
-      '<input id="foodSearch" type="text" placeholder="搜索料理 / 药物…" value="' + esc(state.foodSearch) + '"' + (!save ? ' disabled' : '') + '>' +
-      (state.foodSearch ? '<button type="button" class="search-clear" id="foodClear" aria-label="清空搜索">×</button>' : '') +
+      '<input id="foodSearch" type="text" placeholder="Cari masakan / obat…" value="' + esc(state.foodSearch) + '"' + (!save ? ' disabled' : '') + '>' +
+      (state.foodSearch ? '<button type="button" class="search-clear" id="foodClear" aria-label="Hapus pencarian">×</button>' : '') +
       '</div>' +
-      (state.foodSearch ? '<span class="badge">全部类别</span>' : '') +
-      '<span class="badge dim" id="itemCount">' + (save ? shown.length + ' 件' : '—') + '</span></div>' +
+      (state.foodSearch ? '<span class="badge">Semua kategori</span>' : '') +
+      '<span class="badge dim" id="itemCount">' + (save ? shown.length + ' item' : '—') + '</span></div>' +
       '<div id="itemGrid">' + gridHtml + '</div>' +
-      '<p class="note">药物：精灵回力水、药剂（Item_Cook_C_16 / C_17 / _Mod*）；其余烤、冰、煮、料理都归料理。</p>' +
+      '<p class="note">Obat: Fairy Tonic, Elixir (Item_Cook_C_16 / C_17 / _Mod*); sisanya (panggang, es, rebus, masakan) masuk Masakan.</p>' +
       '</div>';
 
     $('moduleView').querySelectorAll('.tab').forEach(function (b) {
@@ -965,11 +965,11 @@
     function option(m) {
       return '<option value="' + m.value + '"' + (m.value === it.flags ? ' selected' : '') + '>' + esc(m.name) + '</option>';
     }
-    var html = '<select class="ec-mod-select" aria-label="附加属性">';
-    if (normal.length) html += '<optgroup label="普通">' + normal.map(option).join('') + '</optgroup>';
-    if (star.length) html += '<optgroup label="★ 强化">' + star.map(option).join('') + '</optgroup>';
+    var html = '<select class="ec-mod-select" aria-label="Atribut tambahan">';
+    if (normal.length) html += '<optgroup label="Biasa">' + normal.map(option).join('') + '</optgroup>';
+    if (star.length) html += '<optgroup label="★ Diperkuat">' + star.map(option).join('') + '</optgroup>';
     var known = opts.some(function (m) { return m.value === it.flags; });
-    if (!known) html += '<optgroup label="当前"><option value="' + it.flags + '" selected>' + esc(BotWSave.modifierInfo(it.flags).name) + '</option></optgroup>';
+    if (!known) html += '<optgroup label="Saat ini"><option value="' + it.flags + '" selected>' + esc(BotWSave.modifierInfo(it.flags).name) + '</option></optgroup>';
     html += '</select>';
     return html;
   }
@@ -981,7 +981,7 @@
 
   function renderEquip() {
     var tabs = ['weapons', 'bows', 'shields'].map(function (cat) {
-      var label = cat === 'weapons' ? '武器' : cat === 'bows' ? '弓' : '盾';
+      var label = cat === 'weapons' ? 'Senjata' : cat === 'bows' ? 'Busur' : 'Perisai';
       var count = save ? save.items.filter(function (it) { return it.cat === cat; }).length : 0;
       return '<button type="button" class="tab ' + (state.equipCat === cat ? 'active' : '') + '" data-cat="' + cat + '">' +
         label + '<span class="tab-count">' + count + '</span></button>';
@@ -989,42 +989,42 @@
     var items = equipPool();
 
     var cards = !save
-      ? '<div class="empty-mini">载入存档后显示背包现有装备。</div>'
+      ? '<div class="empty-mini">Perlengkapan yang ada di tas akan tampil setelah save dimuat.</div>'
       : (items.length ? items.map(function (it) {
       var info = BotWSave.modifierInfo(it.flags);
       var mode = BotWSave.modifierValueMode(it.flags);
       var pct = BotWSave.durabilityToPercent(it.qty);
       var valueDisabled = mode === 'none' ? ' disabled' : '';
       var valueMax = mode === 'bonus' ? 999 : 4294967295;
-      var valueHint = mode === 'none' ? '该属性不需要数值' : mode === 'advanced' ? '高级数值（游戏内倍率）' : '攻击 / 耐久 / 防御加成';
-      var modBadge = it.flags === 0 ? '<span class="badge dim">无属性</span>' : '<span class="badge ec-mod">' + esc(info.name) + '</span>';
+      var valueHint = mode === 'none' ? 'Atribut ini tidak butuh nilai' : mode === 'advanced' ? 'Nilai lanjutan (pengali di dalam game)' : 'Bonus serangan / ketahanan / pertahanan';
+      var modBadge = it.flags === 0 ? '<span class="badge dim">Tanpa atribut</span>' : '<span class="badge ec-mod">' + esc(info.name) + '</span>';
       return '<article class="equip-card' + (isEquipTouched(it) ? ' changed' : '') + '" data-gi="' + it.gi + '">' +
         '<div class="ec-head">' + iconHtml(it.id, 44, 'ec-icon') +
         '<div class="ec-title"><div class="ec-name">' + esc(save.nameOf(it.id)) + '</div>' +
-        '<div class="ec-sub">' + esc(typeLabel(it.id)) + ' · 本地 #' + (it.local + 1) + '</div></div>' +
+        '<div class="ec-sub">' + esc(typeLabel(it.id)) + ' · Lokal #' + (it.local + 1) + '</div></div>' +
         modBadge + '</div>' +
         '<div class="ec-controls">' +
-        '<div class="ec-row"><span class="ec-label">附加属性</span>' + modSelectHtml(it) + '</div>' +
-        '<div class="ec-row"><span class="ec-label">数值</span><input class="ec-mod-value" type="number" min="0" max="' + valueMax + '" value="' + it.flagsV + '"' + valueDisabled + '></div>' +
+        '<div class="ec-row"><span class="ec-label">Atribut Tambahan</span>' + modSelectHtml(it) + '</div>' +
+        '<div class="ec-row"><span class="ec-label">Nilai</span><input class="ec-mod-value" type="number" min="0" max="' + valueMax + '" value="' + it.flagsV + '"' + valueDisabled + '></div>' +
         '<div class="value-hint">' + esc(valueHint) + '</div>' +
-        '<div class="ec-row"><span class="ec-label">耐久</span><div class="dur-wrap">' +
-        '<input class="ec-dur-range" type="range" min="0" max="100" value="' + pct + '" aria-label="耐久百分比">' +
-        '<input class="ec-dur-num" type="number" min="0" max="100" value="' + pct + '" aria-label="耐久百分比数值">' +
-        '<span class="unit">%</span><button class="mini-btn ec-full" type="button">满</button>' +
+        '<div class="ec-row"><span class="ec-label">Ketahanan</span><div class="dur-wrap">' +
+        '<input class="ec-dur-range" type="range" min="0" max="100" value="' + pct + '" aria-label="persentase ketahanan">' +
+        '<input class="ec-dur-num" type="number" min="0" max="100" value="' + pct + '" aria-label="nilai persentase ketahanan">' +
+        '<span class="unit">%</span><button class="mini-btn ec-full" type="button">Maks</button>' +
         '</div></div>' +
         '</div></article>';
-    }).join('') : '<div class="empty-mini">背包里没有这一类装备。</div>');
+    }).join('') : '<div class="empty-mini">Tidak ada perlengkapan jenis ini di tas.</div>');
 
     $('moduleView').innerHTML =
-      moduleHead('04', '装备强化', '只列出背包现有装备；属性按分类本地序号读写，弓/盾不会再错位。',
-        '<span class="badge dim">' + (save ? items.length + ' 件' : '未载入') + '</span>') +
+      moduleHead('04', 'Penguatan Perlengkapan', 'Hanya menampilkan perlengkapan di tas; atribut dibaca/ditulis berdasarkan nomor urut lokal per kategori, sehingga busur/perisai tidak lagi bergeser.',
+        '<span class="badge dim">' + (save ? items.length + ' item' : 'Belum dimuat') + '</span>') +
       '<div class="panel-card">' +
       '<div class="card-head" style="margin-bottom:8px"><div class="tabs" style="margin:0">' + tabs + '</div>' +
-      '<div class="head-right"><button type="button" id="btnAllFullDur" class="btn ghost mini"' + (!save ? ' disabled' : '') + ' title="把本类全部装备耐久设为 100%（可在改动明细里逐项撤销）">耐久全满</button>' +
-      '<div class="view-toggle"><button type="button" class="seg ' + (state.equipCols === 1 ? 'active' : '') + '" data-cols="1">单列</button>' +
-      '<button type="button" class="seg ' + (state.equipCols === 2 ? 'active' : '') + '" data-cols="2">双列</button></div></div></div>' +
+      '<div class="head-right"><button type="button" id="btnAllFullDur" class="btn ghost mini"' + (!save ? ' disabled' : '') + ' title="Set ketahanan semua perlengkapan kategori ini ke 100% (bisa diurungkan satuan di Rincian Perubahan)">Semua Ketahanan Penuh</button>' +
+      '<div class="view-toggle"><button type="button" class="seg ' + (state.equipCols === 1 ? 'active' : '') + '" data-cols="1">1 Kolom</button>' +
+      '<button type="button" class="seg ' + (state.equipCols === 2 ? 'active' : '') + '" data-cols="2">2 Kolom</button></div></div></div>' +
       '<div class="equip-grid cols-' + state.equipCols + '">' + cards + '</div>' +
-      '<p class="note">耐久 100% = 存档满值 65500；五连射、暴击、冲浪不需要数值；远投/速射的数值是游戏内隐藏倍率，不确定就保持默认。</p>' +
+      '<p class="note">Ketahanan 100% = nilai penuh di save 65500; Multishot, Critical Hit, dan Shield Surf tidak butuh nilai; nilai Long Throw / Quick Shot adalah pengali tersembunyi di game, kalau tidak yakin biarkan default.</p>' +
       '</div>';
 
     $('moduleView').querySelectorAll('.tab').forEach(function (b) {
@@ -1051,10 +1051,10 @@
           it.qty = maxQty;
           n++;
         });
-        if (!n) { toast('本类装备耐久已经全是 100%'); return; }
+        if (!n) { toast('Ketahanan semua perlengkapan kategori ini sudah 100%'); return; }
         renderEquip();
         updateDirty();
-        toast('已把 ' + n + ' 件装备耐久设为 100%，改动明细里可逐项撤销');
+        toast('Ketahanan ' + n + ' perlengkapan diset ke 100%; bisa diurungkan satuan di Rincian Perubahan');
       };
     }
     bindEquipCards();
@@ -1096,13 +1096,13 @@
         value.min = 0;
         var hintEl = card.querySelector('.value-hint');
         if (hintEl) {
-          hintEl.textContent = newMode === 'none' ? '该属性不需要数值'
-            : newMode === 'advanced' ? '高级数值（游戏内倍率）' : '攻击 / 耐久 / 防御加成';
+          hintEl.textContent = newMode === 'none' ? 'Atribut ini tidak butuh nilai'
+            : newMode === 'advanced' ? 'Nilai lanjutan (pengali di dalam game)' : 'Bonus serangan / ketahanan / pertahanan';
         }
         var badgeEl = card.querySelector('.ec-head > .badge');
         if (badgeEl) {
           badgeEl.className = 'badge ' + (newFlags === 0 ? 'dim' : 'ec-mod');
-          badgeEl.textContent = newFlags === 0 ? '无属性' : BotWSave.modifierInfo(newFlags).name;
+          badgeEl.textContent = newFlags === 0 ? 'Tanpa atribut' : BotWSave.modifierInfo(newFlags).name;
         }
         syncCard();
         updateDirty();
@@ -1147,28 +1147,28 @@
     var grid = pos ? BotWSave.guessMapGrid(pos.x, pos.z) : '—';
     var disabled = (!can || !state.teleportEnabled) ? ' disabled' : '';
     var warning = !save
-      ? '<div class="warn-box">载入存档后可用；改的是存档坐标，导出后读档才会生效，不是游戏运行中的瞬间移动。</div>'
+      ? '<div class="warn-box">Tersedia setelah save dimuat; yang diubah adalah koordinat di save, baru berlaku setelah diekspor dan di-load, bukan teleportasi instan saat game berjalan.</div>'
       : (can
-        ? '<div class="warn-box">改的是存档坐标，导出后读档才会生效，不是游戏运行中的瞬间移动。坐标错误可能掉入虚空/水中，改前先备份。</div>'
-        : '<div class="warn-box">当前存档不在大地图（' + esc(mapType || '未知') + '），坐标瞬移暂不支持。请先回到大地图再保存。</div>');
+        ? '<div class="warn-box">Yang diubah adalah koordinat di save, baru berlaku setelah diekspor dan di-load, bukan teleportasi instan saat game berjalan.Koordinat yang salah bisa membuatmu jatuh ke void/air; backup dulu sebelum mengubah.</div>'
+        : '<div class="warn-box">Save saat ini tidak berada di peta utama (' + esc(mapType || 'tidak diketahui') + '), teleportasi koordinat belum didukung. Kembali ke peta utama dulu lalu simpan.</div>');
 
     $('moduleView').innerHTML =
-      moduleHead('05', '坐标瞬移', '实验模块：先只改 X/Y/Z；测试通过后再决定是否保留。',
-        '<span class="badge warn">实验</span>') +
+      moduleHead('05', 'Teleportasi Koordinat', 'Modul eksperimental: untuk sementara hanya mengubah X/Y/Z; keputusan dipertahankan atau tidak setelah pengujian.',
+        '<span class="badge warn">Eksperimental</span>') +
       warning +
       '<div class="panel-card">' +
-      '<div class="readonly-row"><span>当前坐标：<b>' + (pos ? pos.x.toFixed(2) + ' / ' + pos.y.toFixed(2) + ' / ' + pos.z.toFixed(2) : '—') + '</b></span>' +
-      '<span>地图格：<b>' + esc(grid) + '</b></span><span>地图类型：<b>' + esc(mapType || '—') + '</b></span><span>地图名：<b>' + esc(map || '—') + '</b></span></div>' +
-      '<label class="switch-row"><input type="checkbox" id="tpEnable"' + (state.teleportEnabled ? ' checked' : '') + (can ? '' : ' disabled') + '> 启用坐标修改（实验）</label>' +
+      '<div class="readonly-row"><span>Koordinat saat ini: <b>' + (pos ? pos.x.toFixed(2) + ' / ' + pos.y.toFixed(2) + ' / ' + pos.z.toFixed(2) : '—') + '</b></span>' +
+      '<span>Kotak peta: <b>' + esc(grid) + '</b></span><span>Tipe peta: <b>' + esc(mapType || '—') + '</b></span><span>Nama peta: <b>' + esc(map || '—') + '</b></span></div>' +
+      '<label class="switch-row"><input type="checkbox" id="tpEnable"' + (state.teleportEnabled ? ' checked' : '') + (can ? '' : ' disabled') + '> Aktifkan ubah koordinat (eksperimental)</label>' +
       '<div class="teleport-grid">' +
       '<div class="coord-field"><label for="tpX">X</label><input id="tpX" type="number" step="0.1" value="' + (pos ? pos.x.toFixed(2) : '') + '"' + disabled + '></div>' +
-      '<div class="coord-field"><label for="tpY">Y（高度）</label><input id="tpY" type="number" step="0.1" value="' + (pos ? pos.y.toFixed(2) : '') + '"' + disabled + '></div>' +
+      '<div class="coord-field"><label for="tpY">Y (tinggi)</label><input id="tpY" type="number" step="0.1" value="' + (pos ? pos.y.toFixed(2) : '') + '"' + disabled + '></div>' +
       '<div class="coord-field"><label for="tpZ">Z</label><input id="tpZ" type="number" step="0.1" value="' + (pos ? pos.z.toFixed(2) : '') + '"' + disabled + '></div>' +
       '</div>' +
-      '<label class="switch-row"><input type="checkbox" id="tpAutoMap"' + (state.teleportAutoMap ? ' checked' : '') + (can ? '' : ' disabled') + '> 同时更新地图格（MainField）</label>' +
-      '<div class="toolbar-row"><button type="button" id="tpApply" class="btn gold"' + (can && state.teleportEnabled ? '' : ' disabled') + '>应用坐标</button>' +
-      '<button type="button" id="tpCurrent" class="btn ghost"' + (can ? '' : ' disabled') + '>填当前坐标</button></div>' +
-      '<p class="note">先只写 XYZ 并自动计算地图格；如果进游戏落地不正确，再考虑补地图类型。地图格按 x/z 估算：<b>' + esc(grid) + '</b>。</p>' +
+      '<label class="switch-row"><input type="checkbox" id="tpAutoMap"' + (state.teleportAutoMap ? ' checked' : '') + (can ? '' : ' disabled') + '> Perbarui kotak peta juga (MainField)</label>' +
+      '<div class="toolbar-row"><button type="button" id="tpApply" class="btn gold"' + (can && state.teleportEnabled ? '' : ' disabled') + '>Terapkan Koordinat</button>' +
+      '<button type="button" id="tpCurrent" class="btn ghost"' + (can ? '' : ' disabled') + '>Isi Koordinat Saat Ini</button></div>' +
+      '<p class="note">Untuk sementara hanya menulis XYZ dan menghitung kotak peta otomatis; jika pendaratan di game tidak tepat, pertimbangkan menambah tipe peta. Kotak peta diperkirakan dari x/z: <b>' + esc(grid) + '</b>. </p>' +
       '</div>';
 
     var enable = $('tpEnable');
@@ -1197,16 +1197,16 @@
     });
     $('tpApply').addEventListener('click', function () {
       var x = Number($('tpX').value), y = Number($('tpY').value), z = Number($('tpZ').value);
-      if (!isFinite(x) || !isFinite(y) || !isFinite(z)) { toast('坐标必须是数字', true); return; }
-      if (Math.abs(x) > 10000 || Math.abs(z) > 10000 || y < -1000 || y > 3000) { toast('坐标超出合理范围，已拒绝', true); return; }
-      if (!save.setPosition(x, y, z)) { toast('写入坐标失败', true); return; }
+      if (!isFinite(x) || !isFinite(y) || !isFinite(z)) { toast('Koordinat harus berupa angka', true); return; }
+      if (Math.abs(x) > 10000 || Math.abs(z) > 10000 || y < -1000 || y > 3000) { toast('Koordinat di luar rentang wajar, ditolak', true); return; }
+      if (!save.setPosition(x, y, z)) { toast('Gagal menulis koordinat', true); return; }
       if (state.teleportAutoMap) {
-        if (!save.setMap(BotWSave.guessMapGrid(x, z), 'MainField')) { toast('写入地图格失败', true); return; }
+        if (!save.setMap(BotWSave.guessMapGrid(x, z), 'MainField')) { toast('Gagal menulis kotak peta', true); return; }
       }
       save.setTeleportEnabled(true);
       updateDirty();
       renderTeleport();
-      toast('坐标已写入，导出后读档测试');
+      toast('Koordinat tertulis; ekspor lalu load untuk menguji');
     });
   }
 
@@ -1215,7 +1215,7 @@
     if (!(u8 instanceof Uint8Array)) u8 = new Uint8Array(u8);
     var s = BotWSave.fromBuffer(u8);
     if (!s.load()) {
-      toast('无法识别的存档（版本 / 端序不匹配，或不是 game_data.sav）', true);
+      toast('Save tidak dikenali (versi / endianness tidak cocok, atau bukan game_data.sav)', true);
       return false;
     }
     save = s;
@@ -1249,7 +1249,7 @@
     var p = save.getPosition();
     teleportOriginal = p ? { x: p.x, y: p.y, z: p.z, map: save.getMap(), mapType: save.getMapType() } : null;
     renderAll();
-    toast('已载入 v' + save.version + ' · ' + save.platform + ' · ' + save.items.length + ' 件物品');
+    toast('Dimuat v' + save.version + ' · ' + save.platform + ' · ' + save.items.length + ' item');
     return true;
   }
 
@@ -1280,37 +1280,37 @@
   function downloadBackup() {
     if (!originalBytes) return;
     downloadBytes(originalBytes, 'game_data_original.sav');
-    toast('已下载原档备份 game_data_original.sav（' + formatBytes(originalBytes.length) + '）');
+    toast('Backup save asli diunduh: game_data_original.sav (' + formatBytes(originalBytes.length) + ')');
   }
 
   function downloadModified() {
     if (!save) return;
     var check = save.validateDiff(originalBytes);
     if (!check.ok) {
-      toast('导出已中止：检测到白名单外的改动（' + check.bad.length + ' 字节），请反馈', true);
+      toast('Ekspor dibatalkan: terdeteksi perubahan di luar daftar putih (' + check.bad.length + ' byte), harap laporkan', true);
       console.error('[BOTW] blocked diff', check.bad.slice(0, 40));
       return;
     }
-    if (check.diff === 0) { toast('没有修改，无需导出'); return; }
+    if (check.diff === 0) { toast('Tidak ada perubahan, tidak perlu ekspor'); return; }
     var changes = summarizeChanges();
     downloadBytes(save.getArrayBuffer(), 'game_data.sav');
     var summary = changes.length
-      ? changes.slice(0, 3).join('；') + (changes.length > 3 ? '；+ ' + (changes.length - 3) + ' 项' : '')
-      : '无修改';
-    toast('已下载 game_data.sav（' + formatBytes(fileSize) + '）：' + summary + '。请关闭模拟器后覆盖对应槽位，再重新载入确认。', false, 6500);
+      ? changes.slice(0, 3).join('; ') + (changes.length > 3 ? '; + ' + (changes.length - 3) + ' lainnya' : '')
+      : 'Tidak ada perubahan';
+    toast('game_data.sav diunduh (' + formatBytes(fileSize) + '): ' + summary + '. Tutup emulator, timpa slot yang sesuai, lalu muat ulang untuk memastikan.', false, 6500);
   }
 
   function resetChanges() {
     if (!originalBytes) return;
     var s = BotWSave.fromBuffer(originalBytes.slice());
-    if (!s.load()) { toast('还原失败', true); return; }
+    if (!s.load()) { toast('Gagal mengembalikan', true); return; }
     save = s;
     save.setTeleportEnabled(false);
     state.teleportEnabled = false;
     var p = save.getPosition();
     teleportOriginal = p ? { x: p.x, y: p.y, z: p.z, map: save.getMap(), mapType: save.getMapType() } : null;
     renderAll();
-    toast('已还原到载入时状态');
+    toast('Dikembalikan ke kondisi saat dimuat');
   }
 
   /* ================= xnavi 最新存档 ================= */
@@ -1349,7 +1349,7 @@
       var b = $(id);
       if (!b) return;
       b.disabled = !!on;
-      b.textContent = on ? '正在读取 xnavi…' : '从 xnavi 读取最新档';
+      b.textContent = on ? 'Membaca dari xnavi…' : 'Baca save terbaru dari xnavi';
     });
   }
 
@@ -1357,12 +1357,12 @@
     var notice = $('naviNotice');
     if (location.protocol === 'file:') {
       if (notice) notice.classList.remove('hidden');
-      toast('当前是 file://，不能连本机 xnavi；请用 http://127.0.0.1:8766/botw/save-edit/editor.html 打开。', true, 6500);
+      toast('Saat ini file://, tidak bisa terhubung ke xnavi lokal; buka lewat http://127.0.0.1:8766/botw/save-edit/editor.html.', true, 6500);
       return;
     }
     if (notice) notice.classList.add('hidden');
     setNaviBusy(true);
-    toast('正在向 xnavi 要最新存档…', false, 4000);
+    toast('Meminta save terbaru dari xnavi…', false, 4000);
     var timer = null;
     resolveNaviSaveUrl().then(function (url) {
       var ctrl = window.AbortController ? new AbortController() : null;
@@ -1385,14 +1385,14 @@
           modified: Date.now()
         });
         if (!ok) return;
-        toast('已从 xnavi 读取最新档' + (saveSlot ? ' · 槽 ' + saveSlot : '') +
-          ' · ' + BotWSave.formatPlaytime(save.getPlaytime()) + ' · ' + save.items.length + ' 件', false, 5000);
+        toast('Save terbaru dibaca dari xnavi' + (saveSlot ? ' · Slot ' + saveSlot : '') +
+          ' · ' + BotWSave.formatPlaytime(save.getPlaytime()) + ' · ' + save.items.length + ' item', false, 5000);
       })
       .catch(function (err) {
         if (timer) clearTimeout(timer);
         setNaviBusy(false);
-        toast('连不上 xnavi。确认 xnavi 已启动；或用「打开存档」手动选文件。' +
-          (err && err.name === 'AbortError' ? '（超时）' : ''), true, 6500);
+        toast('Tidak bisa terhubung ke xnavi. Pastikan xnavi sudah berjalan; atau pilih file manual lewat "Buka Save".' +
+          (err && err.name === 'AbortError' ? ' (timeout)' : ''), true, 6500);
       });
   }
 

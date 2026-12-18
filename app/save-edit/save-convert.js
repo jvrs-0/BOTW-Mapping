@@ -21,7 +21,7 @@
   'use strict';
 
   var V15 = 0x471B, V16 = 0x471E, V19 = 0x4730;
-  var EXTRA_16 = 0xF3316ABB;   // Ichigeki_Pedestal_Appear：1.6 比 1.5 多的一条 flag
+  var EXTRA_16 = 0xF3316ABB;   // Ichigeki_Pedestal_Appear: 1.6 比 1.5 多的一条 flag
   var EXTRA_16_NAME = 'Ichigeki_Pedestal_Appear';
 
   // 1.9.0（2026-02-17，Switch 2 Edition 时期）比 1.6 多的 4 条 flag（实测 1.9 存档，值均为 0；romfs 1.6 字典里无名称）
@@ -71,7 +71,7 @@
     0x43C96BC7, // DeadHorse_ManeName
     0x530DD198, // MemoryPhotoSaveDistrictName
     0x55A22047, // CookMaterialName3
-    0x5F283289, // PorchItem（物品名）
+    0x5F283289, // PorchItem (物品名)
     0x6150C6BE, // Horse_ReinsName
     0x708311BC, // EquipStandSword_Slot
     0x71FE692E, // DeadHorse_ActorName
@@ -107,9 +107,9 @@
   function parse(input) {
     var u8 = input instanceof Uint8Array ? input : new Uint8Array(input);
     var len = u8.length;
-    if (len < 16) fail('文件太小（' + len + ' 字节），不是 game_data.sav');
+    if (len < 16) fail('File terlalu kecil (' + len + ' byte), bukan game_data.sav');
     var n = (len - 16) / 8;
-    if (n !== Math.floor(n) || n < 1000) fail('结构异常：条目数 ' + n + '，不是有效的 game_data.sav');
+    if (n !== Math.floor(n) || n < 1000) fail('Struktur tidak wajar: jumlah entri ' + n + ', bukan game_data.sav yang valid');
     var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
 
     // 端序判定：先看哨兵 0xFFFFFFFF，再用「hash 升序」验证——端序读错时顺序会立刻乱掉
@@ -128,7 +128,7 @@
       var nm = versionName(vid, len);
       cands.push({ le: le, vid: vid, name: nm, known: !!nm });
     }
-    if (!cands.length) fail('无法识别：不是旷野之息存档，或哈希表顺序异常（文件可能损坏）');
+    if (!cands.length) fail('Tidak dikenali: bukan save Breath of the Wild, atau urutan tabel hash tidak wajar (file mungkin rusak)');
     var pick = null, c;
     for (c = 0; c < cands.length; c++) { if (cands[c].known) { pick = cands[c]; break; } }
     if (!pick) pick = cands[0];
@@ -192,18 +192,18 @@
       targetSize = src.size;
     } else {
       var fmt = FORMATS[want];
-      if (!fmt) fail('未知目标版本：' + want);
+      if (!fmt) fail('Versi target tidak dikenal: ' + want);
       targetId = fmt.id;
       targetName = want;
       targetSize = fmt.size;
       var srcFmt = FORMATS[src.version];
       if (!srcFmt || srcFmt.id !== src.versionId || srcFmt.size !== src.size) {
-        fail('当前存档是 v' + src.version + '，暂只支持 v1.5 / v1.6 / v1.9 之间的版本转换；' +
-             '旧版本请选「保持源版本（只换字节序）」，让目标游戏读档时自行升级。');
+        fail('Save saat ini adalah v' + src.version + ', saat ini hanya mendukung konversi antara v1.5 / v1.6 / v1.9; ' +
+             'untuk versi lama, pilih "Pertahankan versi sumber (hanya ganti endianness)" agar game target meng-upgrade sendiri saat load.');
       }
     }
     if (targetId === src.versionId && le === src.le) {
-      fail('源存档已经是该格式，不需要转换');
+      fail('Save sumber sudah berformat ini, tidak perlu konversi');
     }
 
     // 目标 hash 序列：源 hash 去掉目标版本没有的、补上目标版本新增的（升序插入）
@@ -212,7 +212,7 @@
     var i, h;
     var srcE = extrasOf(src.version);
     var tgtE = extrasOf(targetName);
-    if (!srcE || !tgtE) fail('不支持的版本组合：v' + src.version + ' → v' + targetName);
+    if (!srcE || !tgtE) fail('Kombinasi versi tidak didukung: v' + src.version + ' → v' + targetName);
     var srcSet = {}, tgtSet = {};
     for (i = 0; i < srcE.length; i++) srcSet[srcE[i]] = true;
     for (i = 0; i < tgtE.length; i++) tgtSet[tgtE[i]] = true;
@@ -238,7 +238,7 @@
     }
 
     if (hashes.length * 8 + 16 !== targetSize) {
-      fail('内部错误：目标条目数 ' + hashes.length + ' 与目标体积不符');
+      fail('Kesalahan internal: jumlah entri target ' + hashes.length + ' tidak sesuai dengan ukuran target');
     }
 
     // 源值分组（保留出现次序）
@@ -279,18 +279,18 @@
 
     // 自校验：重新解析，逐条比对
     var check = parse(out);
-    if (check.versionId !== targetId || check.size !== targetSize) fail('校验失败：产物版本/体积不符');
-    if (check.records.length !== expect.length) fail('校验失败：条目数不符');
+    if (check.versionId !== targetId || check.size !== targetSize) fail('Validasi gagal: versi/ukuran hasil tidak cocok');
+    if (check.records.length !== expect.length) fail('Validasi gagal: jumlah entri tidak cocok');
     for (i = 0; i < expect.length; i++) {
       var a = check.records[i], e = expect[i];
-      if (a.h !== e.h) fail('校验失败：第 ' + i + ' 条 hash 不符');
+      if (a.h !== e.h) fail('Validasi gagal: entri ke-' + i + ' hash tidak cocok');
       var got = e.kind === 'raw' ? a.raw : a.v;
       if (e.kind === 'raw') {
         if (got[0] !== e.payload[0] || got[1] !== e.payload[1] || got[2] !== e.payload[2] || got[3] !== e.payload[3]) {
-          fail('校验失败：第 ' + i + ' 条字符串值不符');
+          fail('Validasi gagal: entri ke-' + i + ' nilai string tidak cocok');
         }
       } else if (got !== e.payload) {
-        fail('校验失败：第 ' + i + ' 条数值不符');
+        fail('Validasi gagal: entri ke-' + i + ' nilai angka tidak cocok');
       }
     }
 
