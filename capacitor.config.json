@@ -1,0 +1,8 @@
+{
+  "appId": "com.jvrs0.botwmapping",
+  "appName": "BOTW Mapping",
+  "webDir": "app",
+  "server": {
+    "androidScheme": "https"
+  }
+}
