@@ -1,6 +1,6 @@
 # Breath of the Wild · Interactive Map
 
-**[简体中文](README.md) | English**
+**[Bahasa Indonesia](README.md) | **English** | [简体中文](README_ZH.md)**
 
 An interactive map of *The Legend of Zelda: Breath of the Wild* (Simplified Chinese / English bilingual) — multi-layer markers, collection tracking, and real-time player navigation.
 
