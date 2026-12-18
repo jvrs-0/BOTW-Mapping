@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>旷野之息 互动地图 · 简体中文多图层版</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 6h4l3 3H9l-3-3zm10 0h10v4l-4 2-3-4-3 2V6zM5 10h5l3 3H8l-3-3zm7 4h4l3 3h-4l-3-3zm7 4h4l3 3h-4l-3-3z' fill='%23f2c94c' opacity='.9'/></svg>">
-<link rel="stylesheet" href="css/style.css?v=93&b=20261209">
+<link rel="stylesheet" href="css/style.css?v=94&b=20261209">
 <link rel="stylesheet" href="voice-memories-botw/vm-style.css?v=3&b=20261216">
 <style>
 /* P4c：营地行图标用图钉 PNG（camp_pin）；卡片内武器清单可点（链装备卡） */
@@ -97,7 +97,7 @@
 
     <footer class="side-foot">
       <p class="foot-version"><span>BOTWMAP 1.9.0 © 2026 yalincc</span><button type="button" id="btnChangelog" class="foot-cl-btn" title="查看版本更新公告" data-i18n="foot.changelog" data-i18n-title="foot.changelog.title">📢 更新公告</button></p>
-      <p>GitHub <a href="https://github.com/yalincc/BOTWmap" target="_blank" rel="noopener">https://github.com/yalincc/BOTWmap</a></p>
+      <p>GitHub <a href="https://github.com/jvrs-0/BOTW-Mapping" target="_blank" rel="noopener">jvrs-0/BOTW-Mapping</a> · Terjemahan Indonesia / fork dari <a href="https://github.com/yalincc/BOTWmap" target="_blank" rel="noopener">yalincc/BOTWmap</a> (MIT)</p>
     </footer>
   </aside>
 
@@ -213,6 +213,7 @@
         <div class="st-options" id="stLang">
           <button class="st-opt" data-v="zh" data-i18n="settings.lang.zh">简体中文</button>
           <button class="st-opt" data-v="en" data-i18n="settings.lang.en">English</button>
+          <button class="st-opt" data-v="id" data-i18n="settings.lang.id">Bahasa Indonesia</button>
         </div>
       </div>
 
@@ -306,9 +307,9 @@
     <div id="infoCard" class="fd-card hidden">
       <div class="card-head fd-card-head tk-grip">
         <span id="cardCat" class="chip fd-chip tk-chip"></span>
-        <span id="cardDoneTick" class="tk-done-tick hidden" title="已完成">✓</span>
+        <span id="cardDoneTick" class="tk-done-tick hidden" title="已完成" data-i18n-title="card.doneTick">✓</span>
         <span class="tk-grip-acts" id="cardHeadActs">
-          <button type="button" id="cardMobExpand" class="tk-icon-btn mob-only mob-expand-btn" title="展开/收起">⤢</button>
+          <button type="button" id="cardMobExpand" class="tk-icon-btn mob-only mob-expand-btn" title="展开/收起" data-i18n-title="card.expandToggle">⤢</button>
           <button id="cardClose" class="card-close fd-card-close tk-close" aria-label="关闭">×</button>
         </span>
       </div>
@@ -382,8 +383,11 @@
 
 <script src="data/i18n/zh.js?v=20&b=20261209"></script>
 <script src="data/i18n/en.js?v=19&b=20261208"></script>
+<script src="data/i18n/id.js?v=1"></script>
 <script src="data/i18n/quests_en.js?v=1&b=1641016"></script>
-<script src="js/i18n.js?v=5&b=20261208"></script>
+<script src="data/i18n/quests_id.js?v=1"></script>
+<script src="data/i18n/inline_id.js?v=1"></script>
+<script src="js/i18n.js?v=6&b=20261208"></script>
 <script src="js/data.js?v=8&b=20261208"></script>
 <script src="js/enemies.js?v=4&b=20261107"></script>
 <!-- 官方缩放链 tier 视图数据件与混装模块（§12 官方缩放） -->
@@ -402,7 +406,7 @@
 <script src="js/map.js?v=72&b=20261216"></script>
 <script src="js/card-layout.js?v=12&b=20261209"></script>
 <script src="js/spot-mark.js?v=1&b=1641016"></script>
-<script src="js/ui.js?v=118&b=20261216"></script>
+<script src="js/ui.js?v=119&b=20261216"></script>
 <script src="js/main.js?v=13&b=20261203"></script>
 <script src="js/korok_paths.js?v=1&b=20261122"></script>
 <script src="data/marker_heights.js?v=1&b=20261122"></script>
@@ -422,7 +426,7 @@
 <script src="js/quest/quest-canvas.js?v=9&b=20261210"></script>
 <script src="js/quest/quest-flow.js?v=3&b=1641016"></script>
 <script src="js/quest/quest-panel.js?v=7&b=20261208"></script>
-<script src="js/quest/quest-card.js?v=17&b=20261210"></script>
+<script src="js/quest/quest-card.js?v=18&b=20261210"></script>
 <script src="js/quest.js?v=25&b=1641016"></script>
 <!-- P4a：武器图鉴库（196 条，含营地来源）+ 营地刷点表（卡片内定位反查，L3 图层属 P4c） -->
 <script src="data/weapon_dex.js?v=3&b=1641016"></script>
