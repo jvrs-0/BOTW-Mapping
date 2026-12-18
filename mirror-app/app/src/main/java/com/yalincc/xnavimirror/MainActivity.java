@@ -494,4 +494,178 @@ public class MainActivity extends Activity {
         HttpURLConnection c = null;
         try {
             c = (HttpURLConnection) new URL(origin + "/pos").openConnection();
-            c.setC
+            c.setConnectTimeout(1800);
+            c.setReadTimeout(1800);
+            c.setRequestProperty("Connection", "close");
+            if (c.getResponseCode() == 200) {
+                InputStream in = c.getInputStream();
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                String body = bo.toString("UTF-8");
+                if (body.contains("\"xnavi\"") || body.contains("\"verified\"")) return body;
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.disconnect();
+        }
+        return null;
+    }
+
+    /* ---------- URL 规整 ---------- */
+
+    static String normalize(String raw) {
+        String s = raw.trim();
+        if (s.startsWith("http://") || s.startsWith("https://")) {
+            String path = s.substring(s.indexOf("://") + 3);
+            if (path.indexOf('/') < 0) s += DEFAULT_PATH;
+            return s;
+        }
+        int slash = s.indexOf('/');
+        if (slash < 0) s += DEFAULT_PATH;
+        return "http://" + s;
+    }
+
+    static String originOf(String url) {
+        int i = url.indexOf('/', url.indexOf("://") + 3);
+        return i < 0 ? url : url.substring(0, i);
+    }
+
+    /* ---------- 打开前探测：xnavi 是否在线 ---------- */
+
+    private void probeAndOpen(String url) {
+        if (openBtn != null) openBtn.setEnabled(false);
+        if (status != null) status.setText("检测 xnavi…");
+        final String origin = originOf(url);
+        new Thread(() -> {
+            String body = probePosBody(origin);
+            final String result = (body == null) ? null : (body.contains("\"ok\":true") ? "ok" : "notok");
+            runOnUiThread(() -> {
+                if (openBtn != null) openBtn.setEnabled(true);
+                if ("ok".equals(result)) {
+                    status.setText("✅ xnavi 在线");
+                    openMirror(url);
+                } else if ("notok".equals(result)) {
+                    status.setText("⚠ xnavi 在线，等待游戏锁定定位");
+                    openMirror(url);
+                } else {
+                    status.setText("✗ 连不上，请确认电脑 xnavi 已启动且同一 Wi-Fi");
+                }
+            });
+        }).start();
+    }
+
+    /* ---------- WebView 镜像页 ---------- */
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void openMirror(String url) {
+        currentUrl = url;
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(KEY_URL, url).apply();
+        recordHistory(url);
+        hideSystemUi();
+
+        if (web == null) {
+            web = new WebView(this);
+            web.getSettings().setJavaScriptEnabled(true);
+            web.getSettings().setDomStorageEnabled(true);
+            web.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                    if (req.isForMainFrame()) {
+                        Toast.makeText(MainActivity.this,
+                                "连接中断，请确认电脑上 xnavi 仍在运行", Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+        }
+        setContentView(web);
+        web.loadUrl(url);
+        Toast.makeText(this, "按返回键可呼出快捷菜单", Toast.LENGTH_SHORT).show();
+    }
+
+    private void showWebMenu() {
+        String orientLabel = orientMode == 1 ? "横屏锁定" : (orientMode == 2 ? "竖屏锁定" : "自动旋转");
+        String[] items = new String[]{
+                "强制刷新（清缓存重载）",
+                "屏幕方向：" + orientLabel + "（点击切换）",
+                "屏幕常亮：" + (keepScreenOn ? "已开启" : "已关闭") + "（点击切换）",
+                "切换连接（返回首页）",
+                "退出应用"
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("Xnavi 快捷菜单")
+                .setItems(items, (d, which) -> {
+                    if (which == 0 && web != null) {
+                        web.clearCache(true);
+                        web.reload();
+                        Toast.makeText(this, "已清缓存并刷新", Toast.LENGTH_SHORT).show();
+                    } else if (which == 1) {
+                        orientMode = (orientMode + 1) % 3;
+                        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putInt(KEY_ORIENT, orientMode).apply();
+                        applyOrientation();
+                        String next = orientMode == 1 ? "横屏锁定" : (orientMode == 2 ? "竖屏锁定" : "自动旋转");
+                        Toast.makeText(this, "屏幕方向：" + next, Toast.LENGTH_SHORT).show();
+                    } else if (which == 2) {
+                        keepScreenOn = !keepScreenOn;
+                        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_KEEP_ON, keepScreenOn).apply();
+                        applyScreenFlags();
+                        Toast.makeText(this, "屏幕常亮：" + (keepScreenOn ? "开" : "关"), Toast.LENGTH_SHORT).show();
+                    } else if (which == 3) {
+                        if (web != null) {
+                            web.loadUrl("about:blank");
+                            web.destroy();
+                            web = null;
+                        }
+                        showHome(currentUrl);
+                    } else if (which == 4) {
+                        finish();
+                    }
+                    hideSystemUi();
+                })
+                .setOnCancelListener(d -> hideSystemUi())
+                .show();
+    }
+
+    private void hideSystemUi() {
+        View d = getWindow().getDecorView();
+        d.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        applyScreenFlags();
+    }
+
+    /* ---------- 返回键：网页后退 → 快捷菜单；首页双击退出 ---------- */
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            if (web != null && web.canGoBack()) {
+                web.goBack();
+                return true;
+            }
+            if (web != null) {
+                showWebMenu();
+                return true;
+            }
+            long now = System.currentTimeMillis();
+            if (now - lastBackTs < 2000) {
+                finish();
+            } else {
+                lastBackTs = now;
+                Toast.makeText(this, "再按一次退出", Toast.LENGTH_SHORT).show();
+            }
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+}
