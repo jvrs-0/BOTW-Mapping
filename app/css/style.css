@@ -1306,49 +1306,72 @@ body.sidebar-collapsed #liveStatus { left: 50%; }
 }
 .fd-actions .btn.danger:hover { background: rgba(224,102,95,.15); }
 
-/* ============ 多语言适配（i18n English Layout Rules） ============ */
-html[lang="en"] .fd-l {
+/* ============ 多语言适配（i18n English / Indonesian Layout Rules） ============ */
+html[lang="en"] .fd-l,
+html[lang="id"] .fd-l {
   flex: 0 0 68px;
   letter-spacing: normal;
 }
 html[lang="en"] .meta-label,
+html[lang="id"] .meta-label,
 html[lang="en"] .usage-label,
+html[lang="id"] .usage-label,
 html[lang="en"] .card-body .row-label,
-html[lang="en"] .card-body .row > span:first-child:not(.korok-zoom) {
+html[lang="id"] .card-body .row-label,
+html[lang="en"] .card-body .row > span:first-child:not(.korok-zoom),
+html[lang="id"] .card-body .row > span:first-child:not(.korok-zoom) {
   flex: 0 0 68px;
   letter-spacing: normal;
 }
-html[lang="en"] .tk-mk {
+html[lang="en"] .tk-mk,
+html[lang="id"] .tk-mk {
   flex: 0 0 68px;
   letter-spacing: normal;
 }
-html[lang="en"] .tk-plabel {
+html[lang="en"] .tk-plabel,
+html[lang="id"] .tk-plabel {
   letter-spacing: normal;
 }
-html[lang="en"] .side-tab {
+html[lang="en"] .side-tab,
+html[lang="id"] .side-tab {
   letter-spacing: 0;
   font-size: 12px;
 }
-html[lang="en"] .layer-actions {
+html[lang="en"] .layer-actions,
+html[lang="id"] .layer-actions {
   flex-wrap: wrap;
   gap: 6px;
 }
-html[lang="en"] .layer-actions .mini {
+html[lang="en"] .layer-actions .mini,
+html[lang="id"] .layer-actions .mini {
   padding: 4px 6px;
   font-size: 11.5px;
   white-space: nowrap;
 }
-html[lang="en"] .st-opt {
+html[lang="en"] .st-opt,
+html[lang="id"] .st-opt {
   padding: 6px 12px;
   font-size: 13px;
 }
 @media (max-width: 760px) {
-  html[lang="en"] .tool .label {
+  html[lang="en"] .tool .label,
+  html[lang="id"] .tool .label {
     font-size: 10px;
   }
-  html[lang="en"] .tool {
+  html[lang="en"] .tool,
+  html[lang="id"] .tool {
     padding: 8px 1px;
   }
+}
+
+/* 印尼语标签更长：加宽标签列 */
+html[lang="id"] .fd-l,
+html[lang="id"] .meta-label,
+html[lang="id"] .usage-label,
+html[lang="id"] .card-body .row-label,
+html[lang="id"] .card-body .row > span:first-child:not(.korok-zoom),
+html[lang="id"] .tk-mk {
+  flex: 0 0 86px;
 }
 
 /* ---------- 版本更新公告弹窗 ---------- */
