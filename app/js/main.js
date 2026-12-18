@@ -7,14 +7,15 @@
   const sideCollapseBtn = document.getElementById('sideCollapse');
   const K_SIDE_COLLAPSE = 'botwmap.sidebarCollapsed.v1';
 
+  const T = (k, f) => (window.I18N && window.I18N.t) ? window.I18N.t(k, f) : f;
   // 桌面端侧栏折叠：初始化前先恢复状态（影响 canvas 宽度，必须先于 new BotwMap）
   let sideCollapsed = false;
   try { sideCollapsed = localStorage.getItem(K_SIDE_COLLAPSE) === '1'; } catch (e) {}
   function applySideCollapsed(c) {
     sidebar.classList.toggle('collapsed', c);
     document.body.classList.toggle('sidebar-collapsed', c);
-    sideCollapseBtn.textContent = c ? '展开 ›' : '‹ 收起';
-    sideCollapseBtn.title = c ? '展开侧栏' : '收起侧栏';
+    sideCollapseBtn.textContent = c ? T('side.expand', '展开 ›') : '‹ ' + T('side.foldShort', '收起');
+    sideCollapseBtn.title = c ? T('side.expandTitle', '展开侧栏') : T('side.collapse', '收起侧栏');
   }
   applySideCollapsed(sideCollapsed);
 
@@ -46,8 +47,8 @@
     sideMask.classList.toggle('hidden', !open);
     document.body.classList.toggle('mobile-sidebar-open', open);
     if (window.innerWidth <= 760) {
-      sideCollapseBtn.textContent = open ? '‹ 收起' : '展开 ›';
-      sideCollapseBtn.title = open ? '收起侧栏' : '展开侧栏';
+      sideCollapseBtn.textContent = open ? '‹ ' + T('side.foldShort', '收起') : T('side.expand', '展开 ›');
+      sideCollapseBtn.title = open ? T('side.collapse', '收起侧栏') : T('side.expandTitle', '展开侧栏');
     }
   }
   window.closeMobileSidebar = function () {

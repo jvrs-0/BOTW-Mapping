@@ -619,7 +619,7 @@ const UI = (() => {
       const on = d.items.filter(fn => fn()).length;
       const isEn = window.I18N && window.I18N.getLang() === 'en';
       if (isEn) {
-        btn.textContent = on === total ? 'Clear' : (on === 0 ? 'Select' : 'Select (' + on + '/' + total + ')');
+        btn.textContent = on === total ? __L('Clear') : (on === 0 ? __L('Select') : __L('Select (') + on + '/' + total + ')');
       } else {
         btn.textContent = on === total ? '清空本组' : (on === 0 ? '全选本组' : '全选（' + on + '/' + total + '）');
       }
@@ -660,7 +660,7 @@ const UI = (() => {
       if (!btn) continue;
       const on = keys.filter(k => map.enabled.has(k)).length;
       if (isEn) {
-        btn.textContent = on === keys.length ? 'Clear' : (on === 0 ? 'Select' : `Select (${on}/${keys.length})`);
+        btn.textContent = on === keys.length ? __L('Clear') : (on === 0 ? __L('Select') : __L('Select (') + on + '/' + keys.length + ')');
       } else {
         btn.textContent = on === keys.length ? '清空本组' : (on === 0 ? '全选本组' : `全选（${on}/${keys.length}）`);
       }
