@@ -163,6 +163,8 @@ window.BOTW_I18N.zh = {
   "cat.dragon": "龙",
 
   // 卡片通用字段与按钮
+  "card.expandToggle": "展开/收起",
+  "card.doneTick": "已完成",
   "card.copy": "[复制]",
   "card.copy.title": "复制名称",
   "card.region": "区域",

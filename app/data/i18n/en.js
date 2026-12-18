@@ -163,6 +163,8 @@ window.BOTW_I18N.en = {
   "cat.dragon": "Dragon",
 
   // Card Common Fields & Buttons
+  "card.expandToggle": "Expand / Collapse",
+  "card.doneTick": "Completed",
   "card.copy": "[Copy]",
   "card.copy.title": "Copy Name",
   "card.region": "Region",
