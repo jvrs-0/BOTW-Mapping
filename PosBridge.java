@@ -209,5 +209,4 @@ final class PosBridge {
     private static String notReady() {
         return "{\"ok\":false,\"app\":\"xnavi\",\"verified\":false}";
     }
-  }
-              
+}
