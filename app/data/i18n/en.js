@@ -371,6 +371,8 @@ window.BOTW_I18N.en = {
   "map.cleanRestore": "Restore UI",
   "map.unlocated": "No fix",
   "side.expand": "Expand ›",
+  "side.foldShort": "Collapse",
+  "side.expandTitle": "Expand Sidebar",
   "save.tip.master": "Master Mode saves are stored in slot folders <code>6</code> and <code>7</code> (Normal Mode uses slots <code>0</code>–<code>5</code>)."
 };
 

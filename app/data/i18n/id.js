@@ -379,5 +379,7 @@ window.BOTW_I18N.id = {
   "map.cleanRestore": "Tampilkan UI",
   "map.unlocated": "Belum terkunci",
   "side.expand": "Buka ›",
+  "side.foldShort": "Ciutkan",
+  "side.expandTitle": "Buka Sidebar",
   "save.tip.master": "Save Master Mode disimpan di folder slot <code>6</code> dan <code>7</code> (Mode Normal memakai slot <code>0</code>–<code>5</code>)."
 };

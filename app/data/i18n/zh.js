@@ -371,6 +371,8 @@ window.BOTW_I18N.zh = {
   "map.cleanRestore": "恢复界面",
   "map.unlocated": "未定位",
   "side.expand": "展开 ›",
+  "side.foldShort": "收起",
+  "side.expandTitle": "展开侧栏",
   "save.tip.master": "大师模式存档位于 <code>6</code>、<code>7</code> 号槽文件夹（普通模式为 <code>0</code>~<code>5</code> 号槽）。"
 };
 
