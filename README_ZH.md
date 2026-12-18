@@ -1,6 +1,6 @@
 # 旷野之息 · 互动地图
 
-**[English](README_EN.md) | 简体中文**
+**[Bahasa Indonesia](README.md) | [English](README_EN.md) | **简体中文****
 
 《塞尔达传说：旷野之息》简体中文多图层互动地图 · 收集进度追踪 · 实时角色导航
 
