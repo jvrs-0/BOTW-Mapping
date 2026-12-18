@@ -711,7 +711,7 @@
     saveCfg();
     if (showToast) {
       showHostToast(cfg.enabled
-        ? (isEn() ? ('Voice navigation ON (' + packDisplayName(cfg.pack) + ')') : ('已开启语音导航（' + packDisplayName(cfg.pack) + '）'))
+        ? (isEn() ? (__L('Voice navigation ON (') + packDisplayName(cfg.pack) + ')') : ('已开启语音导航（' + packDisplayName(cfg.pack) + '）'))
         : tr('voice.toastOff', '已关闭语音导航', 'Voice navigation OFF'));
     }
   }
