@@ -454,13 +454,13 @@ const UI = (() => {
       const g = document.createElement('div');
       g.className = 'lg';
       const gLabel = document.createElement('span');
-      gLabel.textContent = (window.I18N && window.I18N.getLang() === 'en') ? window.I18N.t('group.材料', 'Materials') : '材料 · 采集';
+      gLabel.textContent = (window.I18N && window.I18N.getLang() === 'en') ? window.I18N.t('group.材料', __L('Materials')) : '材料 · 采集';
       const gBtn = document.createElement('button');
       gBtn.type = 'button';
       gBtn.className = 'lg-btn';
       gBtn.dataset.group = '材料';
       gBtn.title = '全选 / 清空所有材料';
-      gBtn.textContent = (window.I18N && window.I18N.getLang() === 'en') ? 'Select' : '全选本组';
+      gBtn.textContent = (window.I18N && window.I18N.getLang() === 'en') ? __L('Select') : '全选本组';
       g.appendChild(gLabel);
       g.appendChild(gBtn);
       grp.appendChild(g);
@@ -635,7 +635,7 @@ const UI = (() => {
     const visRows = wrap ? wrap.querySelectorAll('.lg-group:not([data-group="材料"]) .lrow') : [];
     let shown = 0, total = visRows.length;
     visRows.forEach(r => { if (r.classList.contains('on')) shown++; });
-    $('layerCount').textContent = shown + '/' + total + (isEn ? ' Layers' : ' 图层');
+    $('layerCount').textContent = shown + '/' + total + (isEn ? __L(' Layers') : ' 图层');
     // 分组按钮状态
     const byKey = Object.assign({}, VIRTUAL_CATS);
     map.data.categories.forEach(c => byKey[c.key] = c);
@@ -697,7 +697,7 @@ const UI = (() => {
         const total = map.MATS.materials.length;
         const on = map.matIds.size;
         mbtn.textContent = isEn
-          ? (on === total ? 'Clear' : (on === 0 ? 'Select' : `Select (${on}/${total})`))
+          ? (on === total ? __L('Clear') : (on === 0 ? __L('Select') : (__L("Select (") + (on) + "/" + (total) + ")")))
           : (on === total ? '清空本组' : (on === 0 ? '全选本组' : `全选（${on}/${total}）`));
         mbtn.style.opacity = on === total ? '1' : '0.75';
       }
@@ -707,7 +707,7 @@ const UI = (() => {
         const list = map.MATS.materials.filter(m => m.cat === cat);
         const n = list.length;
         const total = list.reduce((sum, m) => sum + m.count, 0);
-        el.textContent = n ? (isEn ? `${n} types · ${total} pts` : `${n}种 · ${total}点`) : '';
+        el.textContent = n ? (isEn ? ("" + (n) + __L(" types · ") + (total) + __L(" pts")) : `${n}种 · ${total}点`) : '';
       }
     }
   }
@@ -778,7 +778,7 @@ const UI = (() => {
     const isEn = window.I18N && window.I18N.getLang() === 'en';
     btn.classList.toggle('synced', !!synced);
     if (synced) {
-      btn.textContent = isEn ? '✓ Save Synced · Reload' : '✓ 存档已同步 · 重新加载';
+      btn.textContent = isEn ? __L('✓ Save Synced · Reload') : '✓ 存档已同步 · 重新加载';
     } else if (window.I18N && typeof window.I18N.t === 'function') {
       btn.textContent = window.I18N.t('save.loadBtn');
     } else {
@@ -805,7 +805,7 @@ const UI = (() => {
       const rows = items.map(([n, d, t], i) => {
         const col2 = i % 2 === 1 ? ' col2' : '';
         if (d == null) {
-          return `<div class="prog-row pending${col2}"><span class="pr-name" title="${esc(n)}">${esc(n)}</span><span class="pr-val">${isEn ? 'Pending' : '待接'}</span></div>`;
+          return `<div class="prog-row pending${col2}"><span class="pr-name" title="${esc(n)}">${esc(n)}</span><span class="pr-val">${isEn ? __L('Pending') : '待接'}</span></div>`;
         }
         const done = Number(d) || 0, total = Number(t) || 0;
         const rowDone = total > 0 && done >= total ? ' done' : '';
@@ -819,50 +819,50 @@ const UI = (() => {
     /* —— 探索（存档优先，本地标点兜底）—— */
     const exp = [];
     const scE = (window.__saveCounts && window.__saveCounts.explore) || {};
-    [['shrine', isEn ? 'Shrines' : '神庙', 'shrine'], ['tower', isEn ? 'Towers' : '希卡塔', 'tower'], ['beast', isEn ? 'Divine Beasts' : '神兽', 'beast']].forEach(([key, name, lck]) => {
+    [['shrine', isEn ? __L('Shrines') : '神庙', 'shrine'], ['tower', isEn ? __L('Towers') : '希卡塔', 'tower'], ['beast', isEn ? __L('Divine Beasts') : '神兽', 'beast']].forEach(([key, name, lck]) => {
       const saved = (lc && lc[lck]) ? lc[lck] : (scE[lck] != null ? [scE[lck], null] : null);
       const [d, t] = saved && saved[1] != null ? saved : catCount(key);
       if (t) exp.push([name, d, t]);
     });
     const kSaved = (lc && lc.korok) ? lc.korok : (scE.korok != null ? [scE.korok, null] : null);
     const [kd, kt] = kSaved && kSaved[1] != null ? kSaved : catCount('seed');
-    if (kt) exp.push([isEn ? 'Koroks' : '克洛格', kd, kt]);
+    if (kt) exp.push([isEn ? __L('Koroks') : '克洛格', kd, kt]);
     const m = memoryCounts();
     const mSaved = k => (lc && lc[k]) ? lc[k][0] : (scE[k] != null ? scE[k] : null);
     const photoDone = mSaved('memory_photo') != null ? mSaved('memory_photo') : m.photo[0];
     const finalDone = mSaved('memory_final') != null ? mSaved('memory_final') : m.final[0];
-    if (m.photo[1] || photoDone) exp.push([isEn ? 'Captured Memories' : '照片记忆', photoDone, 12]);
-    if (m.final[1] || finalDone) exp.push([isEn ? 'Final Memory' : '最终回忆', finalDone, 1]);
-    html += groupHtml(isEn ? 'Exploration' : '探索', exp);
+    if (m.photo[1] || photoDone) exp.push([isEn ? __L('Captured Memories') : '照片记忆', photoDone, 12]);
+    if (m.final[1] || finalDone) exp.push([isEn ? __L('Final Memory') : '最终回忆', finalDone, 1]);
+    html += groupHtml(isEn ? __L('Exploration') : '探索', exp);
 
     /* —— 任务（4 类；QuestData/QuestDone 由任务板块提供）—— */
     const QD = window.QuestDone, QDD = window.QuestData;
     if (QD && QDD && QDD.QUESTS) {
       const qrows = [
-        ['main', isEn ? 'Main Quests' : '主线挑战'],
-        ['side', isEn ? 'Side Quests' : '支线任务'],
-        ['shrine', isEn ? 'Shrine Quests' : '神庙挑战'],
-        ['dlc', isEn ? 'DLC Quests' : 'DLC 任务']
+        ['main', isEn ? __L('Main Quests') : '主线挑战'],
+        ['side', isEn ? __L('Side Quests') : '支线任务'],
+        ['shrine', isEn ? __L('Shrine Quests') : '神庙挑战'],
+        ['dlc', isEn ? __L('DLC Quests') : 'DLC 任务']
       ].map(([cat, name]) => {
         let t = 0, d = 0;
         QDD.QUESTS.forEach(q => { if (QDD.inRow(cat, q)) { t++; if (QD.isDone(q.key)) d++; } });
         return t ? [name, d, t] : null;
       }).filter(Boolean);
-      if (qrows.length) html += groupHtml(isEn ? 'Quests' : '任务', qrows);
+      if (qrows.length) html += groupHtml(isEn ? __L('Quests') : '任务', qrows);
     }
 
     /* —— 收集 / 讨伐（随存档同步出现；localStorage 展示缓存兜底）—— */
     const sc = window.__saveCounts;
     if (sc) {
       const col = [];
-      if (sc.chest != null) col.push([isEn ? 'Chests' : '宝箱', sc.chest, 1312]);
-      if (sc.weapon != null) col.push([isEn ? 'Weapons Obtained' : '武器获得', sc.weapon, sc.weaponTotal]);
-      if (sc.pb != null) col.push([isEn ? 'Compendium · Equipment' : '图鉴·装备', sc.pb, sc.pbTotal]);
-      if (sc.pbMat != null) col.push([isEn ? 'Compendium · Materials' : '图鉴·材料', sc.pbMat, 112]);
-      if (sc.pbEnemy != null) col.push([isEn ? 'Compendium · Monsters' : '图鉴·怪物', sc.pbEnemy, sc.pbEnemyTotal || 84]);
-      html += groupHtml(isEn ? 'Collection' : '收集', col);
+      if (sc.chest != null) col.push([isEn ? __L('Chests') : '宝箱', sc.chest, 1312]);
+      if (sc.weapon != null) col.push([isEn ? __L('Weapons Obtained') : '武器获得', sc.weapon, sc.weaponTotal]);
+      if (sc.pb != null) col.push([isEn ? __L('Compendium · Equipment') : '图鉴·装备', sc.pb, sc.pbTotal]);
+      if (sc.pbMat != null) col.push([isEn ? __L('Compendium · Materials') : '图鉴·材料', sc.pbMat, 112]);
+      if (sc.pbEnemy != null) col.push([isEn ? __L('Compendium · Monsters') : '图鉴·怪物', sc.pbEnemy, sc.pbEnemyTotal || 84]);
+      html += groupHtml(isEn ? __L('Collection') : '收集', col);
       if (sc.enemy && sc.enemy.length) {
-        html += groupHtml(isEn ? 'Subjugation' : '讨伐', sc.enemy.map(e => [isEn ? (BOSS_NAME_EN[e.name] || e.en || e.name) : e.name, e.done, e.total]));
+        html += groupHtml(isEn ? __L('Subjugation') : '讨伐', sc.enemy.map(e => [isEn ? (BOSS_NAME_EN[e.name] || e.en || e.name) : e.name, e.done, e.total]));
       }
     }
     $('statsPanel').innerHTML = html;
@@ -1013,14 +1013,14 @@ const UI = (() => {
 
     const renderBody = () => {
       const isEn = window.I18N && window.I18N.getLang() === 'en';
-      if (titleEl) titleEl.textContent = isEn ? '🎉 What\'s New' : '🎉 版本更新公告';
-      if (ackBtn) ackBtn.textContent = isEn ? 'Got it' : '我知道了';
+      if (titleEl) titleEl.textContent = isEn ? __L('🎉 What\'s New') : '🎉 版本更新公告';
+      if (ackBtn) ackBtn.textContent = isEn ? __L('Got it') : '我知道了';
       if (openBtn) {
-        openBtn.textContent = isEn ? '📢 Changelog' : '📢 更新公告';
-        openBtn.title = isEn ? 'View version changelog' : '查看版本更新公告';
+        openBtn.textContent = isEn ? __L('📢 Changelog') : '📢 更新公告';
+        openBtn.title = isEn ? __L('View version changelog') : '查看版本更新公告';
       }
       body.innerHTML = ANNOUNCEMENTS.slice(0, 3).map(a => {
-        const items = (isEn ? a.en : a.zh).map(t => `<li>${esc(t)}</li>`).join('');
+        const items = (isEn ? a.en : a.zh).map(t => `<li>${esc(isEn ? __L(t) : t)}</li>`).join('');
         return `<div class="cl-ver"><div class="cl-ver-head"><span class="cl-ver-tag">${esc(a.ver)}</span><span class="cl-ver-date">${esc(a.date)}</span></div><ul class="cl-list">${items}</ul></div>`;
       }).join('');
     };
@@ -1166,14 +1166,14 @@ const UI = (() => {
     const box = $('searchResults');
     const isEn = window.I18N && window.I18N.getLang() === 'en';
     if (!hits.length) {
-      box.innerHTML = '<div class="sr-item"><span class="sr-meta">' + (isEn ? 'No results' : '无结果') + '</span></div>';
+      box.innerHTML = '<div class="sr-item"><span class="sr-meta">' + (isEn ? __L('No results') : '无结果') + '</span></div>';
     } else {
       box.innerHTML = hits.map(h => {
         const displayName = h.chest
           ? (h.chestCode + ' ' + (isEn ? (h.en || h.name) : h.name))
           : (isEn ? (h.en || h.searchName || h.name) : (h.searchName || h.name));
         const catMeta = isEn ? (h.catEn || h.catCn) : h.catCn;
-        const regionMeta = h.region ? (' · ' + esc(h.region)) : '';
+        const regionMeta = h.region ? (' · ' + esc(isEn && window.I18N && window.I18N.regionOf ? window.I18N.regionOf(h.region) : h.region)) : '';
         const isDoneItem = h.chest
           ? !!(window.ChestPanel && window.ChestPanel.isDone && window.ChestPanel.isDone(h.px))
           : (h.mat || h.quest || h.equip ? false : map._mkDone(h.mk));
@@ -1416,11 +1416,11 @@ const UI = (() => {
     // meta：区域 / 坐标 / 位置
     const pts = map.matPointsBy[m.id] || [];
     const navPoint = matPx || (pts.length ? matCenter(pts) : null);
-    $('cardMetaRegion').textContent = matPx ? nearestRegion(matPx) : (isEn ? 'Worldwide' : '全图分布');
+    $('cardMetaRegion').textContent = matPx ? nearestRegion(matPx) : (isEn ? __L('Worldwide') : '全图分布');
     $('cardMetaCoord').textContent = matPx
       ? 'X ' + map.gameCoord(matPx)[0] + ' · Z ' + map.gameCoord(matPx)[1]
       : '—';
-    $('cardMetaPos').textContent = matPx ? posLabel(m, pts, matPx) : (m.count ? (isEn ? m.count + ' locations worldwide' : '全图 ' + m.count + ' 个点位') : (isEn ? 'No fixed spawn' : '无固定刷点'));
+    $('cardMetaPos').textContent = matPx ? posLabel(m, pts, matPx) : (m.count ? (isEn ? m.count + __L(' locations worldwide') : '全图 ' + m.count + ' 个点位') : (isEn ? __L('No fixed spawn') : '无固定刷点'));
     $('cardMeta').classList.remove('hidden');
     // 用途
     $('cardUsageVal').textContent = matUsage(m);
@@ -1428,8 +1428,8 @@ const UI = (() => {
     hideBaseRows();
     let extra = '';
     extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.entry', '编号') : '编号') + '</span><span class="fd-v fd-num">' + esc(m.entry) + '</span></div>';
-    if (m.count === 0) extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.desc', '说明') : '说明') + '</span><span class="fd-v" style="color:#e8b04a">' + (isEn ? 'No fixed spawn (dynamic / habitat only)' : '无固定刷点（动态生成 / 仅栖息地）') + '</span></div>';
-    extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.layer', '图层') : '图层') + '</span><span class="fd-v">' + (map.matIds.has(m.id) ? '<span style="color:#7dffa0">' + (isEn ? 'Enabled' : '已开启') + '</span>' : (isEn ? 'Disabled (click in sidebar to enable)' : '未开启（点击侧栏「材料」行开启）')) + '</span></div>';
+    if (m.count === 0) extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.desc', '说明') : '说明') + '</span><span class="fd-v" style="color:#e8b04a">' + (isEn ? __L('No fixed spawn (dynamic / habitat only)') : '无固定刷点（动态生成 / 仅栖息地）') + '</span></div>';
+    extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.layer', '图层') : '图层') + '</span><span class="fd-v">' + (map.matIds.has(m.id) ? '<span style="color:#7dffa0">' + (isEn ? __L('Enabled') : '已开启') + '</span>' : (isEn ? __L('Disabled (click in sidebar to enable)') : '未开启（点击侧栏「材料」行开启）')) + '</span></div>';
     $('cardExtra').innerHTML = extra;
     $('cardKorok').classList.add('hidden');
     $('cardKorok').innerHTML = '';
@@ -1464,10 +1464,10 @@ const UI = (() => {
     const k = korokItems.find(x => x.id === mk.id);
     if (!k) { el.classList.add('hidden'); el.innerHTML = ''; return; }
     const isEn = window.I18N && window.I18N.getLang() === 'en';
-    $('cardCat').textContent = isEn ? ('Korok Seed · No.' + k.no) : ('克洛格的果实 · No.' + k.no);
+    $('cardCat').textContent = isEn ? (__L('Korok Seed · No.') + k.no) : ('克洛格的果实 · No.' + k.no);
     $('cardCat').style.borderColor = '#ffd700';
     $('cardCat').style.color = '#ffd700';
-    let html = '<div class="korok-shot-wrap"><img class="korok-shot" data-src="assets/korok/' + esc(k.img) + '" alt="' + (isEn ? ('Korok No.' + k.no) : ('克洛格 No.' + k.no)) + '"><span class="korok-zoom">' + (window.I18N ? window.I18N.t('card.zoom', '查看原图') : '查看原图') + '</span></div>';
+    let html = '<div class="korok-shot-wrap"><img class="korok-shot" data-src="assets/korok/' + esc(k.img) + '" alt="' + (isEn ? (__L('Korok No.') + k.no) : ('克洛格 No.' + k.no)) + '"><span class="korok-zoom">' + (window.I18N ? window.I18N.t('card.zoom', '查看原图') : '查看原图') + '</span></div>';
     const hint = isEn ? (k.hint_en || k.hint_cn || '') : (k.hint_cn || k.hint_en || '');
     html += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.solution', '解法') : '解法') + '</span><span class="fd-v fd-v-accent">' + esc(hint) + '</span></div>';
     el.innerHTML = html;
@@ -1567,7 +1567,7 @@ const UI = (() => {
         let txt;
         if (mk.cat === 'seed') {
           const kNo = mk.extra && mk.extra.korok_no ? String(mk.extra.korok_no) : String(mk.id).replace(/\D/g, '');
-          txt = (isEn ? 'Korok' : '克洛格') + (kNo ? (' No.' + kNo.padStart(3, '0')) : '');
+          txt = (isEn ? __L('Korok') : '克洛格') + (kNo ? (' No.' + kNo.padStart(3, '0')) : '');
         } else {
           txt = (isBoss ? '#' + (bossIdx + 1) + ' ' : '') + mkName;
         }
@@ -1581,8 +1581,8 @@ const UI = (() => {
     if (tickEl) {
       tickEl.classList.toggle('hidden', !done);
       tickEl.title = liveDone
-        ? (isEn ? 'Completed (from save file)' : '已完成（来自存档）')
-        : (isEn ? 'Completed (manually marked)' : '已完成（手动标记）');
+        ? (isEn ? __L('Completed (from save file)') : '已完成（来自存档）')
+        : (isEn ? __L('Completed (manually marked)') : '已完成（手动标记）');
     }
     showBaseRows();
     hideMaterialOnly();
@@ -1591,7 +1591,7 @@ const UI = (() => {
     $('cardRegion').innerHTML = '<span class="fd-l">' + (window.I18N ? window.I18N.t('card.region', '区域') : '区域') + '</span><span class="fd-v">' + esc(dispRegion) + '</span>';
     $('cardTower').innerHTML = '<span class="fd-l">' + (window.I18N ? window.I18N.t('card.tower', '塔域') : '塔域') + '</span><span class="fd-v">' + esc(dispTower) + '</span>';
     const gyH = (window.BOTW_HEIGHTS && window.BOTW_HEIGHTS.lookup) ? window.BOTW_HEIGHTS.lookup(mk.id, mk.px) : null;
-    const hSuffix = (gyH != null) ? (' · ' + (isEn ? 'Height ' : '高度 ') + gyH) : '';
+    const hSuffix = (gyH != null) ? (' · ' + (isEn ? __L('Height ') : '高度 ') + gyH) : '';
     $('cardCoord').innerHTML = '<span class="fd-l">' + (window.I18N ? window.I18N.t('card.coord', '坐标') : '坐标') + '</span><span class="fd-v fd-num">X ' + gx + ' · Z ' + gz + hSuffix + '</span>';
     if (window.CardLayout) {
       window.CardLayout.closeOthersMobile('infoCard');
@@ -1610,7 +1610,7 @@ const UI = (() => {
       if (ex.icon === 'shrine_resurrection.png') extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.type', '类型') : '类型') + '</span><span class="fd-v fd-v-blue">' + (window.I18N ? window.I18N.t('card.resurrectionShrine', '复苏神庙') : '复苏神庙') + '</span></div>';
       if (ex.type) {
         const dispTrial = isEn && window.I18N ? window.I18N.trialOf(ex.type, mk.en) : ex.type;
-        extra += '<div class="row fd-row"><span class="fd-l">' + (isEn ? 'Trial' : '试炼') + '</span><span class="fd-v fd-v-accent">' + esc(dispTrial) + '</span></div>';
+        extra += '<div class="row fd-row"><span class="fd-l">' + (isEn ? __L('Trial') : '试炼') + '</span><span class="fd-v fd-v-accent">' + esc(dispTrial) + '</span></div>';
       }
       if (ex.treasure) extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.treasure', '防具') : '防具') + '</span><span class="fd-v">' + esc(ex.treasure) + '</span></div>';
       /* V1.6.5 Q6：神庙卡「前置挑战」行 → 按神庙名反查神庙挑战（quest.name === 神庙名，42/42 全命中），
@@ -1622,7 +1622,7 @@ const UI = (() => {
         });
         if (sq) {
           const sqDisp = isEn ? (sq.en || sq.name) : (sq.msbtName || sq.name);
-          extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.challenge', '任务') : '任务') + '</span><span class="fd-v"><span class="co-link" data-q-open="' + esc(sq.key) + '" title="' + (isEn ? 'Click to open shrine quest card' : '点击打开对应神庙挑战卡') + '">' + esc(sqDisp) + '</span></span></div>';
+          extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.challenge', '任务') : '任务') + '</span><span class="fd-v"><span class="co-link" data-q-open="' + esc(sq.key) + '" title="' + (isEn ? __L('Click to open shrine quest card') : '点击打开对应神庙挑战卡') + '">' + esc(sqDisp) + '</span></span></div>';
         }
       }
     }
@@ -1641,7 +1641,7 @@ const UI = (() => {
     if (mk.cat === 'lynel') {
       const lt = window.__lynelTierOf ? window.__lynelTierOf(mk.name) : null;
       if (lt) {
-        extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.subjugate', '讨伐') : '讨伐') + '</span><span class="fd-v fd-num">' + (isEn ? 'Defeated: ' + lt.total : '已讨伐 ' + lt.total + ' 只') + '</span></div>';
+        extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.subjugate', '讨伐') : '讨伐') + '</span><span class="fd-v fd-num">' + (isEn ? __L('Defeated: ') + lt.total : '已讨伐 ' + lt.total + ' 只') + '</span></div>';
         const dispPhase = isEn && window.I18N ? window.I18N.monsterOf(lt.name[lt.cur]) : lt.name[lt.cur];
         extra += '<div class="row fd-row"><span class="fd-l">' + (window.I18N ? window.I18N.t('card.phase', '阶段') : '阶段') + '</span><span class="fd-v fd-v-accent" style="color:var(--fd-gold);font-weight:700">' + esc(dispPhase) + '</span></div>';
       }
@@ -1734,7 +1734,7 @@ const UI = (() => {
       : (window.I18N ? window.I18N.t('card.collect', '收集') : '收集');
     btn.disabled = !(map.live && map.live.online);
     btn.onclick = () => {
-      if (active) { LIVE.stopCollectMode(); toast(window.I18N && window.I18N.getLang() === 'en' ? 'Collection mode ended' : '已结束收集模式'); }
+      if (active) { LIVE.stopCollectMode(); toast(window.I18N && window.I18N.getLang() === 'en' ? __L('Collection mode ended') : '已结束收集模式'); }
       else LIVE.startCollectMode(mk.cat, mk);
       syncCollectBtn();
     };
@@ -2412,7 +2412,7 @@ const UI = (() => {
     };
     function syncSettings() {
       syncSettingsFn = syncSettings;
-      setOptBtn('stLang', window.I18N ? window.I18N.getLang() : 'zh');
+      setOptBtn('stLang', window.I18N ? (window.I18N.getUiLang ? window.I18N.getUiLang() : window.I18N.getLang()) : 'zh');
       setOptBtn('stDoneMode', S.s.doneMode);
       const exDragon = $('stExDragon');
       if (exDragon) exDragon.classList.toggle('sel', !!S.s.dragonPath);

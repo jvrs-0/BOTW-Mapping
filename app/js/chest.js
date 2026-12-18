@@ -91,7 +91,7 @@
   function triggerShort(p) {
     var t = triggerOf(p);
     if (!t) return null;
-    if (t.kind === 'dog') return isEnLang() ? ('Dug up by the ' + (t.placeEn || 'stable') + ' dog') : ('狗狗宝箱（' + t.place + '）');
+    if (t.kind === 'dog') return isEnLang() ? (__L('Dug up by the ') + (t.placeEn || 'stable') + __L(' dog')) : ('狗狗宝箱（' + t.place + '）');
     var m = {
       dlc: ['DLC 埋藏（触发才出现）', 'DLC buried (triggered)'],
       dlc_pad: ['英杰诗篇（触发才出现）', "Champions' Ballad (triggered)"],
@@ -436,7 +436,7 @@
         iconHtml +
         '<span class="lname">' + sname + '</span>' +
         '<span class="lprog">' + n + '</span>';
-      r.title = (window.I18N && window.I18N.getLang() === 'en') ? ('Click to toggle ' + sname + ' (' + n + ' spots)') : ('点击切换显示 / 隐藏 ' + SUB_NAME[sub] + '（' + n + ' 点）');
+      r.title = (window.I18N && window.I18N.getLang() === 'en') ? (__L('Click to toggle ') + sname + ' (' + n + __L(' spots)')) : ('点击切换显示 / 隐藏 ' + SUB_NAME[sub] + '（' + n + ' 点）');
       r.addEventListener('click', function () {
         cLayers[sub] = !cLayers[sub];
         r.classList.toggle('on', cLayers[sub]);
@@ -589,36 +589,36 @@
     var attr = attrOf(it.content);
     var badgeHtml = '';
     if (entry.hard) {
-      badgeHtml = '<span class="q-badge-hard" style="background:rgba(239,68,68,.16);border-color:#ef4444;color:#f87171">' + (isEn ? 'Master Mode · Sky Island' : '大师模式·浮岛平台') + '</span>';
+      badgeHtml = '<span class="q-badge-hard" style="background:rgba(239,68,68,.16);border-color:#ef4444;color:#f87171">' + (isEn ? __L('Master Mode · Sky Island') : '大师模式·浮岛平台') + '</span>';
     } else if (attr === 'DLC1' || attr === 'DLC2') {
       badgeHtml = '<span class="q-badge-hard" style="background:rgba(249,115,22,.16);border-color:#f97316;color:#fb923c">' + attr + '</span>';
     } else if (attr === '联动') {
-      badgeHtml = '<span class="q-badge-hard" style="background:rgba(126,200,169,.16);border-color:#4e9c7c;color:#7ec8a9">' + (isEn ? 'Collab' : '联动') + '</span>';
+      badgeHtml = '<span class="q-badge-hard" style="background:rgba(126,200,169,.16);border-color:#4e9c7c;color:#7ec8a9">' + (isEn ? __L('Collab') : '联动') + '</span>';
     } else if (attr === '特典') {
-      badgeHtml = '<span class="q-badge-hard" style="background:rgba(255,209,102,.16);border-color:#b8902e;color:#ffd166">' + (isEn ? 'Bonus' : '特典') + '</span>';
+      badgeHtml = '<span class="q-badge-hard" style="background:rgba(255,209,102,.16);border-color:#b8902e;color:#ffd166">' + (isEn ? __L('Bonus') : '特典') + '</span>';
     } else if (/_Aoc|_Collabo/.test(p[2] || '')) {
       /* V1.6.2 修复：只有 DLC 宝箱点才可能显示「归属待确认」；普通宝箱一律不显示 */
-      badgeHtml = '<span class="q-badge-hard" style="background:rgba(255,255,255,.1);border-color:#666;color:#aaa">' + (isEn ? 'DLC (Pending)' : 'DLC（归属待确认）') + '</span>';
+      badgeHtml = '<span class="q-badge-hard" style="background:rgba(255,255,255,.1);border-color:#666;color:#aaa">' + (isEn ? __L('DLC (Pending)') : 'DLC（归属待确认）') + '</span>';
     }
     var trgInfo = triggerOf(p);
     var isBug = !!(trgInfo && trgInfo.kind === 'bug_unreachable');
     if (isBug) {
-      badgeHtml += '<span class="q-badge-hard" style="background:rgba(239,68,68,.18);border-color:#ef4444;color:#fca5a5">' + (isEn ? '⚠️ Bug Chest' : '⚠️ 不可达Bug') + '</span>';
+      badgeHtml += '<span class="q-badge-hard" style="background:rgba(239,68,68,.18);border-color:#ef4444;color:#fca5a5">' + (isEn ? __L('⚠️ Bug Chest') : '⚠️ 不可达Bug') + '</span>';
     }
     var inGround = isChestInGround(entry);
     if (inGround) {
-      var inGroundTag = (window.I18N && window.I18N.t) ? window.I18N.t('chest.inGroundTag', '🧲 埋地') : (isEn ? '🧲 Buried' : '🧲 埋地');
+      var inGroundTag = (window.I18N && window.I18N.t) ? window.I18N.t('chest.inGroundTag', '🧲 埋地') : (isEn ? __L('🧲 Buried') : '🧲 埋地');
       badgeHtml += '<span class="q-badge-hard" style="background:rgba(234,179,8,.16);border-color:#ca8a04;color:#facc15">' + esc(inGroundTag) + '</span>';
     }
     var scaleList = (window.BOTW_CHEST_SCALING && window.BOTW_CHEST_SCALING[it.content]) || null;
     if (scaleList && scaleList.length > 1) {
-      badgeHtml += '<span class="q-badge-hard" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#7dd3fc">' + (isEn ? 'Scalable' : '可升级') + '</span>';
+      badgeHtml += '<span class="q-badge-hard" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#7dd3fc">' + (isEn ? __L('Scalable') : '可升级') + '</span>';
     }
 
     var done = window.ChestPanel.isDone(p);
     var chipName = entry.hard
-      ? (isEn ? 'Master Mode Chest' : '大师模式宝箱')
-      : (isEn ? 'Chest' : '宝箱');
+      ? (isEn ? __L('Master Mode Chest') : '大师模式宝箱')
+      : (isEn ? __L('Chest') : '宝箱');
     var codeHtml = entry.code
       ? '<span class="q-badge-hard" style="background:rgba(242,201,76,.14);border-color:rgba(242,201,76,.45);color:#f2c94c;font-family:monospace">' + esc(entry.code) + '</span>'
       : '';
@@ -636,7 +636,7 @@
     h += '<span class="tk-grip-acts">' +
       (hasSeq ? '<button type="button" class="card-nav tk-icon-btn tk-nav" id="chPrev" title="' + esc(tPrev) + '"' + (entry.seqIdx <= 0 ? ' disabled' : '') + '>‹</button>' +
                 '<button type="button" class="card-nav tk-icon-btn tk-nav" id="chNext" title="' + esc(tNext) + '"' + (entry.seqIdx >= subList.length - 1 ? ' disabled' : '') + '>›</button>' : '') +
-      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="chMobExpand" title="' + (isEn ? 'Expand / Collapse' : '展开 / 收起') + '">⤢</button>' +
+      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="chMobExpand" title="' + (isEn ? __L('Expand / Collapse') : '展开 / 收起') + '">⤢</button>' +
       '<button type="button" class="tk-close" id="chCardClose" title="' + (window.I18N ? window.I18N.t('side.close', '关闭') : '关闭') + '">×</button></span>';
     h += '</div><div class="mob-scroll">';
 
@@ -649,7 +649,7 @@
     if (subTitle && subTitle !== mainTitle) h += '<div class="qcard-en">' + esc(subTitle) + '</div>';
 
     var tType = window.I18N ? window.I18N.t('chest.type', '宝箱类型') : '宝箱类型';
-    var tCount = isEn ? 'Same item' : '全图同类';
+    var tCount = isEn ? __L('Same item') : '全图同类';
     h += '<div class="tk-kv"><span class="tk-k">' + tType + '</span><span class="tk-v">' +
       esc(chestTypeName(p[2])) + '</span></div>';
 
@@ -666,15 +666,15 @@
       var scaleRows = scaleList.map(function (st, idx) {
         var nm = isEn ? (st.en || st.cn) : (st.cn || st.en);
         var lbl = (idx === 0)
-          ? (isEn ? (nm + ' (Base)') : (nm + '（初始）'))
-          : (isEn ? (nm + ' (' + st.s + ' pts)') : (nm + '（' + st.s + ' 分）'));
+          ? (isEn ? (nm + __L(' (Base)')) : (nm + '（初始）'))
+          : (isEn ? (nm + ' (' + st.s + __L(' pts)')) : (nm + '（' + st.s + ' 分）'));
         var isCur = (idx === activeIdx);
         var style = isCur
           ? 'color:#facc15;font-weight:600'
           : (hasScore ? 'color:#9aa3ad' : 'color:#e2e8f0');
-        return '<div style="line-height:1.5;' + style + '">' + esc(lbl) + (isCur ? (isEn ? ' · Current' : ' · 当前') : '') + '</div>';
+        return '<div style="line-height:1.5;' + style + '">' + esc(lbl) + (isCur ? (isEn ? __L(' · Current') : ' · 当前') : '') + '</div>';
       }).join('');
-      h += '<div class="tk-kv" style="align-items:flex-start"><span class="tk-k">' + (isEn ? 'Weapon Tier' : '升级档位') + '</span><span class="tk-v" style="display:flex;flex-direction:column;gap:1px">' + scaleRows + '</span></div>';
+      h += '<div class="tk-kv" style="align-items:flex-start"><span class="tk-k">' + (isEn ? __L('Weapon Tier') : '升级档位') + '</span><span class="tk-v" style="display:flex;flex-direction:column;gap:1px">' + scaleRows + '</span></div>';
     }
 
     /* 坐标（X · Z · 高度 Y） */
@@ -682,8 +682,8 @@
     var gyH = (window.BOTW_HEIGHTS && window.BOTW_HEIGHTS.lookup) ? window.BOTW_HEIGHTS.lookup(null, p) : null;
     if (gyH == null && trgInfo && trgInfo.y != null) gyH = Math.round(trgInfo.y);
     var tCoord = window.I18N ? window.I18N.t('card.coord', '坐标') : '坐标';
-    var hText = (gyH != null) ? (' · ' + (isEn ? 'Height ' : '高度 ') + gyH) : '';
-    h += '<div class="tk-kv tk-kv-coord"><span class="tk-k">' + esc(tCoord) + '</span><span class="tk-v fd-num"><a href="#" class="co-link" id="chCoordLocate" title="' + (isEn ? 'Click to locate' : '点击定位') + '">X ' + gx + ' · Z ' + gz + hText + '</a></span></div>';
+    var hText = (gyH != null) ? (' · ' + (isEn ? __L('Height ') : '高度 ') + gyH) : '';
+    h += '<div class="tk-kv tk-kv-coord"><span class="tk-k">' + esc(tCoord) + '</span><span class="tk-v fd-num"><a href="#" class="co-link" id="chCoordLocate" title="' + (isEn ? __L('Click to locate') : '点击定位') + '">X ' + gx + ' · Z ' + gz + hText + '</a></span></div>';
 
     /* 触发型宝箱 / 不可达 Bug 宝箱：获取方式说明 */
     var how = triggerHow(p);
@@ -700,7 +700,7 @@
     if (inGround) {
       var groundTip = (window.I18N && window.I18N.t)
         ? window.I18N.t('chest.inGroundTip', '🧲 埋在地下（需使用磁力抓取拉出）')
-        : (isEn ? '🧲 Buried underground (pull out with Magnesis)' : '🧲 埋在地下（需使用磁力抓取拉出）');
+        : (isEn ? __L('🧲 Buried underground (pull out with Magnesis)') : '🧲 埋在地下（需使用磁力抓取拉出）');
       h += '<div class="tk-kv tk-kv-ground" style="margin:4px 0 6px 0;padding:5px 8px;background:rgba(234,179,8,0.12);border:1px solid rgba(202,138,4,0.35);border-radius:4px;color:#facc15;font-size:12px;font-weight:500;line-height:1.4">' +
         esc(groundTip) + '</div>';
     }
@@ -708,8 +708,8 @@
     /* V1.6.2：去掉「坐标 X/Z 数字」行——游戏内并无此坐标，对玩家无意义（保留底部「定位」按钮） */
     var totalN = entry.hard ? (it.hardChestCount || 0) : (it.chestCount || 0);
     var countVal = entry.hard
-      ? (isEn ? totalN + ' Master Mode spots' : '大师模式共 ' + totalN + ' 处')
-      : (isEn ? totalN + ' normal spots' : '普通共 ' + totalN + ' 处');
+      ? (isEn ? totalN + __L(' Master Mode spots') : '大师模式共 ' + totalN + ' 处')
+      : (isEn ? totalN + __L(' normal spots') : '普通共 ' + totalN + ' 处');
     h += '<div class="tk-kv"><span class="tk-k">' + tCount + '</span><span class="tk-v">' +
       countVal + '</span></div>';
 
@@ -751,7 +751,7 @@
     var cpBtn = document.getElementById('chCopyBtn');
     if (cpBtn) cpBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var prefix = isEn ? 'Chest' : '宝箱';
+      var prefix = isEn ? __L('Chest') : '宝箱';
       var txt = entry.code ? (prefix + ' ' + entry.code) : (prefix + ' ' + mainTitle);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt);
@@ -786,14 +786,14 @@
       if (map) map.draw();
       if (typeof UI !== 'undefined' && UI.toast) {
         var toastName = isEn ? (it.en || it.contentCn || it.content) : cnName(it);
-        UI.toast(st.done ? (isEn ? 'Marked complete: ' + toastName : '已标记完成：' + toastName) : (isEn ? 'Marked incomplete: ' + toastName : '已取消完成：' + toastName));
+        UI.toast(st.done ? (isEn ? __L('Marked complete: ') + toastName : '已标记完成：' + toastName) : (isEn ? __L('Marked incomplete: ') + toastName : '已取消完成：' + toastName));
       }
     });
     var nv = document.getElementById('chNav');
     if (nv) nv.addEventListener('click', function (e) {
       e.stopPropagation();
       if (typeof LIVE !== 'undefined' && LIVE.toggleNav) {
-        var navName = isEn ? (it.en || it.contentCn || it.content || 'Chest') : cnName(it);
+        var navName = isEn ? (it.en || it.contentCn || it.content || __L('Chest')) : cnName(it);
         LIVE.toggleNav({ id: 'chest:' + (entry.code || (Math.round(p[0]) + ',' + Math.round(p[1]))), name: navName, px: [p[0], p[1]], cat: 'chest' });
         nv.textContent = (LIVE.isSameTarget && LIVE.isSameTarget(p)) ? tNavStop : tNav;
       }
@@ -805,7 +805,7 @@
       if (LIVE.isModeActive && LIVE.isModeActive('chest')) {
         LIVE.stopCollectMode();
       } else if (LIVE.startCollectMode) {
-        var navName = isEn ? (it.en || it.contentCn || it.content || 'Chest') : cnName(it);
+        var navName = isEn ? (it.en || it.contentCn || it.content || __L('Chest')) : cnName(it);
         LIVE.startCollectMode('chest', {
           id: 'chest:' + (entry.code || (Math.round(p[0]) + ',' + Math.round(p[1]))),
           code: entry.code || '',
@@ -926,13 +926,13 @@
             var gl = grp.querySelector('.lg span');
             if (gl) gl.textContent = window.I18N.t('group.宝箱', '宝箱');
             var gb = grp.querySelector('.lg-btn');
-            if (gb) gb.title = (window.I18N.getLang() === 'en') ? 'Toggle all chests' : '一键勾选 / 清空全部宝箱';
+            if (gb) gb.title = (window.I18N.getLang() === 'en') ? __L('Toggle all chests') : '一键勾选 / 清空全部宝箱';
             grp.querySelectorAll('.lrow[data-cat^="chest_"]').forEach(function (r) {
               var sub = r.dataset.cat.replace('chest_', '');
               var ln = r.querySelector('.lname');
               if (ln) ln.textContent = getSubName(sub);
               var n = SUB[sub] ? SUB[sub].length : 0;
-              r.title = (window.I18N.getLang() === 'en') ? ('Click to toggle ' + getSubName(sub) + ' (' + n + ' spots)') : ('点击切换显示 / 隐藏 ' + SUB_NAME[sub] + '（' + n + ' 点）');
+              r.title = (window.I18N.getLang() === 'en') ? (__L('Click to toggle ') + getSubName(sub) + ' (' + n + __L(' spots)')) : ('点击切换显示 / 隐藏 ' + SUB_NAME[sub] + '（' + n + ' 点）');
             });
           }
           var card = document.getElementById('chestCard');

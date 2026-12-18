@@ -584,7 +584,7 @@
     if (it.hard) h += '<span class="q-badge-hard" style="background:rgba(139,92,246,.16);border-color:#8a5cf6;color:#b18cff">' + (window.I18N ? window.I18N.t('equip.masterMode', '大师模式') : '大师模式') + '</span>';
     /* P4a：属性徽章（火/冰/雷）+ 强装徽章（attack>=50 或盾 guard>=70） */
     if (it.element) {
-      var elemName = isEn ? ({ '火': 'Fire', '冰': 'Ice', '雷': 'Shock' }[it.element] || it.element) : (it.element + '属性');
+      var elemName = isEn ? ({ '火': __L('Fire'), '冰': __L('Ice'), '雷': __L('Shock') }[it.element] || it.element) : (it.element + '属性');
       h += '<span class="q-badge-hard" style="background:' + (ELEM_COLOR[it.element] || '#888') + '22;border-color:' + (ELEM_COLOR[it.element] || '#888') + ';color:' + (ELEM_COLOR[it.element] || '#ccc') + '">' + esc(elemName) + '</span>';
     }
     if (it.strong) h += '<span class="q-badge-hard" style="background:rgba(242,201,76,.14);border-color:#f2c94c;color:#f2c94c">' + (window.I18N ? window.I18N.t('equip.strong', '强装') : '强装') + '</span>';
@@ -594,11 +594,11 @@
     h += '<span class="tk-grip-acts">' +
       (eIdx > 0 ? '<button type="button" class="tk-icon-btn tk-nav" id="eqPrev" title="' + (window.I18N ? window.I18N.t('card.prev', '上一个') : '上一件装备') + '">‹</button>' : '') +
       (eIdx < ITEMS.length - 1 && eIdx >= 0 ? '<button type="button" class="tk-icon-btn tk-nav" id="eqNext" title="' + (window.I18N ? window.I18N.t('card.next', '下一个') : '下一件装备') + '">›</button>' : '') +
-      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="eqMobExpand" title="' + (isEn ? 'Expand / Collapse' : '展开 / 收起') + '">⤢</button>' +
+      '<button type="button" class="tk-icon-btn mob-only mob-expand-btn" id="eqMobExpand" title="' + (isEn ? __L('Expand / Collapse') : '展开 / 收起') + '">⤢</button>' +
       '<button type="button" class="tk-close" id="eqCardClose" title="' + (window.I18N ? window.I18N.t('side.close', '关闭') : '关闭') + '">×</button></span>';
     h += '</div><div class="mob-scroll">';
 
-    var mainTitle = isEn ? (it.en || it.name || 'Unknown') : (it.name || '名称待补充');
+    var mainTitle = isEn ? (it.en || it.name || __L('Unknown')) : (it.name || '名称待补充');
     var subTitle = isEn ? (it.en ? it.name : '') : (it.en || '');
 
     /* 标题行：装备名 + [复制]（V1.6.2：⧉ 图标改文字，紧跟名字） */
@@ -640,7 +640,7 @@
       return '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">' + list.map(function (p, i) {
         var trg = (window.ChestTrigger && window.ChestTrigger.short) ? window.ChestTrigger.short(p) : null;
         var tLabel = esc(trg || chestTypeCn(p));
-        var tip = isEn ? ('Switch to #' + (i + 1) + ' (' + tLabel + ')') : ('切换到 #' + (i + 1) + '（' + tLabel + '）');
+        var tip = isEn ? (__L('Switch to #') + (i + 1) + ' (' + tLabel + ')') : ('切换到 #' + (i + 1) + '（' + tLabel + '）');
         return '<span class="fp ' + cls + '" data-eq-pt="' + (base + i) + '" title="' + tip + '" style="flex:0 0 auto;padding:3px 9px">' +
           '<span class="num">' + (i + 1) + '</span></span>';
       }).join('') + '</div>';
@@ -649,26 +649,26 @@
     var spotsUnit = window.I18N ? window.I18N.t('equip.spotsCount', '处') : '处';
     if (allPts.length > 1) {
       if (normalPts.length) {
-        obtainHtml += '<div class="eq-obtain-h">' + (isEn ? 'Normal Chests' : '普通点位') + '<span class="tk-src">' + normalPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(normalPts, 'fp-normal', 0);
+        obtainHtml += '<div class="eq-obtain-h">' + (isEn ? __L('Normal Chests') : '普通点位') + '<span class="tk-src">' + normalPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(normalPts, 'fp-normal', 0);
       }
       if (hardPts.length) {
-        obtainHtml += '<div class="eq-obtain-h fp-hard-h">' + (isEn ? 'Master Mode' : '大师模式') + '<span class="tk-src">' + hardPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(hardPts, 'fp-hard', normalPts.length);
+        obtainHtml += '<div class="eq-obtain-h fp-hard-h">' + (isEn ? __L('Master Mode') : '大师模式') + '<span class="tk-src">' + hardPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(hardPts, 'fp-hard', normalPts.length);
       }
       if (fieldPts.length) {
-        obtainHtml += '<div class="eq-obtain-h fp-field-h">' + (isEn ? 'Wild Spawns' : '野外点位') + '<span class="tk-src">' + fieldPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(fieldPts, 'fp-field', normalPts.length + hardPts.length);
+        obtainHtml += '<div class="eq-obtain-h fp-field-h">' + (isEn ? __L('Wild Spawns') : '野外点位') + '<span class="tk-src">' + fieldPts.length + ' ' + spotsUnit + '</span></div>' + compactPtsHtml(fieldPts, 'fp-field', normalPts.length + hardPts.length);
       }
     }
     var campHtml = '';
     if (it.camps && it.camps.length) {
       var campHeader = window.I18N ? window.I18N.t('equip.campDrops', '怪物营地掉落') : '怪物营地掉落';
       var monsterUnit = window.I18N ? window.I18N.t('equip.monstersCount', '种怪物') : '种怪物';
-      campHtml = '<div class="eq-obtain-h eq-camp-h" id="eqCampToggle" style="cursor:pointer" title="' + (isEn ? 'Click to expand / collapse monster list' : '点击展开 / 收起怪物清单') + '">' +
+      campHtml = '<div class="eq-obtain-h eq-camp-h" id="eqCampToggle" style="cursor:pointer" title="' + (isEn ? __L('Click to expand / collapse monster list') : '点击展开 / 收起怪物清单') + '">' +
         campHeader + '<span class="tk-src">' + it.camps.length + ' ' + monsterUnit + ' ▸</span></div>' +
         '<div class="flow-pts" id="eqCampList" style="display:none">' + it.camps.map(function (c, i) {
           var mName = isEn ? (window.I18N ? window.I18N.nameOf({ name: c.m || c.t }) : (c.m || c.t)) : (c.m || c.t);
-          var cTip = isEn ? ('Click to locate ' + mName + ' spawn (' + c.n + ' spots; tiers upgrade after blood moon)') : ('点击定位到' + esc(c.m || c.t) + '的刷点（' + c.n + ' 处；档位为初始数据，血月后怪物档位会升）');
+          var cTip = isEn ? (__L('Click to locate ') + mName + __L(' spawn (') + c.n + __L(' spots; tiers upgrade after blood moon)')) : ('点击定位到' + esc(c.m || c.t) + '的刷点（' + c.n + ' 处；档位为初始数据，血月后怪物档位会升）');
           return '<span class="fp fp-camp" data-eq-camp="' + i + '" title="' + esc(cTip) + '">' +
-            '<span class="num">' + (i + 1) + '</span><span class="txt">' + esc(mName) + ' · ' + c.n + (isEn ? ' spots' : '刷点') + '</span></span>';
+            '<span class="num">' + (i + 1) + '</span><span class="txt">' + esc(mName) + ' · ' + c.n + (isEn ? __L(' spots') : '刷点') + '</span></span>';
         }).join('') + '</div>';
     }
     if (obtainHtml || campHtml) {
@@ -736,31 +736,31 @@
       var gyH = (window.BOTW_HEIGHTS && window.BOTW_HEIGHTS.lookup) ? window.BOTW_HEIGHTS.lookup(null, pt) : null;
       var trgObj = (window.ChestTrigger && window.ChestTrigger.get) ? window.ChestTrigger.get(pt) : null;
       if (gyH == null && trgObj && trgObj.y != null) gyH = Math.round(trgObj.y);
-      var hText = (gyH != null) ? (' · ' + (isEn ? 'Height ' : '高度 ') + gyH) : '';
+      var hText = (gyH != null) ? (' · ' + (isEn ? __L('Height ') : '高度 ') + gyH) : '';
       var tCoord = window.I18N ? window.I18N.t('card.coord', '坐标') : '坐标';
-      var tDesc = isEn ? 'Notes' : '说明';
+      var tDesc = isEn ? __L('Notes') : '说明';
       var isField = (idx >= normalPts.length + hardPts.length) || (!allPts.length);
       var isHardPt = (idx >= normalPts.length && idx < normalPts.length + hardPts.length);
       var baseDesc = '';
       if (isField) {
         baseDesc = allPts.length
-          ? (isEn ? ('Wild pickup (' + (pt[2] || 'Blood Moon') + ')') : ('野外直接拾取（' + (pt[2] || '血月刷新') + '）'))
-          : (isEn ? 'Monster camp drop' : '怪物营地掉落');
+          ? (isEn ? (__L('Wild pickup (') + (pt[2] || __L('Blood Moon')) + ')') : ('野外直接拾取（' + (pt[2] || '血月刷新') + '）'))
+          : (isEn ? __L('Monster camp drop') : '怪物营地掉落');
       } else {
         var boxName = chestTypeCn(pt);
-        baseDesc = (isHardPt ? (isEn ? 'Master Mode · ' : '大师模式 · ') : '') +
-          (isEn ? ('Open ' + boxName) : ('打开' + boxName + '获得'));
+        baseDesc = (isHardPt ? (isEn ? __L('Master Mode · ') : '大师模式 · ') : '') +
+          (isEn ? (__L('Open ') + boxName) : ('打开' + boxName + '获得'));
       }
       var extras = [];
       var trgShort = (!isField && window.ChestTrigger && window.ChestTrigger.short) ? window.ChestTrigger.short(pt) : null;
       var isBugPt = !!(trgObj && trgObj.kind === 'bug_unreachable');
       if (trgShort) extras.push(trgShort);
       var inG = !isField && window.ChestTrigger && window.ChestTrigger.isInGround && window.ChestTrigger.isInGround(pt);
-      if (inG) extras.push(isEn ? '🧲 Buried underground (Magnesis)' : '🧲 埋在土里（需磁力抓取）');
+      if (inG) extras.push(isEn ? __L('🧲 Buried underground (Magnesis)') : '🧲 埋在土里（需磁力抓取）');
       var descTxt = extras.length ? (baseDesc + ' · ' + extras.join(' · ')) : baseDesc;
 
       var mHtml = '<div class="tk-kv tk-kv-div"><span class="tk-k">' + esc(tCoord) + '</span>' +
-        '<span class="tk-v fd-num"><a href="#" class="co-link" id="eqCoordLocate" title="' + (isEn ? 'Click to locate' : '点击定位') + '">X ' + gx + ' · Z ' + gz + hText + '</a></span></div>';
+        '<span class="tk-v fd-num"><a href="#" class="co-link" id="eqCoordLocate" title="' + (isEn ? __L('Click to locate') : '点击定位') + '">X ' + gx + ' · Z ' + gz + hText + '</a></span></div>';
       mHtml += '<div class="tk-kv"><span class="tk-k">' + esc(tDesc) + '</span><span class="tk-v"' +
         (isBugPt ? ' style="color:#fca5a5;font-weight:500"' : (extras.length ? ' style="color:#eac27e"' : '')) + '>' + esc(descTxt) + '</span></div>';
       metaEl.innerHTML = mHtml;
@@ -1013,7 +1013,7 @@
               var cat = r.dataset.ecat;
               var ln = r.querySelector('.lname');
               if (ln) ln.textContent = getCatName(cat);
-              r.title = (window.I18N.getLang() === 'en' ? 'Click row to toggle (' : '点击整行切换显示 / 隐藏（') + getCatName(cat) + (window.I18N.getLang() === 'en' ? ')' : '获取点）');
+              r.title = (window.I18N.getLang() === 'en' ? __L('Click row to toggle (') : '点击整行切换显示 / 隐藏（') + getCatName(cat) + (window.I18N.getLang() === 'en' ? ')' : '获取点）');
             });
           }
           var card = document.getElementById('equipCard');

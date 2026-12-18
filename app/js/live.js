@@ -832,7 +832,10 @@ const LIVE = (() => {
     const L = map.live;
     let txt, cls;
     if (!L.online) {
-      txt = window.__hoverCoord ? ('离线 · ' + window.__hoverCoord) : '离线 · 可上传存档';
+      const _en = window.I18N && window.I18N.getLang() === 'en';
+      txt = _en
+        ? (window.__hoverCoord ? (__L('Offline') + ' · ' + window.__hoverCoord) : (__L('Offline') + ' · ' + __L('Upload a save to sync')))
+        : (window.__hoverCoord ? ('离线 · ' + window.__hoverCoord) : '离线 · 可上传存档');
       cls = 'off';
     } else if (!L.verified) {
       txt = '定位中… 请移动角色';

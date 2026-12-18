@@ -1688,7 +1688,7 @@ class BotwMap {
   _describeHit(hit) {
     const isEn = (window.I18N && window.I18N.getLang() === 'en');
     if (hit.custom) {
-      return { tag: isEn ? 'Pin' : '标记', name: hit.custom.name || (isEn ? 'Custom Pin' : '自定义标记'), done: false };
+      return { tag: isEn ? __L('Pin') : '标记', name: hit.custom.name || (isEn ? __L('Custom Pin') : '自定义标记'), done: false };
     }
     if (hit.marker) {
       const mk = hit.marker;
@@ -1700,7 +1700,7 @@ class BotwMap {
     if (hit.material != null) {
       const mat = this.matById && this.matById.get(hit.material);
       const name = mat ? (isEn ? (mat.en || mat.name) : mat.name) : String(hit.material);
-      return { tag: isEn ? 'Mat' : '材料', name, done: false };
+      return { tag: isEn ? __L('Mat') : '材料', name, done: false };
     }
     if (hit.ext) {
       const ex = hit.ext;
@@ -1708,14 +1708,14 @@ class BotwMap {
         const q = ex.quest;
         const name = isEn ? (q.en || q.name) : q.name;
         const done = !!(window.QuestDone && window.QuestDone.isDone && window.QuestDone.isDone(q.key));
-        return { tag: isEn ? 'Quest' : '任务', name, done };
+        return { tag: isEn ? __L('Quest') : '任务', name, done };
       }
       if (ex.type === 'equip' && ex.equip) {
         const it = ex.equip;
         const name = (window.I18N ? window.I18N.nameOf(it) : it.name) || it.en || it.id;
         const eqD = window.EquipDone || (window.EquipPanel && window.EquipPanel.EquipDone);
         const done = !!(eqD && (eqD.isPointDone ? eqD.isPointDone(it, ex._p) : eqD.isDone(it.id)));
-        const tag = it.kind === 'shield' ? (isEn ? 'Shield' : '盾牌') : (it.kind === 'armor' ? (isEn ? 'Armor' : '防具') : (isEn ? 'Weapon' : '武器'));
+        const tag = it.kind === 'shield' ? (isEn ? __L('Shield') : '盾牌') : (it.kind === 'armor' ? (isEn ? __L('Armor') : '防具') : (isEn ? __L('Weapon') : '武器'));
         return { tag, name, done };
       }
       if (ex.type === 'chest' && (ex.entry || ex.item)) {
@@ -1724,16 +1724,16 @@ class BotwMap {
         const rawName = isEn ? (it.en || it.contentCn || it.content) : (it.contentCn || it.en || it.content);
         const name = (e.code ? '#' + e.code + ' ' : '') + (rawName || '');
         const done = !!(window.ChestPanel && window.ChestPanel.isDone && window.ChestPanel.isDone(e.pt));
-        return { tag: isEn ? 'Chest' : '宝箱', name, done };
+        return { tag: isEn ? __L('Chest') : '宝箱', name, done };
       }
       if (ex.type === 'camp') {
         const name = isEn ? (ex._name_en || (ex.camp && ex.camp.name_en) || ex._name) : (ex._name || '怪物营地');
-        return { tag: isEn ? 'Camp' : '营地', name, done: false };
+        return { tag: isEn ? __L('Camp') : '营地', name, done: false };
       }
       if (ex.type === 'vm' && ex.item) {
         const name = (isEn ? ex.item.title_en : (ex.item.title_zh || ex.item.title_en)) + ' (' + ex.item.no + ')';
         const done = !!(window.BOTW_VM && typeof window.BOTW_VM.isDone === 'function' && window.BOTW_VM.isDone(ex.item.id));
-        return { tag: isEn ? 'Voice Memory' : '声之记忆', name, done };
+        return { tag: isEn ? __L('Voice Memory') : '声之记忆', name, done };
       }
     }
     return { tag: '•', name: '未知项', done: false };
@@ -1766,7 +1766,7 @@ class BotwMap {
     }
     const isEn = (window.I18N && window.I18N.getLang() === 'en');
     const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let html = '<div class="op-head"><span>' + (isEn ? 'Overlapping items (' + hits.length + ')' : '此处有 ' + hits.length + ' 个重叠标点') + '</span></div>';
+    let html = '<div class="op-head"><span>' + (isEn ? __L('Overlapping items (') + hits.length + ')' : '此处有 ' + hits.length + ' 个重叠标点') + '</span></div>';
     hits.forEach((h, i) => {
       const d = this._describeHit(h);
       html += '<button type="button" class="op-item" data-op-idx="' + i + '">' +
@@ -2266,7 +2266,7 @@ class BotwMap {
     const isEn = window.I18N && window.I18N.getLang() === 'en';
     const mk = this.hover, mat = this.hoverMat, dr = this.hoverDragon, ex = this.hoverExt;
     if (mk) {
-      const mkKind = (isEn && mk.cat === 'seed') ? 'Korok' : this._catCn(mk.cat);
+      const mkKind = (isEn && mk.cat === 'seed') ? __L('Korok') : this._catCn(mk.cat);
       const mkName = window.I18N ? window.I18N.nameOf(mk) : (mk.en || mk.cn || mk.name || '');
       return {
         kind: mkKind,
@@ -2274,35 +2274,35 @@ class BotwMap {
       };
     }
     if (mat) return {
-      kind: isEn ? 'Material' : '材料',
+      kind: isEn ? __L('Material') : '材料',
       name: (window.I18N ? window.I18N.nameOf(mat) : (isEn ? (mat.en || mat.cn || mat.name || '') : (mat.cn || mat.name || mat.en || '')))
     };
     if (dr) return {
-      kind: isEn ? 'Dragon' : '龙',
+      kind: isEn ? __L('Dragon') : '龙',
       name: (window.I18N ? window.I18N.nameOf(dr) : (isEn ? (dr.en || dr.name || dr.cn || '') : (dr.name || dr.cn || dr.en || '')))
     };
     if (ex) {
       if (ex.type === 'quest' && ex.quest) return {
-        kind: isEn ? 'Quest' : '任务',
+        kind: isEn ? __L('Quest') : '任务',
         name: (window.I18N ? window.I18N.nameOf(ex.quest) : (isEn ? (ex.quest.en || ex.quest.name || '') : (ex.quest.name || ex.quest.en || '')))
       };
       if (ex.type === 'equip' && ex.equip) return {
-        kind: isEn ? 'Equipment' : '装备',
+        kind: isEn ? __L('Equipment') : '装备',
         name: (window.I18N ? window.I18N.nameOf(ex.equip) : (isEn ? (ex.equip.en || ex.equip.name || '') : (ex.equip.name || ex.equip.en || '')))
       };
       if (ex.type === 'chest' && ex.item) {
         const chName = isEn ? (ex.item.en || ex.item.contentCn || ex.item.content || '') : (ex.item.contentCn || ex.item.en || ex.item.content || '');
         return {
-          kind: isEn ? 'Chest' : '宝箱',
+          kind: isEn ? __L('Chest') : '宝箱',
           name: chName
         };
       }
       if (ex.type === 'camp' && (ex.camp || ex._name)) return {
-        kind: isEn ? 'Camp' : '营地',
+        kind: isEn ? __L('Camp') : '营地',
         name: isEn ? (ex._name_en || (ex.camp && ex.camp.name_en) || ex._name) : ex._name
       };
       if (ex.type === 'vm' && ex.item) return {
-        kind: isEn ? 'Voice Memory' : '声之记忆',
+        kind: isEn ? __L('Voice Memory') : '声之记忆',
         name: (isEn ? ex.item.title_en : (ex.item.title_zh || ex.item.title_en)) + ' (' + ex.item.no + ')'
       };
     }

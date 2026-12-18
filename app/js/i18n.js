@@ -1,34 +1,63 @@
 /* ============================================================
  * BOTWmap 国际化引擎（i18n）
- * 零第三方依赖、轻量级原生实现、中/英双语切换与优雅 Fallback
+ * 零第三方依赖、轻量级原生实现、中/英/印尼三语切换与优雅 Fallback
+ * 语言约定：
+ *   - 界面语言(getUiLang)：zh / en / id
+ *   - 数据语言(getLang)：zh / en（印尼语复用英文原名：游戏无官方印尼语本地化）
+ *   - 文案回退链：id → en → zh
  * ============================================================ */
 'use strict';
 
 const I18N = (() => {
   const STORAGE_KEY = 'botwmap.lang.v1';
+  const VALID_LANGS = ['zh', 'en', 'id'];
+  const DOC_LANG = { zh: 'zh-CN', en: 'en', id: 'id' };
   let curLang = 'zh';
   const listeners = [];
+
+  // 数据层是否走英文字段（英文与印尼语共用英文地名/物品名/敌人名）
+  function isEnData() {
+    return curLang === 'en' || curLang === 'id';
+  }
 
   function init() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'zh') {
+      if (VALID_LANGS.indexOf(saved) >= 0) {
         curLang = saved;
       }
     } catch (e) {}
     if (document.documentElement) {
-      document.documentElement.lang = curLang === 'en' ? 'en' : 'zh-CN';
+      document.documentElement.lang = DOC_LANG[curLang];
     }
   }
 
+  // 数据语言：id 视作 en（供各模块 getLang() === 'en' 判断英文数据字段）
   function getLang() {
+    return isEnData() ? 'en' : 'zh';
+  }
+
+  // 真实界面语言：zh / en / id
+  function getUiLang() {
     return curLang;
+  }
+
+  // 代码内联英文文案的印尼语映射（window.BOTW_INL_ID：英文原文 → 印尼语）
+  function inl(str) {
+    if (curLang === 'id' && window.BOTW_INL_ID && window.BOTW_INL_ID[str] !== undefined) {
+      return window.BOTW_INL_ID[str];
+    }
+    return str;
   }
 
   function t(key, fallback) {
     if (!key) return '';
     const dict = (window.BOTW_I18N && window.BOTW_I18N[curLang]) || {};
     if (dict[key] !== undefined && dict[key] !== null) return dict[key];
+    if (curLang === 'id') {
+      const enDict = (window.BOTW_I18N && window.BOTW_I18N.en) || {};
+      if (enDict[key] !== undefined && enDict[key] !== null) return enDict[key];
+    }
     const zhDict = (window.BOTW_I18N && window.BOTW_I18N.zh) || {};
     if (zhDict[key] !== undefined && zhDict[key] !== null) return zhDict[key];
     return fallback !== undefined ? fallback : key;
@@ -78,7 +107,7 @@ const I18N = (() => {
 
   function nameOf(item) {
     if (!item) return '';
-    if (curLang === 'en') {
+    if (isEnData()) {
       if (item.cat === 'seed' || (item.name && item.name.indexOf('克洛格') >= 0)) {
         var m = (item.name || '').match(/No\.\d+/i);
         return 'Korok Seed' + (m ? ' ' + m[0] : (item.id ? ' ' + item.id : ''));
@@ -167,7 +196,7 @@ const I18N = (() => {
 
   function regionOf(str) {
     if (!str) return '';
-    if (curLang === 'en') {
+    if (isEnData()) {
       if (REGION_EN[str]) return REGION_EN[str];
       if (window.BOTW_REGIONS) {
         const found = window.BOTW_REGIONS.find(r => r.n === str);
@@ -179,19 +208,19 @@ const I18N = (() => {
 
   function towerOf(str) {
     if (!str) return '';
-    if (curLang === 'en' && TOWER_EN[str]) return TOWER_EN[str];
+    if (isEnData() && TOWER_EN[str]) return TOWER_EN[str];
     return str;
   }
 
   function armorSetOf(str) {
     if (!str) return '';
-    if (curLang === 'en' && ARMOR_SET_EN[str]) return ARMOR_SET_EN[str];
+    if (isEnData() && ARMOR_SET_EN[str]) return ARMOR_SET_EN[str];
     return str;
   }
 
   function trialOf(str, shrineEn) {
     if (!str) return '';
-    if (curLang === 'en') {
+    if (isEnData()) {
       if (TRIAL_EN[str]) return TRIAL_EN[str];
       const baseName = (shrineEn || '').replace(/\s*Shrine$/i, '').trim();
       if (/的祝福$/.test(str)) {
@@ -210,7 +239,7 @@ const I18N = (() => {
 
   function monsterOf(str) {
     if (!str) return '';
-    if (curLang === 'en') {
+    if (isEnData()) {
       const m = str.match(/^(.*?)( ×\d+)?$/);
       if (m) {
         const namePart = m[1].trim();
@@ -226,7 +255,7 @@ const I18N = (() => {
 
   function descOf(item) {
     if (!item) return '';
-    if (curLang === 'en') {
+    if (isEnData()) {
       return item.hint_en || item.desc_en || item.en || item.hint || item.hint_cn || item.desc || '';
     }
     return item.hint_cn || item.hint || item.desc || item.hint_en || '';
@@ -275,13 +304,13 @@ const I18N = (() => {
   }
 
   function setLang(lang) {
-    if (lang !== 'zh' && lang !== 'en') return;
+    if (VALID_LANGS.indexOf(lang) < 0) return;
     curLang = lang;
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch (e) {}
     if (document.documentElement) {
-      document.documentElement.lang = curLang === 'en' ? 'en' : 'zh-CN';
+      document.documentElement.lang = DOC_LANG[curLang];
     }
     updateDOM();
     listeners.forEach(fn => {
@@ -299,6 +328,8 @@ const I18N = (() => {
 
   return {
     getLang,
+    getUiLang,
+    inl,
     setLang,
     t,
     nameOf,
@@ -314,4 +345,9 @@ const I18N = (() => {
 })();
 
 window.I18N = I18N;
+
+// 内联英文文案的统一入口：印尼语模式下查表翻译，其余语言原样返回
+window.__L = function (s) {
+  return (window.I18N && window.I18N.inl) ? window.I18N.inl(s) : s;
+};
 

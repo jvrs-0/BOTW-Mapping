@@ -383,8 +383,8 @@
     var titleEl = document.getElementById('wtTitle');
     var ackEl = document.getElementById('wtAck');
     var bodyEl = document.getElementById('wtBody');
-    if (titleEl) titleEl.textContent = isEn ? 'World Level Guide' : '世界等级说明';
-    if (ackEl) ackEl.textContent = isEn ? 'Got it' : '我知道了';
+    if (titleEl) titleEl.textContent = isEn ? __L('World Level Guide') : '世界等级说明';
+    if (ackEl) ackEl.textContent = isEn ? __L('Got it') : '我知道了';
 
     var chainHtml = CHAIN_META.map(function (c) {
       var tIdx = (cur.chainTier && typeof cur.chainTier[c.key] === 'number') ? cur.chainTier[c.key] : 0;
@@ -407,27 +407,27 @@
     if (bodyEl) {
       bodyEl.innerHTML =
         '<div class="wt-hero">' +
-          '<span class="wt-hero-lvl">' + (isEn ? 'World Lv' + lvl : '世界等级 Lv' + lvl) + '</span>' +
-          '<span class="wt-hero-pts">' + (isEn ? 'Hidden Score ' + hidPts : '隐藏分 ' + hidPts + ' 分') +
-            '<span class="wt-hero-sub">' + (isEn ? '(= raw / 5)' : '(= 官方积分 ÷ 5)') + '</span>' +
+          '<span class="wt-hero-lvl">' + (isEn ? __L('World Lv') + lvl : '世界等级 Lv' + lvl) + '</span>' +
+          '<span class="wt-hero-pts">' + (isEn ? __L('Hidden Score ') + hidPts : '隐藏分 ' + hidPts + ' 分') +
+            '<span class="wt-hero-sub">' + (isEn ? __L('(= raw / 5)') : '(= 官方积分 ÷ 5)') + '</span>' +
           '</span>' +
         '</div>' +
         '<div>' +
-          '<div class="wt-sec-title">' + (isEn ? 'Core Rules' : '核心规则') + '</div>' +
+          '<div class="wt-sec-title">' + (isEn ? __L('Core Rules') : '核心规则') + '</div>' +
           '<ul class="wt-rules">' +
             (isEn
-              ? '<li>50 scored enemies: first <b>10</b> kills per normal enemy, <b>1</b> per story Boss.</li>' +
-                '<li>Level tiers: <b>Lv2 ≥ 229</b> · <b>Lv3 ≥ 457</b> · <b>Lv4 ≥ 686</b> (Power = Score × 0.07).</li>'
+              ? __L('<li>50 scored enemies: first <b>10</b> kills per normal enemy, <b>1</b> per story Boss.</li>') +
+                __L('<li>Level tiers: <b>Lv2 ≥ 229</b> · <b>Lv3 ≥ 457</b> · <b>Lv4 ≥ 686</b> (Power = Score × 0.07).</li>')
               : '<li>50 种计分怪，普通怪每种仅计<b>前 10 次</b>，剧情 Boss 仅计 <b>1 次</b>。</li>' +
                 '<li>升阶参考：<b>Lv2 ≥ 229</b> · <b>Lv3 ≥ 457</b> · <b>Lv4 ≥ 686</b>（强度 = 隐藏分 × 0.07）。</li>') +
           '</ul>' +
         '</div>' +
         '<div>' +
-          '<div class="wt-sec-title">' + (isEn ? 'Current Enemy Tiers' : '当前怪物阶位') + '</div>' +
+          '<div class="wt-sec-title">' + (isEn ? __L('Current Enemy Tiers') : '当前怪物阶位') + '</div>' +
           '<div class="wt-chains">' + chainHtml + '</div>' +
         '</div>' +
         '<div>' +
-          '<div class="wt-sec-title">' + (isEn ? 'Key Milestones (Gold Modifiers)' : '关键里程碑（金词条 / 满阶）') + '</div>' +
+          '<div class="wt-sec-title">' + (isEn ? __L('Key Milestones (Gold Modifiers)') : '关键里程碑（金词条 / 满阶）') + '</div>' +
           '<div class="wt-miles">' + mileHtml + '</div>' +
         '</div>';
     }

@@ -101,7 +101,10 @@
 
   // 提示
   setTimeout(() => {
-    UI.toast('点击标注查看详情 · 勾选图层可多选同显 · 完成度自动保存');
+    const _isEn = window.I18N && window.I18N.getLang() === 'en';
+    UI.toast(_isEn
+      ? __L('Click a marker for details · Tick layers to show several at once · Progress is saved automatically')
+      : '点击标注查看详情 · 勾选图层可多选同显 · 完成度自动保存');
   }, 600);
 
   // URL 调试参数：?z=<放大倍数>&cx=<地图X归一化0-1>&cy=<地图Y归一化0-1>（仅带 z 时生效，便于分级验证）
