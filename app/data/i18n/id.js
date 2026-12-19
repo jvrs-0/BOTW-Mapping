@@ -381,5 +381,17 @@ window.BOTW_I18N.id = {
   "side.expand": "Buka ›",
   "side.foldShort": "Ciutkan",
   "side.expandTitle": "Buka Sidebar",
-  "save.tip.master": "Save Master Mode disimpan di folder slot <code>6</code> dan <code>7</code> (Mode Normal memakai slot <code>0</code>–<code>5</code>)."
+  "save.tip.master": "Save Master Mode disimpan di folder slot <code>6</code> dan <code>7</code> (Mode Normal memakai slot <code>0</code>–<code>5</code>).",
+  "settings.manualProfiles": "Profil penanda manual",
+  "settings.mp.new": "Baru",
+  "settings.mp.rename": "Ubah nama",
+  "settings.mp.delete": "Hapus",
+  "settings.mp.clear": "Kosongkan",
+  "settings.mp.switchAria": "Ganti profil penanda manual",
+  "settings.advMore": "Pengaturan lanjutan lainnya",
+  "settings.zoomAria.explore": "Level zoom untuk nama eksplorasi/koleksi",
+  "settings.zoomAria.chestEquip": "Level zoom untuk nama peti/perlengkapan",
+  "settings.zoomAria.task": "Level zoom untuk nama quest",
+  "map.collectMode": "🧭 Mode koleksi ·",
+  "map.mirrorQrAlt": "Kode QR mirror ponsel"
 };

@@ -373,6 +373,18 @@ window.BOTW_I18N.zh = {
   "side.expand": "展开 ›",
   "side.foldShort": "收起",
   "side.expandTitle": "展开侧栏",
-  "save.tip.master": "大师模式存档位于 <code>6</code>、<code>7</code> 号槽文件夹（普通模式为 <code>0</code>~<code>5</code> 号槽）。"
+  "save.tip.master": "大师模式存档位于 <code>6</code>、<code>7</code> 号槽文件夹（普通模式为 <code>0</code>~<code>5</code> 号槽）。",
+  "settings.manualProfiles": "手动标记方案",
+  "settings.mp.new": "新建",
+  "settings.mp.rename": "改名",
+  "settings.mp.delete": "删除",
+  "settings.mp.clear": "清空",
+  "settings.mp.switchAria": "切换手动标记方案",
+  "settings.advMore": "更多高级设置",
+  "settings.zoomAria.explore": "探索收集名称显示缩放",
+  "settings.zoomAria.chestEquip": "宝箱装备名称显示缩放",
+  "settings.zoomAria.task": "任务名称显示缩放",
+  "map.collectMode": "🧭 收集模式 ·",
+  "map.mirrorQrAlt": "手机镜像二维码"
 };
 

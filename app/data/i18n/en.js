@@ -373,6 +373,18 @@ window.BOTW_I18N.en = {
   "side.expand": "Expand ›",
   "side.foldShort": "Collapse",
   "side.expandTitle": "Expand Sidebar",
-  "save.tip.master": "Master Mode saves are stored in slot folders <code>6</code> and <code>7</code> (Normal Mode uses slots <code>0</code>–<code>5</code>)."
+  "save.tip.master": "Master Mode saves are stored in slot folders <code>6</code> and <code>7</code> (Normal Mode uses slots <code>0</code>–<code>5</code>).",
+  "settings.manualProfiles": "Manual marker profiles",
+  "settings.mp.new": "New",
+  "settings.mp.rename": "Rename",
+  "settings.mp.delete": "Delete",
+  "settings.mp.clear": "Clear",
+  "settings.mp.switchAria": "Switch manual marker profile",
+  "settings.advMore": "More advanced settings",
+  "settings.zoomAria.explore": "Zoom level for exploration/collection names",
+  "settings.zoomAria.chestEquip": "Zoom level for chest/equipment names",
+  "settings.zoomAria.task": "Zoom level for quest names",
+  "map.collectMode": "🧭 Collection mode ·",
+  "map.mirrorQrAlt": "Mobile mirror QR code"
 };
 
