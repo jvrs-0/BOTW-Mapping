@@ -304,7 +304,7 @@ window.BOTW_ADV = (function () {
     getCustomImage();
     applyChange(prevDpr !== state.mobileDprCap);
     updateUndoBtn();
-    if (window.UI && window.UI.toast) window.UI.toast('已撤销上一步高级设置');
+    if (window.UI && window.UI.toast) window.UI.toast(__L('Last advanced setting undone'));
   }
 
   function resetToDefault() {
@@ -326,7 +326,7 @@ window.BOTW_ADV = (function () {
       if (m.draw) m.draw();
     }
     applyChange(prevDpr !== state.mobileDprCap);
-    if (window.UI && window.UI.toast) window.UI.toast('高级设置已恢复默认（可点击撤销还原）');
+    if (window.UI && window.UI.toast) window.UI.toast(__L('Advanced settings reset to default (tap Undo to restore)'));
   }
 
   /* ---------- 屏幕刷新率简测 ---------- */
@@ -383,8 +383,8 @@ window.BOTW_ADV = (function () {
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
     const fps = getFpsCap();
-    const fpsTxt = fps ? `${fps}Hz` : (measuredHz ? `随系统(${measuredHz}Hz)` : '随系统');
-    ctx.fillText(`预览 · ${isMobileDevice() ? '手机' : 'PC'} ${fpsTxt} · DPR ${getEffectiveDpr().toFixed(1)}`, w - 8, h - 6);
+    const fpsTxt = fps ? `${fps}Hz` : (measuredHz ? `${__L('Follow system')}(${measuredHz}Hz)` : __L('Follow system'));
+    ctx.fillText(`${__L('Preview')} · ${isMobileDevice() ? __L('Mobile') : 'PC'} ${fpsTxt} · DPR ${getEffectiveDpr().toFixed(1)}`, w - 8, h - 6);
   }
 
   function updateUndoBtn() {
@@ -392,7 +392,7 @@ window.BOTW_ADV = (function () {
     const btn = modalEl.querySelector('#advUndo');
     if (!btn) return;
     btn.disabled = undoStack.length === 0;
-    btn.textContent = undoStack.length ? `撤销 (${undoStack.length})` : '撤销';
+    btn.textContent = undoStack.length ? `${__L('Undo')} (${undoStack.length})` : __L('Undo');
   }
 
   function setGroupActive(groupId, val) {
@@ -455,8 +455,8 @@ window.BOTW_ADV = (function () {
     const hzHint = modalEl.querySelector('#advHzHint');
     if (hzHint) {
       hzHint.textContent = measuredHz
-        ? `${isMobileDevice() ? '手机端' : 'PC端'} · 屏幕约 ${measuredHz}Hz`
-        : `${isMobileDevice() ? '手机端' : 'PC端'}`;
+        ? `${isMobileDevice() ? __L('Mobile') : 'PC'} · ${__L('screen approx.')} ${measuredHz}Hz`
+        : `${isMobileDevice() ? __L('Mobile') : 'PC'}`;
     }
     const mu = getMobileUI();
     setRange('advMobCardW', mu.cardWidthPct, v => v + '%');
@@ -515,13 +515,13 @@ window.BOTW_ADV = (function () {
 
   function buildModalHTML() {
     return `
-      <div class="adv-dialog" role="dialog" aria-modal="true" aria-label="更多高级设置">
+      <div class="adv-dialog" role="dialog" aria-modal="true" aria-label="${__L('More advanced settings')}">
         <div class="adv-head">
           <div class="adv-title-wrap">
-            <span class="adv-title">高级设置</span>
+            <span class="adv-title">${__L('Advanced Settings')}</span>
             <span class="adv-sub" id="advHzHint"></span>
           </div>
-          <button type="button" id="advClose" class="card-close" title="关闭">×</button>
+          <button type="button" id="advClose" class="card-close" title="${__L('Close')}">×</button>
         </div>
 
         <div class="adv-preview-bar">
@@ -531,34 +531,34 @@ window.BOTW_ADV = (function () {
         <div class="adv-body">
           <!-- 1. 刷新率与清晰度（打开时默认展开） -->
           <div class="adv-sec">
-            <button type="button" class="adv-sec-title"><span>刷新率与画质</span><span class="adv-sec-tri">▾</span></button>
+            <button type="button" class="adv-sec-title"><span>${__L('Refresh rate & quality')}</span><span class="adv-sec-tri">▾</span></button>
             <div class="adv-sec-body">
             <div class="adv-item">
-              <div class="adv-item-label">PC地图刷新率 <span class="adv-def">默认 60Hz</span></div>
+              <div class="adv-item-label">${__L('PC map refresh rate')} <span class="adv-def">${__L('Default 60Hz')}</span></div>
               <div class="adv-opts" id="advPcFps">
                 <button type="button" class="st-opt" data-v="30">30Hz</button>
                 <button type="button" class="st-opt" data-v="60">60Hz</button>
                 <button type="button" class="st-opt" data-v="90">90Hz</button>
                 <button type="button" class="st-opt" data-v="120">120Hz</button>
-                <button type="button" class="st-opt" data-v="0">随系统</button>
+                <button type="button" class="st-opt" data-v="0">${__L('Follow system')}</button>
               </div>
             </div>
             <div class="adv-item">
-              <div class="adv-item-label">手机地图刷新率 <span class="adv-def">默认 60Hz</span></div>
+              <div class="adv-item-label">${__L('Mobile map refresh rate')} <span class="adv-def">${__L('Default 60Hz')}</span></div>
               <div class="adv-opts" id="advMobFps">
                 <button type="button" class="st-opt" data-v="30">30Hz</button>
                 <button type="button" class="st-opt" data-v="60">60Hz</button>
                 <button type="button" class="st-opt" data-v="90">90Hz</button>
                 <button type="button" class="st-opt" data-v="120">120Hz</button>
-                <button type="button" class="st-opt" data-v="0">随系统</button>
+                <button type="button" class="st-opt" data-v="0">${__L('Follow system')}</button>
               </div>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">手机清晰度</span>
+              <span class="adv-rl">${__L('Mobile sharpness')}</span>
               <div class="adv-opts adv-opts-inline" id="advMobDpr">
                 <button type="button" class="st-opt" data-v="1">1x</button>
                 <button type="button" class="st-opt" data-v="2">2x</button>
-                <button type="button" class="st-opt" data-v="0">原生</button>
+                <button type="button" class="st-opt" data-v="0">${__L('Native')}</button>
               </div>
             </div>
             </div>
@@ -566,49 +566,49 @@ window.BOTW_ADV = (function () {
 
           <!-- 2. 视野设置（默认折叠） -->
           <div class="adv-sec collapsed">
-            <button type="button" class="adv-sec-title"><span>视野设置</span><span class="adv-sec-tri">▸</span></button>
+            <button type="button" class="adv-sec-title"><span>${__L('Field of view')}</span><span class="adv-sec-tri">▸</span></button>
             <div class="adv-sec-body">
             <div class="adv-row-inline">
-              <span class="adv-rl">视野显示</span>
+              <span class="adv-rl">${__L('Show field of view')}</span>
               <div class="adv-opts adv-opts-inline" id="advFovShow">
-                <button type="button" class="st-opt" data-v="1">显示</button>
-                <button type="button" class="st-opt" data-v="0">隐藏</button>
+                <button type="button" class="st-opt" data-v="1">${__L('Show')}</button>
+                <button type="button" class="st-opt" data-v="0">${__L('Hide')}</button>
               </div>
             </div>
-            <div style="font-size:11px;color:#9eb3a4;margin:-2px 0 8px 2px">仅 PC 移植版生效；模拟器仅显示定位箭头</div>
+            <div style="font-size:11px;color:#9eb3a4;margin:-2px 0 8px 2px">${__L('Works on the PC port only; emulators show the position arrow only')}</div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">视野角度</span>
+              <span class="adv-rl">${__L('View angle')}</span>
               <input type="range" id="advFovAngle" min="20" max="160" step="2" value="76">
               <span id="advFovAngleV" class="st-sval">76°</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">视野距离</span>
+              <span class="adv-rl">${__L('View distance')}</span>
               <input type="range" id="advFovRadius" min="30" max="220" step="2" value="82">
               <span id="advFovRadiusV" class="st-sval">82px</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">近端透明</span>
+              <span class="adv-rl">${__L('Near opacity')}</span>
               <input type="range" id="advFovAlphaStart" min="0" max="100" step="1" value="56">
               <span id="advFovAlphaStartV" class="st-sval">56%</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">远端透明</span>
+              <span class="adv-rl">${__L('Far opacity')}</span>
               <input type="range" id="advFovAlphaEnd" min="0" max="100" step="1" value="0">
               <span id="advFovAlphaEndV" class="st-sval">0%</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">淡化起点</span>
+              <span class="adv-rl">${__L('Fade start')}</span>
               <input type="range" id="advFovFadeFrom" min="0" max="80" step="2" value="0">
               <span id="advFovFadeFromV" class="st-sval">0%</span>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">视野颜色</span>
+              <span class="adv-rl">${__L('View color')}</span>
               <div class="adv-opts adv-opts-inline" id="advFovColorPresets">
-                <button type="button" class="st-opt" data-v="#fff8d6">暖白</button>
-                <button type="button" class="st-opt" data-v="#4cd4f2">蓝</button>
-                <button type="button" class="st-opt" data-v="#9adc5c">绿</button>
-                <button type="button" class="st-opt" data-v="#ffd166">金</button>
-                <label class="st-opt st-picker"><span>自选</span><input type="color" id="advFovColor" value="#fff8d6"></label>
+                <button type="button" class="st-opt" data-v="#fff8d6">${__L('Warm white')}</button>
+                <button type="button" class="st-opt" data-v="#4cd4f2">${__L('Blue')}</button>
+                <button type="button" class="st-opt" data-v="#9adc5c">${__L('Green')}</button>
+                <button type="button" class="st-opt" data-v="#ffd166">${__L('Gold')}</button>
+                <label class="st-opt st-picker"><span>${__L('Custom')}</span><input type="color" id="advFovColor" value="#fff8d6"></label>
               </div>
             </div>
             </div>
@@ -616,53 +616,53 @@ window.BOTW_ADV = (function () {
 
           <!-- 3. 导航箭头（默认折叠） -->
           <div class="adv-sec collapsed">
-            <button type="button" class="adv-sec-title"><span>导航箭头</span><span class="adv-sec-tri">▸</span></button>
+            <button type="button" class="adv-sec-title"><span>${__L('Navigation arrow')}</span><span class="adv-sec-tri">▸</span></button>
             <div class="adv-sec-body">
             <div class="adv-row-inline">
-              <span class="adv-rl">图标样式</span>
+              <span class="adv-rl">${__L('Icon style')}</span>
               <div class="adv-opts adv-opts-inline" id="advArrowShape">
-                <button type="button" class="st-opt" data-v="arrow">箭头</button>
-                <button type="button" class="st-opt" data-v="triangle">三角</button>
-                <button type="button" class="st-opt" data-v="compass">罗盘</button>
-                <button type="button" class="st-opt" data-v="dot">圆点</button>
-                <label class="st-opt adv-upload-btn"><span>上传</span><input type="file" id="advArrowUpload" accept="image/*" style="display:none"></label>
+                <button type="button" class="st-opt" data-v="arrow">${__L('Arrow')}</button>
+                <button type="button" class="st-opt" data-v="triangle">${__L('Triangle')}</button>
+                <button type="button" class="st-opt" data-v="compass">${__L('Compass')}</button>
+                <button type="button" class="st-opt" data-v="dot">${__L('Dot')}</button>
+                <label class="st-opt adv-upload-btn"><span>${__L('Upload')}</span><input type="file" id="advArrowUpload" accept="image/*" style="display:none"></label>
               </div>
             </div>
             <div class="adv-row-inline hidden" id="advCustomImgRow">
-              <span class="adv-rl">图片朝向</span>
+              <span class="adv-rl">${__L('Image orientation')}</span>
               <div class="adv-opts adv-opts-inline" id="advArrowRot">
                 <button type="button" class="st-opt" data-v="0">0°</button>
                 <button type="button" class="st-opt" data-v="90">90°</button>
                 <button type="button" class="st-opt" data-v="180">180°</button>
                 <button type="button" class="st-opt" data-v="270">270°</button>
-                <button type="button" class="st-opt adv-danger-opt hidden" id="advClearCustomImg">清除</button>
+                <button type="button" class="st-opt adv-danger-opt hidden" id="advClearCustomImg">${__L('Remove')}</button>
               </div>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">图标大小</span>
+              <span class="adv-rl">${__L('Icon size')}</span>
               <input type="range" id="advArrowSize" min="0.5" max="2.5" step="0.1" value="1.0">
               <span id="advArrowSizeV" class="st-sval">1.0x</span>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">图标颜色</span>
+              <span class="adv-rl">${__L('Icon color')}</span>
               <div class="adv-opts adv-opts-inline" id="advArrowColorPresets">
-                <button type="button" class="st-opt" data-v="#ff3b3b">红</button>
-                <button type="button" class="st-opt" data-v="#4cd4f2">蓝</button>
-                <button type="button" class="st-opt" data-v="#f2c94c">金</button>
-                <button type="button" class="st-opt" data-v="#4ade80">绿</button>
-                <label class="st-opt st-picker"><span>自选</span><input type="color" id="advArrowColor" value="#ff3b3b"></label>
+                <button type="button" class="st-opt" data-v="#ff3b3b">${__L('Red')}</button>
+                <button type="button" class="st-opt" data-v="#4cd4f2">${__L('Blue')}</button>
+                <button type="button" class="st-opt" data-v="#f2c94c">${__L('Gold')}</button>
+                <button type="button" class="st-opt" data-v="#4ade80">${__L('Green')}</button>
+                <label class="st-opt st-picker"><span>${__L('Custom')}</span><input type="color" id="advArrowColor" value="#ff3b3b"></label>
               </div>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">图标阴影</span>
+              <span class="adv-rl">${__L('Icon shadow')}</span>
               <div class="adv-opts adv-opts-inline" id="advArrowShadow">
-                <button type="button" class="st-opt" data-v="1">开</button>
-                <button type="button" class="st-opt" data-v="0">关</button>
-                <label class="st-opt st-picker"><span>颜色</span><input type="color" id="advArrowShadowColor" value="#ff3232"></label>
+                <button type="button" class="st-opt" data-v="1">${__L('On')}</button>
+                <button type="button" class="st-opt" data-v="0">${__L('Off')}</button>
+                <label class="st-opt st-picker"><span>${__L('Color')}</span><input type="color" id="advArrowShadowColor" value="#ff3232"></label>
               </div>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">阴影范围</span>
+              <span class="adv-rl">${__L('Shadow range')}</span>
               <input type="range" id="advArrowShadowBlur" min="0" max="24" step="1" value="10">
               <span id="advArrowShadowBlurV" class="st-sval">10px</span>
             </div>
@@ -671,55 +671,55 @@ window.BOTW_ADV = (function () {
 
           <!-- 4. 地名文字样式（从主设置迁入，默认折叠） -->
           <div class="adv-sec collapsed">
-            <button type="button" class="adv-sec-title"><span>地名文字样式</span><span class="adv-sec-tri">▸</span></button>
+            <button type="button" class="adv-sec-title"><span>${__L('Place-name text style')}</span><span class="adv-sec-tri">▸</span></button>
             <div class="adv-sec-body">
             <div class="adv-row-inline">
-              <span class="adv-rl">文字颜色</span>
+              <span class="adv-rl">${__L('Text color')}</span>
               <div class="adv-opts adv-opts-inline" id="advRegTx">
-                <button type="button" class="st-opt" data-v="default">金褐</button>
-                <button type="button" class="st-opt" data-v="#000000">黑</button>
-                <button type="button" class="st-opt" data-v="#ffffff">白</button>
-                <label class="st-opt st-picker"><span>自选</span><input type="color" id="advRegTxColor" value="#bfae68"></label>
+                <button type="button" class="st-opt" data-v="default">${__L('Gold-brown')}</button>
+                <button type="button" class="st-opt" data-v="#000000">${__L('Black')}</button>
+                <button type="button" class="st-opt" data-v="#ffffff">${__L('White')}</button>
+                <label class="st-opt st-picker"><span>${__L('Custom')}</span><input type="color" id="advRegTxColor" value="#bfae68"></label>
               </div>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">文字透明</span>
+              <span class="adv-rl">${__L('Text opacity')}</span>
               <input type="range" id="advRegTxAlpha" min="0" max="100" step="1" value="100">
               <span id="advRegTxAlphaV" class="st-sval">100%</span>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">文字大小</span>
+              <span class="adv-rl">${__L('Text size')}</span>
               <div class="adv-opts adv-opts-inline" id="advRegSize">
-                <button type="button" class="st-opt" data-v="small">小</button>
-                <button type="button" class="st-opt" data-v="medium">中</button>
-                <button type="button" class="st-opt" data-v="large">大</button>
+                <button type="button" class="st-opt" data-v="small">${__L('Small')}</button>
+                <button type="button" class="st-opt" data-v="medium">${__L('Medium')}</button>
+                <button type="button" class="st-opt" data-v="large">${__L('Large')}</button>
               </div>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">文字描边</span>
+              <span class="adv-rl">${__L('Text outline')}</span>
               <div class="adv-opts adv-opts-inline" id="advRegStroke">
-                <button type="button" class="st-opt" data-v="none">无</button>
-                <button type="button" class="st-opt" data-v="#000000">黑</button>
-                <button type="button" class="st-opt" data-v="#ffffff">白</button>
-                <label class="st-opt st-picker"><span>自选</span><input type="color" id="advRegStrokeColor" value="#3f3010"></label>
+                <button type="button" class="st-opt" data-v="none">${__L('None')}</button>
+                <button type="button" class="st-opt" data-v="#000000">${__L('Black')}</button>
+                <button type="button" class="st-opt" data-v="#ffffff">${__L('White')}</button>
+                <label class="st-opt st-picker"><span>${__L('Custom')}</span><input type="color" id="advRegStrokeColor" value="#3f3010"></label>
               </div>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">描边粗细</span>
+              <span class="adv-rl">${__L('Outline width')}</span>
               <input type="range" id="advRegStrokeW" min="0" max="6" step="0.5" value="3">
               <span id="advRegStrokeWV" class="st-sval">3</span>
             </div>
             <div class="adv-row-inline">
-              <span class="adv-rl">地名底色</span>
+              <span class="adv-rl">${__L('Label background')}</span>
               <div class="adv-opts adv-opts-inline" id="advRegBg">
-                <button type="button" class="st-opt" data-v="default">无底</button>
-                <button type="button" class="st-opt" data-v="#000000">黑</button>
-                <button type="button" class="st-opt" data-v="#ffffff">白</button>
-                <label class="st-opt st-picker"><span>自选</span><input type="color" id="advRegBgColor" value="#000000"></label>
+                <button type="button" class="st-opt" data-v="default">${__L('No background')}</button>
+                <button type="button" class="st-opt" data-v="#000000">${__L('Black')}</button>
+                <button type="button" class="st-opt" data-v="#ffffff">${__L('White')}</button>
+                <label class="st-opt st-picker"><span>${__L('Custom')}</span><input type="color" id="advRegBgColor" value="#000000"></label>
               </div>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">底色透明</span>
+              <span class="adv-rl">${__L('Background opacity')}</span>
               <input type="range" id="advRegBgAlpha" min="0" max="100" step="1" value="0">
               <span id="advRegBgAlphaV" class="st-sval">0%</span>
             </div>
@@ -728,49 +728,49 @@ window.BOTW_ADV = (function () {
 
           <!-- 5. 手机端弹窗与画面（默认折叠） -->
           <div class="adv-sec collapsed">
-            <button type="button" class="adv-sec-title"><span>手机端弹窗与画面</span><span class="adv-sec-tri">▸</span></button>
+            <button type="button" class="adv-sec-title"><span>${__L('Mobile cards & view')}</span><span class="adv-sec-tri">▸</span></button>
             <div class="adv-sec-body">
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">卡片宽度</span>
+              <span class="adv-rl">${__L('Card width')}</span>
               <input type="range" id="advMobCardW" min="70" max="96" step="2" value="90">
               <span id="advMobCardWV" class="st-sval">90%</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">最大宽度</span>
+              <span class="adv-rl">${__L('Max width')}</span>
               <input type="range" id="advMobCardMaxW" min="260" max="400" step="10" value="340">
               <span id="advMobCardMaxWV" class="st-sval">340px</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">半屏高度</span>
+              <span class="adv-rl">${__L('Half-screen height')}</span>
               <input type="range" id="advMobHalfVh" min="32" max="56" step="2" value="44">
               <span id="advMobHalfVhV" class="st-sval">44vh</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">展开高度</span>
+              <span class="adv-rl">${__L('Expanded height')}</span>
               <input type="range" id="advMobFullVh" min="60" max="84" step="2" value="74">
               <span id="advMobFullVhV" class="st-sval">74vh</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">无卡锚点</span>
+              <span class="adv-rl">${__L('Anchor (no card)')}</span>
               <input type="range" id="advMobFocusNo" min="50" max="75" step="1" value="60">
               <span id="advMobFocusNoV" class="st-sval">60%</span>
             </div>
             <div class="st-row adv-slider-row">
-              <span class="adv-rl">弹卡锚点</span>
+              <span class="adv-rl">${__L('Anchor (card open)')}</span>
               <input type="range" id="advMobFocusCard" min="55" max="80" step="1" value="70">
               <span id="advMobFocusCardV" class="st-sval">70%</span>
             </div>
-            <div style="font-size:11px;color:#9eb3a4;margin:2px 0 0 2px">锚点越大目标越靠屏幕下方，默认 60%/70%（上 6 下 4 预留上方弹窗空间）</div>
+            <div style="font-size:11px;color:#9eb3a4;margin:2px 0 0 2px">${__L('A higher anchor puts the target lower on the screen. Default 60% / 70% (6:4 top/bottom leaves room for the card above)')}</div>
             </div>
           </div>
         </div>
 
         <div class="adv-foot">
           <div class="adv-foot-left">
-            <button type="button" id="advUndo" class="mini" disabled>撤销</button>
-            <button type="button" id="advReset" class="mini">重置</button>
+            <button type="button" id="advUndo" class="mini" disabled>${__L('Undo')}</button>
+            <button type="button" id="advReset" class="mini">${__L('Reset')}</button>
           </div>
-          <button type="button" id="advDone" class="mini adv-primary">完成</button>
+          <button type="button" id="advDone" class="mini adv-primary">${__L('Done')}</button>
         </div>
       </div>
     `;
@@ -842,7 +842,7 @@ window.BOTW_ADV = (function () {
         state.arrow.shape = 'custom';
         getCustomImage();
         applyChange(false);
-        if (window.UI && window.UI.toast) window.UI.toast('已应用自定义导航图标');
+        if (window.UI && window.UI.toast) window.UI.toast(__L('Custom navigation icon applied'));
       };
       img.src = reader.result;
     };

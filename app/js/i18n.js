@@ -22,7 +22,8 @@ const I18N = (() => {
 
   function init() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      let saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'zh') saved = 'id';  // Mandarin dibuang dari UI: pilihan lama 'zh' dipindah ke Indonesia
       if (VALID_LANGS.indexOf(saved) >= 0) {
         curLang = saved;
       }

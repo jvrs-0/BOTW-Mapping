@@ -2155,7 +2155,7 @@ const UI = (() => {
       activeId: 'default',
       profiles: {
         default: {
-          name: '默认方案',
+          name: '默认方案',  // nama bawaan tersimpan di data; tampilannya diterjemahkan lewat mpDisplayName()
           manualDone: [],
           chestManualDone: [],
           questManualDone: [],
@@ -2163,6 +2163,14 @@ const UI = (() => {
         }
       }
     };
+  }
+  // Nama tampilan profil: nama bawaan China ('默认方案', '方案 N') diterjemahkan; nama buatan pengguna tampil apa adanya.
+  function mpDisplayName(name, id) {
+    const n = name || id || '';
+    if (n === '默认方案') return __L('Default profile');
+    const m = /^方案 (\d+)$/.exec(n);
+    if (m) return __L('Profile') + ' ' + m[1];
+    return n;
   }
   function snapshotCurrentManualSets() {
     return {
@@ -2250,10 +2258,10 @@ const UI = (() => {
     sel.innerHTML = ids.map(id => {
       const p = mp.profiles[id];
       const n = countManualMarksIn(p);
-      return `<option value="${esc(id)}"${id === mp.activeId ? ' selected' : ''}>${esc(p.name || id)} (${n})</option>`;
+      return `<option value="${esc(id)}"${id === mp.activeId ? ' selected' : ''}>${esc(mpDisplayName(p.name, id))} (${n})</option>`;
     }).join('');
     const cur = mp.profiles[mp.activeId];
-    if (cnt) cnt.textContent = cur ? `当前 ${countManualMarksIn(cur)} 处` : '';
+    if (cnt) cnt.textContent = cur ? `${__L('Current:')} ${countManualMarksIn(cur)}` : '';
     if (delBtn) delBtn.disabled = ids.length <= 1;
   }
   window.BOTW_MANUAL_PROFILES = {
@@ -2304,57 +2312,57 @@ const UI = (() => {
       if (mp.profiles[mpSel.value]) {
         mp.activeId = mpSel.value;
         applyActiveManualProfile(false);
-        toast('已切换方案：' + (mp.profiles[mp.activeId].name || mp.activeId));
+        toast(__L('Switched profile: ') + mpDisplayName(mp.profiles[mp.activeId].name, mp.activeId));
       }
     });
     const mpNew = $('stMpNew');
     if (mpNew) mpNew.addEventListener('click', () => {
       const mp = captureActiveManualProfile(true);
-      const defName = '方案 ' + (Object.keys(mp.profiles).length + 1);
-      const name = prompt('请输入新手动标记方案名称：', defName);
+      const defName = __L('Profile') + ' ' + (Object.keys(mp.profiles).length + 1);
+      const name = prompt(__L('Enter a name for the new manual marker profile:'), defName);
       if (!name || !name.trim()) return;
       const id = 'p_' + Date.now();
       mp.profiles[id] = { name: name.trim(), manualDone: [], chestManualDone: [], questManualDone: [], equipManualDone: [] };
       mp.activeId = id;
       applyActiveManualProfile(false);
-      toast('已新建并切换到：' + name.trim());
+      toast(__L('Created and switched to: ') + name.trim());
     });
     const mpRename = $('stMpRename');
     if (mpRename) mpRename.addEventListener('click', () => {
       const mp = captureActiveManualProfile(true);
       const cur = mp.profiles[mp.activeId];
       if (!cur) return;
-      const name = prompt('重命名当前方案：', cur.name || '');
+      const name = prompt(__L('Rename the current profile:'), mpDisplayName(cur.name, ''));
       if (!name || !name.trim()) return;
       cur.name = name.trim();
       persistManualProfiles(false);
       renderManualProfileUI();
-      toast('方案已改名为：' + cur.name);
+      toast(__L('Profile renamed to: ') + cur.name);
     });
     const mpDel = $('stMpDel');
     if (mpDel) mpDel.addEventListener('click', () => {
       const mp = captureActiveManualProfile(true);
       const ids = Object.keys(mp.profiles);
-      if (ids.length <= 1) { toast('至少保留 1 个方案'); return; }
+      if (ids.length <= 1) { toast(__L('Keep at least one profile')); return; }
       const cur = mp.profiles[mp.activeId];
-      if (!confirm('确定删除方案「' + (cur && cur.name ? cur.name : mp.activeId) + '」？\n仅删除该方案内的手动标记，不影响游戏存档。')) return;
+      if (!confirm(__L('Delete profile') + ' "' + mpDisplayName(cur && cur.name, mp.activeId) + '"?\n' + __L('Only the manual marks inside this profile are removed; your game save is not affected.'))) return;
       delete mp.profiles[mp.activeId];
       mp.activeId = Object.keys(mp.profiles)[0];
       applyActiveManualProfile(false);
-      toast('已删除方案');
+      toast(__L('Profile deleted'));
     });
     const mpClear = $('stMpClear');
     if (mpClear) mpClear.addEventListener('click', () => {
       const mp = captureActiveManualProfile(true);
       const cur = mp.profiles[mp.activeId];
       if (!cur) return;
-      if (!confirm('确定清空当前方案「' + (cur.name || mp.activeId) + '」内的全部手动标记？\n不影响游戏存档同步进度。')) return;
+      if (!confirm(__L('Clear all manual marks in the current profile') + ' "' + mpDisplayName(cur.name, mp.activeId) + '"?\n' + __L('Your game save sync progress is not affected.'))) return;
       cur.manualDone = [];
       cur.chestManualDone = [];
       cur.questManualDone = [];
       cur.equipManualDone = [];
       applyActiveManualProfile(false);
-      toast('已清空当前方案的手动标记');
+      toast(__L('Manual marks of the current profile cleared'));
     });
     // 本端手动标记/取消标记后实时刷新设置内的方案计数（不仅限于远端同步）
     window.addEventListener('botw-ui-prefs-changed', () => {
