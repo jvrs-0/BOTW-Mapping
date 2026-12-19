@@ -133,12 +133,12 @@ window.BOTW_SETTINGS.load();
 
 /* 材料追踪层（v1.1.0）：6 类采集材料的类目视觉配置 */
 const MAT_CAT_CFG = {
-  '植物': { color: '#7fd45f' },
-  '蘑菇': { color: '#c98a4a' },
-  '水果': { color: '#ff6b6b' },
-  '昆虫': { color: '#f2d45c' },
-  '鱼':   { color: '#4fc3f7' },
-  '矿物': { color: '#b0a8e8' },
+  '植物': { color: '#7fd45f', en: 'Plants' },
+  '蘑菇': { color: '#c98a4a', en: 'Mushrooms' },
+  '水果': { color: '#ff6b6b', en: 'Fruits' },
+  '昆虫': { color: '#f2d45c', en: 'Insects' },
+  '鱼':   { color: '#4fc3f7', en: 'Fish' },
+  '矿物': { color: '#b0a8e8', en: 'Minerals' },
 };
 
 class BotwMap {

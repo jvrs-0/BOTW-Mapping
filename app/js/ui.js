@@ -474,6 +474,9 @@ const UI = (() => {
     const gBtn = grp.querySelector('.lg-btn');
     const lrows = grp.querySelector('.lrows');
     const isMatTab = ($('sidebar') && $('sidebar').dataset.tab === 'material');
+    // Bahasa data: en dan id memakai nama Inggris; kategori lewat __L() supaya Indonesia ikut
+    const isEn = window.I18N && window.I18N.getLang() === 'en';
+    const catLabel = (c) => (isEn && MAT_CAT_CFG[c] && MAT_CAT_CFG[c].en) ? __L(MAT_CAT_CFG[c].en) : c;
     // 6 大类默认全部展开（v1.1.8：材料已独立成 tab，去掉手风琴互斥）；点大类行独立展开/收起
     window._matSetOpenCat = (cat) => {
       lrows.querySelectorAll('.mat-cat-body').forEach(b => {
@@ -495,9 +498,9 @@ const UI = (() => {
       catHead.style.cursor = 'pointer';
       catHead.innerHTML = `
         <span class="mat-tri" style="width:12px;display:inline-block">▼</span>
-        <span class="lname">${cat}</span>
-        <span class="lprog">${list.length}种 / ${totalCount}点</span>
-        <button type="button" class="mat-cat-btn" data-cat="${cat}" style="margin-left:6px;background:none;border:1px solid var(--line);color:var(--text-dim);font-size:11px;padding:1px 8px;border-radius:8px;cursor:pointer">全选</button>`;
+        <span class="lname">${catLabel(cat)}</span>
+        <span class="lprog">${isEn ? (list.length + __L(' types · ') + totalCount + __L(' pts')) : (list.length + '种 / ' + totalCount + '点')}</span>
+        <button type="button" class="mat-cat-btn" data-cat="${cat}" style="margin-left:6px;background:none;border:1px solid var(--line);color:var(--text-dim);font-size:11px;padding:1px 8px;border-radius:8px;cursor:pointer">${isEn ? __L('Select') : '全选'}</button>`;
       lrows.appendChild(catHead);
       const catBody = document.createElement('div');
       catBody.className = 'mat-cat-body';
@@ -518,7 +521,7 @@ const UI = (() => {
         row.dataset.cat = cat;
         row.innerHTML = `
           <img class="lg-ic lg-ic-mat" ${isMatTab ? `src="assets/materials/${m.entry}.webp"` : `data-src="assets/materials/${m.entry}.webp"`} alt="" loading="lazy">
-          <span class="lname">${m.cn}</span>
+          <span class="lname">${isEn ? (m.en || m.cn) : m.cn}</span>
           <span class="lprog">${m.count}</span>`;
         row.addEventListener('click', () => {
           const mid = +row.dataset.matid;
@@ -1073,7 +1076,7 @@ const UI = (() => {
         searchIndex.push({
           mat: m, cat: m.cat, name: m.cn, searchName: m.cn, en: m.en,
           catCn: '材料·' + m.cat,
-          catEn: 'Material · ' + (MAT_CAT_CFG[m.cat] && MAT_CAT_CFG[m.cat].en ? MAT_CAT_CFG[m.cat].en : m.cat),
+          catEn: 'Material · ' + (MAT_CAT_CFG[m.cat] && MAT_CAT_CFG[m.cat].en ? __L(MAT_CAT_CFG[m.cat].en) : m.cat),
           px: null
         });
       });
@@ -1393,7 +1396,7 @@ const UI = (() => {
   function showMaterialCard(m, matPx) {
     const isEn = window.I18N && window.I18N.getLang() === 'en';
     const cfg = MAT_CAT_CFG[m.cat] || {};
-    $('cardCat').textContent = isEn ? (cfg.en || m.cat) : m.cat;
+    $('cardCat').textContent = isEn ? (cfg.en ? __L(cfg.en) : m.cat) : m.cat;
     $('cardCat').style.borderColor = cfg.color;
     $('cardCat').style.color = cfg.color;
     $('cardName').textContent = window.I18N ? window.I18N.nameOf(m) : m.cn;
