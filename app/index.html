@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>BOTW Map · Peta Interaktif</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 6h4l3 3H9l-3-3zm10 0h10v4l-4 2-3-4-3 2V6zM5 10h5l3 3H8l-3-3zm7 4h4l3 3h-4l-3-3zm7 4h4l3 3h-4l-3-3z' fill='%23f2c94c' opacity='.9'/></svg>">
+<style id="antiFlash">
+/* Sembunyikan halaman sampai terjemahan diterapkan (hindari kedipan teks Mandarin) */
+html.i18n-wait body{visibility:hidden;}
+html.i18n-wait{background:#101418;}
+html.i18n-wait::before{content:"Memuat peta\2026";position:fixed;left:0;right:0;top:46%;text-align:center;color:#93a68f;font:14px/1.4 sans-serif;}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  d.classList.add('i18n-wait');
+  window.__showPage=function(){d.classList.remove('i18n-wait');};
+  setTimeout(window.__showPage,4000); /* pengaman: kalau ada skrip macet, halaman tetap tampil */
+})();
+</script>
 <link rel="stylesheet" href="css/style.css?v=94&b=20261209">
 <style>
 /* P4c：营地行图标用图钉 PNG（camp_pin）；卡片内武器清单可点（链装备卡） */
@@ -136,7 +150,7 @@
       <div class="mp-qr"><img id="mirrorQr" alt="QR" src="" draggable="false"></div>
       <div class="mp-url-wrap">
         <input id="mirrorUrl" type="text" readonly spellcheck="false">
-        <button id="mirrorCopy" type="button" title="复制链接" data-i18n="map.mirrorCopy">复制</button>
+        <button id="mirrorCopy" type="button" title="Salin tautan" data-i18n="map.mirrorCopy">复制</button>
       </div>
       <p class="mp-hint" data-i18n="map.mirrorHint">手机打开后：红点跟随 / 点图标导航 / 收集进度与电脑一致</p>
     </div>
@@ -391,15 +405,15 @@
 <script src="data/enemy-tiers/tier-3.js?v=2&b=20261107"></script>
 <script src="data/enemy-tiers/quest.js?v=1&b=1641016"></script>
 <script src="data/enemy-tiers/hardmode.js?v=2&b=20261107"></script>
-<script src="js/enemy-tiers.js?v=10&b=20261203"></script>
+<script src="js/enemy-tiers.js?v=11&b=20261203"></script>
 <script src="js/dragon_paths.js?v=3&b=1641016"></script>
 <script src="js/supercluster.min.js"></script>
 <script src="js/regions.js?v=rn6&b=1641016"></script>
 <script src="js/adv-settings.js?v=8&b=20261208"></script>
-<script src="js/map.js?v=72&b=20261216"></script>
+<script src="js/map.js?v=73&b=20261216"></script>
 <script src="js/card-layout.js?v=12&b=20261209"></script>
 <script src="js/spot-mark.js?v=1&b=1641016"></script>
-<script src="js/ui.js?v=120&b=20261216"></script>
+<script src="js/ui.js?v=121&b=20261216"></script>
 <script src="js/main.js?v=13&b=20261203"></script>
 <script src="js/korok_paths.js?v=1&b=20261122"></script>
 <script src="data/marker_heights.js?v=1&b=20261122"></script>
@@ -408,30 +422,31 @@
 <script src="data/quest_save.js?v=2&b=1641016"></script>
 <!-- P4b：武器收集查找表（IsGet_Weapon 190 条，save_upload.js 反查；其余大表按需加载） -->
 <script src="data/weapon_collect_save.js?v=2&b=1641016"></script>
-<script src="js/save_upload.js?v=35&b=20261209"></script>
+<script src="js/save_upload.js?v=36&b=20261209"></script>
 <script src="data/quests.js?v=11&b=20261208"></script>
 <!-- V1.6.2 · M3：任务板块拆 5 模块（data → done → canvas → flow → panel → card），quest.js 只做装配 + 门面 -->
 <script src="js/quest/quest-data.js?v=5&b=20261208"></script>
 <script src="js/quest/quest-done.js?v=4&b=20261209"></script>
 <script src="js/quest/quest-canvas.js?v=9&b=20261210"></script>
-<script src="js/quest/quest-flow.js?v=3&b=1641016"></script>
-<script src="js/quest/quest-panel.js?v=7&b=20261208"></script>
-<script src="js/quest/quest-card.js?v=18&b=20261210"></script>
+<script src="js/quest/quest-flow.js?v=4&b=1641016"></script>
+<script src="js/quest/quest-panel.js?v=8&b=20261208"></script>
+<script src="js/quest/quest-card.js?v=19&b=20261210"></script>
 <script src="js/quest.js?v=25&b=1641016"></script>
 <!-- P4a：武器图鉴库（196 条，含营地来源）+ 营地刷点表（卡片内定位反查，L3 图层属 P4c） -->
 <script src="data/weapon_dex.js?v=3&b=1641016"></script>
 <script src="data/weapons.js?v=1&b=1641016"></script>
 <script src="data/armors.js?v=1&b=1641016"></script>
 <script src="data/camp_weapons.js?v=1&b=1641016"></script>
-<script src="js/equip.js?v=49&b=20261209"></script>
+<script src="js/equip.js?v=50&b=20261209"></script>
 <!-- V1.6.1：DLC / 大师模式宝箱层（数据在前，模块在后） -->
 <script src="data/chests.js?v=4&b=1641016"></script>
 <!-- 触发型宝箱查表（狗狗/DLC埋藏/联动/大树，非常驻；生成器 source/build_chest_trigger.js） -->
 <script src="data/chest_trigger.js?v=4&b=20261201"></script>
 <!-- 可升级武器宝箱缩放链（生成器 source/build_chest_scaling.py，阈值 = 面板隐藏分） -->
 <script src="data/chest_scaling.js?v=1&b=20261209"></script>
-<script src="js/chest.js?v=41&b=20261209"></script>
-<script src="js/camp.js?v=25&b=20261208"></script>
+<script src="js/chest.js?v=42&b=20261209"></script>
+<script src="js/camp.js?v=26&b=20261208"></script>
+<script>if(window.__showPage)window.__showPage();</script>
 </body>
 </html>
 
