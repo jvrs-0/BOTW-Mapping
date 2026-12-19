@@ -1,5 +1,17 @@
 /* ============ 旷野之息互动地图 · 地图引擎（Canvas） ============ */
 'use strict';
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Start": "Mulai",
+  "Total": "Total",
+  "Unknown item": "Item tidak dikenal",
+  "Marker": "Penanda"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 
 /* 通用按需脚本加载器（幂等缓存 Promise，失败可重试） */
 window.loadScriptOnce = window.loadScriptOnce || (function () {
@@ -1303,9 +1315,9 @@ class BotwMap {
         ctx.font = '600 10px "PingFang SC","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
         ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,12,8,.85)';
-        ctx.strokeText('起点', kx, ky - r - 2);
+        ctx.strokeText(__L('Start'), kx, ky - r - 2);
         ctx.fillStyle = ks.color;
-        ctx.fillText('起点', kx, ky - r - 2);
+        ctx.fillText(__L('Start'), kx, ky - r - 2);
       }
     }
     ctx.restore();
@@ -1582,7 +1594,7 @@ class BotwMap {
       ctx.fillText(txt, sx, sy - 6);
     }
     const [lsx, lsy] = this.m2s(pts[pts.length - 1]);
-    const totTxt = '合计 ' + (total >= 1000 ? (total / 1000).toFixed(2) + ' km' : Math.round(total) + ' m');
+    const totTxt = __L('Total') + ' ' + (total >= 1000 ? (total / 1000).toFixed(2) + ' km' : Math.round(total) + ' m');
     ctx.strokeText(totTxt, lsx + 10, lsy - 14);
     ctx.fillStyle = '#fff';
     ctx.fillText(totTxt, lsx + 10, lsy - 14);
@@ -1736,7 +1748,7 @@ class BotwMap {
         return { tag: isEn ? __L('Voice Memory') : '声之记忆', name, done };
       }
     }
-    return { tag: '•', name: '未知项', done: false };
+    return { tag: '•', name: __L('Unknown item'), done: false };
   }
 
   _activateHit(hit, sx, sy) {
@@ -2052,7 +2064,7 @@ class BotwMap {
   }
 
   addCustomMarker(name, color, px) {
-    const mk = { id: 'custom_' + Date.now(), name: name || '标记', color: color || '#ff5252', px: [Math.round(px[0]), Math.round(px[1])] };
+    const mk = { id: 'custom_' + Date.now(), name: name || __L('Marker'), color: color || '#ff5252', px: [Math.round(px[0]), Math.round(px[1])] };
     this.customMarkers.push(mk);
     this._onCustomChange();
     this.draw();
@@ -2256,7 +2268,7 @@ class BotwMap {
     const c = this._catCnMap[cat];
     if (!c) return '';
     if (window.I18N && window.I18N.getLang() === 'en') {
-      return c.en || c.cn || '';
+      return (window.I18N.t ? window.I18N.t('cat.' + cat, c.en || c.cn || '') : (c.en || c.cn || ''));
     }
     return c.cn || c.en || '';
   }

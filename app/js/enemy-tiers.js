@@ -17,6 +17,20 @@
  * 原则 D（异常可见）：apply() 失败一律 warn 出来，禁止 try-catch 吞异常。
  * 对外：window.EnemyTiers = { apply, setDlc, dlcState }
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "pts": "poin",
+  "Hidden Score (official LevelSensor points / 5)": "Skor Tersembunyi (poin LevelSensor resmi / 5)",
+  "Cap: first 10 kills per normal enemy, 1 per story Boss": "Batas: 10 kill pertama per musuh biasa, 1 per Boss cerita",
+  "Enemy Power = Hidden Score x 0.07 (Lv2 >=229 / Lv3 >=457 / Lv4 >=686)": "Kekuatan musuh = Skor Tersembunyi x 0.07 (Lv2 >=229 / Lv3 >=457 / Lv4 >=686)",
+  "Key milestones: Silver Lynel ~1257 | Savage Lynel Sword 1233.4 | Hylian Shield 1883.4": "Patokan: Silver Lynel ~1257 | Savage Lynel Sword 1233.4 | Hylian Shield 1883.4"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function (global) {
   'use strict';
 
@@ -458,11 +472,11 @@
     var hidStr = String(hidPts);
     var isEn = global.I18N && global.I18N.getLang() === 'en';
     if (isEn) {
-      badge.textContent = 'World Lv' + lvl + ' (' + hidStr + ' pts)';
-      badge.title = 'Hidden Score (official LevelSensor points / 5)\n' +
-        'Cap: first 10 kills per normal enemy, 1 per story Boss\n' +
-        'Enemy Power = Hidden Score x 0.07 (Lv2 >=229 / Lv3 >=457 / Lv4 >=686)\n' +
-        'Key milestones: Silver Lynel ~1257 | Savage Lynel Sword 1233.4 | Hylian Shield 1883.4';
+      badge.textContent = __L('World Lv') + lvl + ' (' + hidStr + ' ' + __L('pts') + ')';
+      badge.title = __L('Hidden Score (official LevelSensor points / 5)') + '\n' +
+        __L('Cap: first 10 kills per normal enemy, 1 per story Boss') + '\n' +
+        __L('Enemy Power = Hidden Score x 0.07 (Lv2 >=229 / Lv3 >=457 / Lv4 >=686)') + '\n' +
+        __L('Key milestones: Silver Lynel ~1257 | Savage Lynel Sword 1233.4 | Hylian Shield 1883.4');
     } else {
       badge.textContent = '世界等级' + lvl + '（' + hidStr + '分）';
       badge.title = '玩家通用隐藏分（= 官方 LevelSensor 原始积分 ÷ 5）\n' +

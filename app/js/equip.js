@@ -23,6 +23,20 @@
  *
  * ★ 与地图引擎隔离：不侵入 map.js 业务逻辑，只注册绘制/命中回调。
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Toggle all equipment categories in this group": "Centang / batalkan semua kategori perlengkapan di grup ini",
+  "No coordinates found for this equipment": "Koordinat perlengkapan ini tidak ditemukan",
+  "No camp spawn coordinates found for this weapon": "Koordinat titik kemunculan kamp untuk senjata ini tidak ditemukan",
+  "No camp spawn coordinates found": "Koordinat titik kemunculan kamp tidak ditemukan",
+  "Locate failed: point data missing (clear the cache and retry)": "Gagal menemukan lokasi: data titik tidak ada (hapus cache lalu coba lagi)"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function () {
   'use strict';
 
@@ -204,7 +218,7 @@
     gBtn.type = 'button';
     gBtn.className = 'lg-btn';
     gBtn.dataset.group = '装备';
-    gBtn.title = '一键勾选 / 取消本组全部装备分类';
+    gBtn.title = __L('Toggle all equipment categories in this group');
     g.appendChild(gLabel); g.appendChild(gBtn);
     grp.appendChild(g);
     var lrows = document.createElement('div');
@@ -222,7 +236,7 @@
         '<img class="eq-lrow-ic" data-kind="' + cat + '" src="' + ICON_SRC[cat] + '" alt="">' +
         '<span class="lname">' + cname + '</span>' +
         '<span class="lprog">' + n + '</span>';
-      row.title = '点击整行切换显示 / 隐藏（' + cname + '获取点）';
+      row.title = __L('Click row to toggle (') + cname + ')';
       row.addEventListener('click', function () {
         eLayers[cat] = !eLayers[cat];
         row.classList.toggle('on', eLayers[cat]);
@@ -779,7 +793,7 @@
         locateByPoint(activePt);
         if (!allPts.length && window.SpotMark) window.SpotMark.set(activePt);
       } else if (typeof UI !== 'undefined' && UI.toast) {
-        UI.toast(allPts.length ? '未找到该装备的坐标点' : '未找到该武器的营地刷点坐标');
+        UI.toast(allPts.length ? __L('No coordinates found for this equipment') : __L('No camp spawn coordinates found for this weapon'));
       }
       positionCard();
     });
@@ -794,7 +808,7 @@
     if (eqNavBtn) eqNavBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       if (!activePt) {
-        if (typeof UI !== 'undefined' && UI.toast) UI.toast('未找到该装备的坐标点');
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast(__L('No coordinates found for this equipment'));
         return;
       }
       if (typeof LIVE !== 'undefined' && LIVE.toggleNav) {
@@ -818,7 +832,7 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var cp = locateCampPt(it, +btn.dataset.eqCamp);
-        if (!cp) { if (typeof UI !== 'undefined' && UI.toast) UI.toast('未找到该营地刷点坐标'); return; }
+        if (!cp) { if (typeof UI !== 'undefined' && UI.toast) UI.toast(__L('No camp spawn coordinates found')); return; }
         activePt = cp;
         pv.pt = cp;
         renderActiveMeta(cp, -1);
@@ -836,7 +850,7 @@
         e.stopPropagation();
         var ptIdx = +btn.dataset.eqPt;
         var p = allPts[ptIdx];
-        if (!p) { if (typeof UI !== 'undefined' && UI.toast) UI.toast('定位失败：点位数据缺失（请 Ctrl+F5 强刷缓存后重试）'); return; }
+        if (!p) { if (typeof UI !== 'undefined' && UI.toast) UI.toast(__L('Locate failed: point data missing (clear the cache and retry)')); return; }
         activePt = p;
         pv.pt = p;
         renderActiveMeta(p, ptIdx);

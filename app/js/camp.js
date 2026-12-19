@@ -15,6 +15,17 @@
  *   map._extDraw / map.extHits，并包装 map._onSelect 拦截 {type:'camp'}
  *   （包装链：camp(最外) → chest → ui.onSelect；标记 __campWrapped 防重入）。
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Monster Camp": "Kamp Monster",
+  "Drop": "Drop"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function () {
   'use strict';
 
@@ -112,7 +123,7 @@
   var _labelCache = {};
   function campLabel(c, forceEn) {
     var isEn = (forceEn != null) ? forceEn : (window.I18N && window.I18N.getLang() === 'en');
-    var cacheKey = c.i + (isEn ? '_en' : '_zh');
+    var cacheKey = c.i + (isEn ? '_en' : '_zh') + '_' + (window.I18N && window.I18N.getUiLang ? window.I18N.getUiLang() : '');
     if (_labelCache[cacheKey]) return _labelCache[cacheKey];
     var tw = nearestTower(c.loc && c.loc[0]);
     var tName = tw ? (isEn ? (tw.en || tw.name) : tw.name) : '';
@@ -124,8 +135,8 @@
     var more = (c.w || []).length > 3 ? (isEn ? ' +' + (c.w.length - 3) + __L(' more') : ' 等' + c.w.length + '件') : '';
     var res;
     if (isEn) {
-      var campTitle = 'Monster Camp' + (tName ? ' · ' + tName : '');
-      res = campTitle + (ws ? ' · Drop ' + ws + more : '');
+      var campTitle = __L('Monster Camp') + (tName ? ' · ' + tName : '');
+      res = campTitle + (ws ? ' · ' + __L('Drop') + ' ' + ws + more : '');
     } else {
       res = (c.m || c.a || '怪物营地') + (ws ? ' · 掉 ' + ws + more : '');
     }

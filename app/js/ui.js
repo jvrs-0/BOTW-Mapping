@@ -1,5 +1,37 @@
 /* ============ 旷野之息互动地图 · UI 逻辑 ============ */
 'use strict';
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "No results": "Tidak ada hasil",
+  "spots": "titik",
+  "Original resolution ": "Resolusi asli ",
+  " (the highest resolution of the source image)": " (resolusi tertinggi gambar sumber)",
+  "Toggle all layers in this group": "Centang / batalkan semua layer di grup ini",
+  "Click row to toggle show / hide": "Klik baris untuk tampil / sembunyi",
+  "Select / clear all materials": "Pilih / kosongkan semua bahan",
+  "📂 Load Save": "📂 Muat Save",
+  "No fixed spawn": "Tidak ada titik tetap",
+  "Position": "Posisi",
+  "Special item (restores health / protection)": "Item khusus (memulihkan HP / perlindungan)",
+  "Special material (quests / armor upgrades)": "Bahan khusus (quest / upgrade armor)",
+  "Cooking ingredient (restores stamina)": "Bahan masak (memulihkan stamina)",
+  "Armor upgrade material": "Bahan upgrade armor",
+  "Upgrade material (armor / jewelry)": "Bahan penguat (armor / perhiasan)",
+  "Cooking ingredient": "Bahan masak",
+  "Custom marker deleted": "Penanda kustom dihapus",
+  "Share link copied": "Tautan bagikan disalin",
+  "Already completed in the game save; cannot be unmarked manually": "Sudah selesai di save game; tidak bisa dibatalkan secara manual",
+  "Equipment": "Perlengkapan",
+  "Memory": "Kenangan",
+  "Chest": "Peti",
+  "Divine Beast": "Divine Beast",
+  "Boss": "Boss"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 
 const UI = (() => {
   let map = null;
@@ -153,12 +185,12 @@ const UI = (() => {
         .filter(m => (m.cn || '').toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q))
         .slice(0, 40);
       if (!hits.length) {
-        box.innerHTML = '<div class="sr-item"><span class="sr-meta">无结果</span></div>';
+        box.innerHTML = '<div class="sr-item"><span class="sr-meta">' + __L('No results') + '</span></div>';
       } else {
         box.innerHTML = hits.map(m => `
           <div class="sr-item" data-mat="${m.id}">
-            <span class="sr-name">${esc(m.cn)}</span>
-            <span class="sr-meta">${m.cat} · ${m.count}点</span>
+            <span class="sr-name">${esc(m.en || m.cn)}</span>
+            <span class="sr-meta">${esc((MAT_CAT_CFG[m.cat] && MAT_CAT_CFG[m.cat].en) ? __L(MAT_CAT_CFG[m.cat].en) : m.cat)} · ${m.count} ${__L('spots')}</span>
           </div>`).join('');
         box.querySelectorAll('.sr-item[data-mat]').forEach(el => {
           el.addEventListener('click', () => {
@@ -215,7 +247,7 @@ const UI = (() => {
     const lb = $('imgLightbox'), img = $('lbImg'), meta = $('lbMeta');
     if (!lb || !img) return;
     img.onload = () => {
-      if (meta) meta.textContent = '原图分辨率 ' + img.naturalWidth + ' × ' + img.naturalHeight + '（这就是源站图的最高分辨率）';
+      if (meta) meta.textContent = __L('Original resolution ') + img.naturalWidth + ' × ' + img.naturalHeight + __L(' (the highest resolution of the source image)');
     };
     img.src = src; img.alt = alt || '';
     if (meta) meta.textContent = '';
@@ -357,7 +389,7 @@ const UI = (() => {
       gBtn.type = 'button';
       gBtn.className = 'lg-btn';
       gBtn.dataset.group = group;
-      gBtn.title = '一键勾选 / 取消本组全部图层';
+      gBtn.title = __L('Toggle all layers in this group');
       g.appendChild(gLabel);
       g.appendChild(gBtn);
       grp.appendChild(g);
@@ -379,7 +411,7 @@ const UI = (() => {
           <span class="lname">${dispName}</span>
           <span class="lprog" id="prog_${key}"></span>
         `;
-        row.title = '点击整行切换显示 / 隐藏';
+        row.title = __L('Click row to toggle show / hide');
         row.addEventListener('click', () => {
           if (map.enabled.has(key)) map.enabled.delete(key); else map.enabled.add(key);
           if (key === 'seed' && map.enabled.has('seed')) ensureKoroksLoaded();
@@ -459,7 +491,7 @@ const UI = (() => {
       gBtn.type = 'button';
       gBtn.className = 'lg-btn';
       gBtn.dataset.group = '材料';
-      gBtn.title = '全选 / 清空所有材料';
+      gBtn.title = __L('Select / clear all materials');
       gBtn.textContent = (window.I18N && window.I18N.getLang() === 'en') ? __L('Select') : '全选本组';
       g.appendChild(gLabel);
       g.appendChild(gBtn);
@@ -785,7 +817,7 @@ const UI = (() => {
     } else if (window.I18N && typeof window.I18N.t === 'function') {
       btn.textContent = window.I18N.t('save.loadBtn');
     } else {
-      btn.textContent = '📂 加载存档';
+      btn.textContent = __L('📂 Load Save');
     }
   }
 
@@ -1368,28 +1400,28 @@ const UI = (() => {
   }
   /* 点击点在全部点位中的序号（第 N / total 个位置） */
   function posLabel(m, pts, matPx) {
-    if (!pts.length) return '无固定刷点';
+    if (!pts.length) return __L('No fixed spawn');
     let best = 0, bd = Infinity;
     for (let i = 0; i < pts.length; i++) {
       const d = (pts[i][0] - matPx[0]) * (pts[i][0] - matPx[0]) + (pts[i][1] - matPx[1]) * (pts[i][1] - matPx[1]);
       if (d < bd) { bd = d; best = i; }
     }
-    return '第 ' + (best + 1) + ' / ' + pts.length + ' 个位置';
+    return __L('Position') + ' ' + (best + 1) + ' / ' + pts.length;
   }
   /* 材料用途（v1.4.0 仿 TOTK）：类目标签 + 特例 */
   const MAT_UPGRADE_FISH = ['潜行鳟鱼', '铠甲鳟鱼', '大剑鳟鱼', '精力鲈鱼', '远昔骨舌鱼'];
   const MAT_SPECIAL_USAGE = {
-    '精灵': '特殊道具（回复生命 / 护身）',
-    '静谧公主': '特殊材料（任务 / 防具升级）',
-    '毅力胡萝卜': '料理材料（补充精力圈）'
+    '精灵': __L('Special item (restores health / protection)'),
+    '静谧公主': __L('Special material (quests / armor upgrades)'),
+    '毅力胡萝卜': __L('Cooking ingredient (restores stamina)')
   };
   function matUsage(m) {
     const sp = MAT_SPECIAL_USAGE[m.cn];
     if (sp) return sp;
-    if (m.cat === '昆虫') return '防具升级素材';
-    if (m.cat === '矿物') return '强化材料（防具 / 珠宝）';
-    if (m.cat === '鱼' && MAT_UPGRADE_FISH.indexOf(m.cn) >= 0) return '防具升级素材';
-    return '料理材料';
+    if (m.cat === '昆虫') return __L('Armor upgrade material');
+    if (m.cat === '矿物') return __L('Upgrade material (armor / jewelry)');
+    if (m.cat === '鱼' && MAT_UPGRADE_FISH.indexOf(m.cn) >= 0) return __L('Armor upgrade material');
+    return __L('Cooking ingredient');
   }
 
   /* 材料详情卡（v1.4.0 TOTK 风格）：图鉴图 + 区域/坐标/位置 meta + 用途 + 导航（可停止） */
@@ -1673,7 +1705,7 @@ const UI = (() => {
     $('cardUndone').onclick = () => {
       if (mk.cat === 'memory' && map.saveLoaded()) { toast(window.I18N ? window.I18N.t('toast.memorySyncCancel', '回忆以存档为准：请以游戏内收集状态为准') : '回忆以存档为准：请以游戏内收集状态为准'); return; }
       if (map.saveLoaded() && map.liveDone && map.liveDone.has(mk.id)) {
-        toast(window.I18N ? window.I18N.t('toast.saveAuthoritative', '该点已在游戏存档中完成，无法手动取消') : '该点已在游戏存档中完成，无法手动取消');
+        toast(window.I18N ? window.I18N.t('toast.saveAuthoritative', __L('Already completed in the game save; cannot be unmarked manually')) : __L('Already completed in the game save; cannot be unmarked manually'));
         return;
       }
       if (map.manualDone) map.manualDone.delete(mk.id);
@@ -1715,7 +1747,7 @@ const UI = (() => {
     $('cardDelPin').onclick = () => {
       map.customMarkers = map.customMarkers.filter(x => x.id !== c.id);
       saveCustom(); hideInfo(); map.draw();
-      toast('已删除自定义标记');
+      toast(__L('Custom marker deleted'));
     };
     positionCard();
     $('infoCard').classList.remove('hidden');
@@ -1955,13 +1987,13 @@ const UI = (() => {
       const url = $('shareUrl').value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
-          toast('分享链接已复制');
+          toast(__L('Share link copied'));
           $('shareBox').classList.add('hidden');
         });
       } else {
         $('shareUrl').select();
         document.execCommand('copy');
-        toast('分享链接已复制');
+        toast(__L('Share link copied'));
         $('shareBox').classList.add('hidden');
       }
     });
@@ -2412,10 +2444,10 @@ const UI = (() => {
     /* ---------- V1.8.0 行为开关（单行紧凑排版） ---------- */
     const S = window.BOTW_SETTINGS;
     const HIDE_CAT_DEF = [
-      ['shrine', '神庙'], ['seed', '克洛格'], ['memory', '回忆'], ['chest', '宝箱'],
-      ['tower', '希卡塔'], ['beast', '神兽'], ['equip', '装备'], ['quest', '任务'],
-      ['boss', '讨伐BOSS'],
-    ];
+      ['shrine', 'Shrine'], ['seed', 'Korok'], ['memory', 'Memory'], ['chest', 'Chest'],
+      ['tower', 'Tower'], ['beast', 'Divine Beast'], ['equip', 'Equipment'], ['quest', 'Quest'],
+      ['boss', 'Boss'],
+    ];   // nama Inggris; tampilan lewat kamus cat.* (lihat chip di bawah)
     const setOptBtn = (sel, v) => {
       document.querySelectorAll('#' + sel + ' .st-opt').forEach(b => b.classList.toggle('sel', b.dataset.v === v));
     };
@@ -2451,7 +2483,7 @@ const UI = (() => {
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'st-chip' + (S.s.hideCats[key] ? ' on' : '');
-      c.textContent = cn;
+      c.textContent = (window.I18N && window.I18N.t) ? window.I18N.t('cat.' + key, __L(cn)) : __L(cn);
       c.dataset.cat = key;
       c.addEventListener('click', () => {
         S.s.hideCats[key] = S.s.hideCats[key] ? 0 : 1;

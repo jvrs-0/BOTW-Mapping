@@ -17,6 +17,16 @@
  * ★ 存档同步（V1.6.3）：save_upload.js 反查 chest_save.js 命中已开宝箱 →
  *   ChestSync.loadSave 注入存档完成集；isDone = 存档 ∪ 手动标记。
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Stop collecting": "Berhenti mengumpulkan"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function () {
   'use strict';
 
@@ -378,7 +388,7 @@
       if (!cb) return;
       var active = !!(typeof LIVE !== 'undefined' && LIVE.isModeActive && LIVE.isModeActive('chest'));
       var tCol = window.I18N ? window.I18N.t('card.collect', '收集') : '收集';
-      var tStop = window.I18N ? window.I18N.t('card.collectStop', '停止收集') : '停止收集';
+      var tStop = window.I18N ? window.I18N.t('card.collectStop', __L('Stop collecting')) : __L('Stop collecting');
       cb.textContent = active ? tStop : tCol;
       cb.classList.toggle('on', active);
     },
@@ -716,7 +726,7 @@
     var tNav = window.I18N ? window.I18N.t('card.nav', '导航') : '导航';
     var tNavStop = window.I18N ? window.I18N.t('card.navStop', '停止导航') : '停止导航';
     var tCol = window.I18N ? window.I18N.t('card.collect', '收集') : '收集';
-    var tColStop = window.I18N ? window.I18N.t('card.collectStop', '停止收集') : '停止收集';
+    var tColStop = window.I18N ? window.I18N.t('card.collectStop', __L('Stop collecting')) : __L('Stop collecting');
     var isNav = !!(typeof LIVE !== 'undefined' && LIVE.isSameTarget && LIVE.isSameTarget(p));
     var isColOn = !!(typeof LIVE !== 'undefined' && LIVE.isModeActive && LIVE.isModeActive('chest'));
     var doneBtnText = done

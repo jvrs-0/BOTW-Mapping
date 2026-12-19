@@ -17,6 +17,35 @@
  * 存档文件只在浏览器内存中处理，不离开本机。
  */
 'use strict';
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Please choose the game_data.sav save file from Ryujinx / Cemu": "Pilih file save game_data.sav dari Ryujinx / Cemu",
+  "File is too small; it may not be a valid save": "File terlalu kecil, mungkin bukan save yang valid",
+  "Failed to read the save file": "Gagal membaca file save",
+  "Failed to parse the save: ": "Gagal mengurai save: ",
+  "This is not a BOTW save (version mismatch). Saves from other games such as Tears of the Kingdom cannot be parsed.": "Ini bukan save BOTW (versi tidak cocok). Save dari game lain seperti Tears of the Kingdom tidak bisa diurai.",
+  "Flag lookup table is not ready yet, please try again shortly": "Tabel flag belum siap, coba lagi sebentar lagi",
+  "Shrines": "Shrine",
+  "Towers": "Tower",
+  "Koroks": "Korok",
+  "Memories": "Kenangan",
+  "Divine Beasts": "Divine Beast",
+  "Quests": "Quest",
+  "Chests": "Peti",
+  "Weapons": "Senjata",
+  "Compendium": "Kompendium",
+  "Defeated": "Dikalahkan",
+  "Photo": "Foto",
+  "Main": "Utama",
+  "Play time": "Waktu bermain",
+  "(play time not recorded)": "(waktu bermain tidak tercatat)",
+  "Save loaded from ": "Save dimuat dari "
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 
 const SAVE_UPLOAD = (() => {
   let map = null;
@@ -29,7 +58,14 @@ const SAVE_UPLOAD = (() => {
   // 存档格式版本号（Switch/Wii U 共用同一版本表，仅字节序相反）
   const VALID_VERSIONS = [0x24E2, 0x24EE, 0x2588, 0x29C0, 0x2A46, 0x3EF8, 0x3EF9, 0x471A, 0x471B, 0x471E, 0x4730];
 
-  const CAT_CN = { shrine: '神庙', tower: '希卡塔', korok: '克洛格', memory: '回忆', beast: '神兽' };
+  const CAT_CN = { shrine: '神庙', tower: '希卡塔', korok: '克洛格', memory: '回忆', beast: '神兽' };   // kunci internal; tampilan lewat catName()
+  const CAT_DICT = { shrine: 'cat.shrine', tower: 'cat.tower', korok: 'cat.seed', memory: 'cat.memory', beast: 'cat.beast' };
+  const CAT_EN = { shrine: 'Shrines', tower: 'Towers', korok: 'Koroks', memory: 'Memories', beast: 'Divine Beasts' };
+  function catName(k) {
+    const I = window.I18N;
+    const dict = (I && I.getUiLang && window.BOTW_I18N && window.BOTW_I18N[I.getUiLang()]) || {};
+    return dict[CAT_DICT[k]] || __L(CAT_EN[k] || k);
+  }
 
   let _saveTablesPromise = null;
   function ensureSaveTablesLoaded() {
@@ -211,7 +247,7 @@ const SAVE_UPLOAD = (() => {
 
   function handleFile(file) {
     if (!/\.sav$/i.test(file.name)) {
-      UI.toast('请选择 Ryujinx / Cemu 的 game_data.sav 存档文件');
+      UI.toast(__L('Please choose the game_data.sav save file from Ryujinx / Cemu'));
       return;
     }
     /* F-019：caption.sav / option.sav 与 game_data.sav 同文件夹，且头 4 字节同为
@@ -226,14 +262,14 @@ const SAVE_UPLOAD = (() => {
       return;
     }
     if (file.size < 1024) {
-      UI.toast('文件太小，可能不是有效的存档');
+      UI.toast(__L('File is too small; it may not be a valid save'));
       return;
     }
     const rd = new FileReader();
-    rd.onerror = () => UI.toast('读取存档失败');
+    rd.onerror = () => UI.toast(__L('Failed to read the save file'));
     rd.onload = () => {
       try { applySave(rd.result, file.name); }
-      catch (e) { UI.toast('解析存档失败：' + (e && e.message ? e.message : e)); }
+      catch (e) { UI.toast(__L('Failed to parse the save: ') + (e && e.message ? e.message : e)); }
     };
     rd.readAsArrayBuffer(file);
   }
@@ -363,7 +399,7 @@ const SAVE_UPLOAD = (() => {
     const dv = new DataView(buf);
     const littleEndian = detectEndian(dv, fileName);
     if (littleEndian === null) {
-      UI.toast('这不是旷野之息的存档（版本标识不匹配）——王国之泪等其它游戏的存档无法解析', 6000);
+      UI.toast(__L('This is not a BOTW save (version mismatch). Saves from other games such as Tears of the Kingdom cannot be parsed.'), 6000);
       return;
     }
     const totalEntries = Math.floor(Math.max(0, dv.byteLength - 0x0C) / 8);
@@ -376,11 +412,11 @@ const SAVE_UPLOAD = (() => {
     if (!flags) {
       ensureSaveTablesLoaded().then(ok => {
         if (ok && flags) applySave(buf, fileName, silent);
-        else UI.toast('标志查找表尚未就绪，请稍后重试');
+        else UI.toast(__L('Flag lookup table is not ready yet, please try again shortly'));
       });
       return;
     }
-    const srcName = littleEndian ? 'Switch（Ryujinx）' : 'Wii U（Cemu）';
+    const srcName = littleEndian ? 'Switch (Ryujinx)' : 'Wii U (Cemu)';
     const done = new Map();         // hash -> type
     const questFlags = {};          // V1.6.0: flagName -> true（任务完成标志）
     const chestPts = [];            // V1.6.3: 已开宝箱像素点（chest_save.js 反查）
@@ -562,28 +598,28 @@ const SAVE_UPLOAD = (() => {
     // 摘要
     const parts = [];
     for (const k of ['shrine', 'tower', 'korok', 'beast']) {
-      if (byT[k]) parts.push(CAT_CN[k] + ' ' + byT[k]);
+      if (byT[k]) parts.push(catName(k) + ' ' + byT[k]);
     }
-    if (qfNames.length) parts.push('任务 ' + qfNames.length);
-    if (chestPts.length) parts.push('宝箱 ' + chestPts.length);
-    if (wfNames.length) parts.push('武器 ' + wfNames.length);
-    if (pbNames.length) parts.push('图鉴 ' + pbNames.length);
-    if (enemyPts.length) parts.push('讨伐 ' + enemyHitCount);
+    if (qfNames.length) parts.push(__L('Quests') + ' ' + qfNames.length);
+    if (chestPts.length) parts.push(__L('Chests') + ' ' + chestPts.length);
+    if (wfNames.length) parts.push(__L('Weapons') + ' ' + wfNames.length);
+    if (pbNames.length) parts.push(__L('Compendium') + ' ' + pbNames.length);
+    if (enemyPts.length) parts.push(__L('Defeated') + ' ' + enemyHitCount);
     if (byT.memory) {
       const mp = [];
-      if (memByTier.photo) mp.push('照片 ' + memByTier.photo);
-      if (memByTier.auto) mp.push('主线 ' + memByTier.auto);
+      if (memByTier.photo) mp.push(__L('Photo') + ' ' + memByTier.photo);
+      if (memByTier.auto) mp.push(__L('Main') + ' ' + memByTier.auto);
       if (memByTier.dlc) mp.push('DLC ' + memByTier.dlc);
-      parts.push('回忆 ' + (mp.length ? mp.join('/') : byT.memory));
+      parts.push(__L('Memories') + ' ' + (mp.length ? mp.join('/') : byT.memory));
     }
     const hrs = (playtime / 3600).toFixed(1);
     /* F-019：PlayTime=0/缺失时明示"未记录"，不再静默省略（旧表现被用户当成"不显示时间"） */
     const timeSuffix = playtime
-      ? '（游玩 ' + hrs + ' 小时）'
+      ? ' (' + __L('Play time') + ' ' + hrs + ' h)'
       : ((window.I18N && window.I18N.t)
-        ? window.I18N.t('save.noPlaytime', '（游玩时间未记录）')
-        : '（游玩时间未记录）');
-    if (!silent) UI.toast('已从 ' + srcName + ' 存档加载 ✓ ' + parts.join(' · ') + timeSuffix);
+        ? window.I18N.t('save.noPlaytime', __L('(play time not recorded)'))
+        : __L('(play time not recorded)'));
+    if (!silent) UI.toast(__L('Save loaded from ') + srcName + ' ✓ ' + parts.join(' · ') + timeSuffix);
   }
 
   /* 新版 xnavi /progress 全量同步载荷消费（网页零二进制解析、零动态加载大表） */
