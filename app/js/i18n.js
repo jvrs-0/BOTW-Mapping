@@ -12,7 +12,7 @@ const I18N = (() => {
   const STORAGE_KEY = 'botwmap.lang.v1';
   const VALID_LANGS = ['zh', 'en', 'id'];
   const DOC_LANG = { zh: 'zh-CN', en: 'en', id: 'id' };
-  let curLang = 'zh';
+  let curLang = 'id';
   const listeners = [];
 
   // 数据层是否走英文字段（英文与印尼语共用英文地名/物品名/敌人名）
@@ -102,7 +102,56 @@ const I18N = (() => {
     '小型守护者（中阶）': 'Guardian Scout III', '小型守护者（终阶）': 'Guardian Scout IV',
     '依盖队 干部·据点': 'Yiga Blademaster (Hideout)', '依盖队 干部·据点·DLC': 'Yiga Blademaster (DLC)',
     '依盖队 成员·射手·据点': 'Yiga Footsoldier (Hideout)', '依盖队 成员·射手': 'Yiga Footsoldier',
-    '可盖大人': 'Master Kohga', '费罗龙': 'Farosh', '奥尔龙': 'Dinraal', '聂尔龙': 'Naydra'
+    '可盖大人': 'Master Kohga', '费罗龙': 'Farosh', '奥尔龙': 'Dinraal', '聂尔龙': 'Naydra',
+    // ---- tambahan audit 19 Des (label dari camp_weapons / weapon_dex / enemy-tiers)
+    '依盖队': 'Yiga Clan',
+    '守护者': 'Guardian',
+    '莫布林': 'Moblin',
+    '长袍魔法师': 'Wizzrobe',
+    '魔法师': 'Wizzrobe',
+    '八爪怪': 'Octorok',
+    '天空八爪怪': 'Sky Octorok',
+    '龙': 'Dragon',
+    '依盖队 成员': 'Yiga Footsoldier',
+    '依盖队 干部': 'Yiga Blademaster',
+    '依盖队 干部·任务': 'Yiga Blademaster (Quest)',
+    '骷髅波克布林·全天': 'Stalkoblin (All Day)',
+    '费罗龙·远距': 'Farosh (Far)',
+    '奥尔龙·远距': 'Dinraal (Far)',
+    '聂尔龙·远距': 'Naydra (Far)',
+    '灾厄 盖侬': 'Calamity Ganon',
+    '魔兽 盖侬': 'Dark Beast Ganon',
+    '超级熔岩巨人': 'Igneo Talus Titan',
+    '守护者（步行型）·固定·沙地': 'Guardian Stalker (Fixed, Sand)',
+    '守护者（步行型）·固定·雪地': 'Guardian Stalker (Fixed, Snow)',
+    '守护者（步行型）·苔藓': 'Guardian Stalker (Moss)',
+    '守护者（步行型）·沙地': 'Guardian Stalker (Sand)',
+    '守护者（步行型）·雪地': 'Guardian Stalker (Snow)',
+    '守护者（炮台型）·': 'Guardian Turret',
+    '守护者（飞行型）·': 'Guardian Skywatcher',
+    '小型守护者·白银': 'Guardian Scout I (Silver)',
+    '小型守护者（初阶）·白银': 'Guardian Scout II (Silver)',
+    '小型守护者（初阶）·': 'Guardian Scout II',
+    '小型守护者（高阶）': 'Guardian Scout (High Rank)',
+    '小型守护者·练习': 'Guardian Scout (Training)',
+    '小型守护者（初阶）·蓝色·白银': 'Guardian Scout II (Blue, Silver)',
+    '小型守护者（初阶）·黑色·白银': 'Guardian Scout II (Black, Silver)',
+    '蝙蝠·虫群': 'Keese (Swarm)',
+    '蝙蝠·虫群·全天': 'Keese (Swarm, All Day)',
+    '电麻蜥蜴战士·森林塔': 'Electric Lizalfos (Forest Tower)',
+    '喷火蜥蜴战士·守卫·伏击': 'Fire-Breath Lizalfos (Ambush Guard)',
+    '蜥蜴战士·守卫·远视': 'Lizalfos (Lookout Guard)',
+    '蓝色蜥蜴战士·守卫·远视': 'Blue Lizalfos (Lookout Guard)',
+    '蜥蜴战士·守卫·伏击': 'Lizalfos (Ambush Guard)',
+    '莱尼尔·山地': 'Lynel (Mountain)',
+    '风咒盖侬': 'Windblight Ganon',
+    '风咒盖侬·城堡': 'Windblight Ganon (Castle)',
+    '火咒盖侬': 'Fireblight Ganon',
+    '火咒盖侬·城堡': 'Fireblight Ganon (Castle)',
+    '水咒盖侬': 'Waterblight Ganon',
+    '水咒盖侬·城堡': 'Waterblight Ganon (Castle)',
+    '雷咒盖侬': 'Thunderblight Ganon',
+    '雷咒盖侬·城堡': 'Thunderblight Ganon (Castle)'
   };
 
   function nameOf(item) {
