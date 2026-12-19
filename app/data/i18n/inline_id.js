@@ -3,6 +3,8 @@
  * Dipakai oleh __L() / I18N.inl(); teks yang tidak ada di sini tampil apa adanya.
  * ============================================================ */
 window.BOTW_INL_ID = Object.assign(window.BOTW_INL_ID || {}, {
+ "Added Bahasa Indonesia (UI and quest text)": "Menambahkan Bahasa Indonesia (UI dan teks quest)",
+ "Slimmed down for Android: removed Voice Memories and the save editor": "Dilangsingkan untuk Android: Voice Memories dan editor save dibuang",
  "Click a marker for details · Tick layers to show several at once · Progress is saved automatically": "Klik penanda untuk detail · Centang layer untuk menampilkan beberapa sekaligus · Progres tersimpan otomatis",
  "Offline": "Offline",
  "Upload a save to sync": "Unggah save untuk sinkronisasi",
