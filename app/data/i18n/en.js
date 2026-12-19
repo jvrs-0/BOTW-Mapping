@@ -99,7 +99,7 @@ window.BOTW_I18N.en = {
 
   // Settings Panel
   "settings.title": "Map Settings",
-  "settings.lang": "Language / 界面语言",
+  "settings.lang": "Language",
   "settings.lang.zh": "简体中文",
   "settings.lang.en": "English",
   "settings.doneMode": "Completed Markers",

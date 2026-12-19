@@ -106,7 +106,7 @@ window.BOTW_I18N.id = {
 
   // Settings Panel
   "settings.title": "Pengaturan Peta",
-  "settings.lang": "Bahasa / Language / 界面语言",
+  "settings.lang": "Bahasa / Language",
   "settings.lang.zh": "简体中文",
   "settings.lang.en": "English",
   "settings.lang.id": "Bahasa Indonesia",
