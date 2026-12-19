@@ -15,6 +15,67 @@
  */
 'use strict';
 
+// Terjemahan Indonesia untuk teks Inggris di file ini. Digabung ke kamus bersama
+// window.BOTW_INL_ID (dibaca __L); kunci yang sudah ada di inline_id.js tidak ditimpa.
+window.BOTW_INL_ID = Object.assign(window.BOTW_INL_ID || {}, {
+ "Expand": "Buka",
+ "Not located": "Belum terlokasi",
+ "Restore UI": "Pulihkan tampilan",
+ "Follow player: on": "Ikuti pemain: aktif",
+ "Follow player: off": "Ikuti pemain: nonaktif",
+ "Collect mode ended": "Mode koleksi selesai",
+ "Locating… move your character": "Mencari posisi… gerakkan karakter",
+ "Target": "Target",
+ "Target:": "Target:",
+ "xnavi detected TOTK; check progress on the TOTK map": "xnavi mendeteksi TOTK; lihat progres di peta TOTK",
+ "Progress data format mismatch (not BOTW); keeping current progress": "Format data progres tidak cocok (bukan BOTW); progres saat ini dipertahankan",
+ "Flower trail start": "Awal jejak bunga",
+ "Race start": "Awal balapan",
+ "Reached the start · guide line switched to the finish": "Sampai di titik awal · garis panduan beralih ke garis finis",
+ "Not connected; cannot navigate": "Tidak terhubung; tidak bisa menavigasi",
+ "Navigation set:": "Navigasi diatur:",
+ "Navigation stopped:": "Navigasi dihentikan:",
+ "Failed to set navigation": "Gagal mengatur navigasi",
+ "Not connected; cannot start collect mode": "Tidak terhubung; mode koleksi tidak bisa dimulai",
+ "All collected:": "Semua terkumpul:",
+ "Collect mode on": "Mode koleksi aktif",
+ "remaining": "sisa",
+ "Collected:": "Terkumpul:",
+ "Next:": "Berikutnya:",
+ "Arrived:": "Tiba:",
+ "after collecting, next target is automatic": "setelah dikoleksi, target berikutnya otomatis",
+ "Collected": "Terkumpul",
+ "Offline, paused… (continues when reconnected)": "Offline, dijeda… (lanjut saat tersambung kembali)",
+ "Within 50 m · auto-continues after collecting": "Dalam jarak 50 m · lanjut otomatis setelah dikoleksi",
+ "Arrived · next target is automatic after collecting": "Tiba · target berikutnya otomatis setelah dikoleksi",
+ "Locating target…": "Mencari target…",
+ "Locator service not detected; start the locator first": "Layanan pelacak tidak terdeteksi; jalankan pelacak dulu",
+ "No link to copy yet": "Belum ada tautan untuk disalin",
+ "Link copied · phone and PC must be on the same Wi-Fi": "Tautan disalin · HP dan PC harus di Wi-Fi yang sama",
+ "Copy failed; long-press to select and copy": "Gagal menyalin; tekan lama untuk memilih lalu salin",
+ "Dye Shop": "Toko Pewarna",
+ "Great Fairy": "Peri Agung",
+ "Guardian": "Guardian",
+ "Hinox": "Hinox",
+ "Inn": "Penginapan",
+ "Jewelry Shop": "Toko Perhiasan",
+ "Tech Lab": "Lab Teknologi",
+ "Lynel": "Lynel",
+ "Molduga": "Molduga",
+ "Quest Objective": "Tujuan Quest",
+ "Cooking Pot": "Panci Masak",
+ "Settlement": "Permukiman",
+ "Stable": "Kandang Kuda",
+ "Goddess Statue": "Patung Dewi",
+ "General Store": "Toko Umum",
+ "Stone Talus": "Stone Talus",
+ "Treasure": "Harta Karun",
+ "Village": "Desa",
+ "Main Quest": "Quest Utama",
+ "Shrine Quest": "Quest Kuil",
+ "Side Quest": "Quest Sampingan",
+});
+
 // 本地追踪服务地址（v3.2.2 端口自愈 + 多端口发现，PLAN-PORT-FAILOVER）：
 //   页面由 PC 以 http 提供（手机/iPad 局域网镜像）→ 用同源 location.origin，
 //   规避浏览器对 https 页面连 http/ws 局域网地址的混合内容 + PNA/LNA 限制；
@@ -81,7 +142,7 @@ const LIVE = (() => {
       const sc = document.getElementById('sideCollapse');
       if (sb) { sb.classList.add('collapsed'); sb.classList.remove('open'); }
       document.body.classList.add('sidebar-collapsed');
-      if (sc) sc.textContent = (window.I18N && window.I18N.t('side.expand')) || '展开 ›';
+      if (sc) sc.textContent = (window.I18N && window.I18N.t('side.expand')) || (__L('Expand') + ' ›');
       const st = document.createElement('style');
       st.textContent = [
         'body.botw-mini-mode #toast,body.botw-mini-mode #mirrorPanel,body.botw-mini-mode #coordReadout,body.botw-mini-mode #liveStatus,body.botw-mini-mode #btnMirror{display:none!important}',
@@ -137,12 +198,12 @@ const LIVE = (() => {
       dock.id = 'cleanBottomDock';
       cleanCoordEl = document.createElement('span');
       cleanCoordEl.id = 'cleanCoordBar';
-      cleanCoordEl.textContent = (window.I18N && window.I18N.t('map.unlocated')) || '未定位';
+      cleanCoordEl.textContent = (window.I18N && window.I18N.t('map.unlocated')) || __L('Not located');
       rbtn = document.createElement('button');
       rbtn.id = 'cleanRestoreBtn';
       rbtn.type = 'button';
       rbtn.textContent = '👁';
-      rbtn.title = (window.I18N && window.I18N.t('map.cleanRestore')) || '恢复界面';
+      rbtn.title = (window.I18N && window.I18N.t('map.cleanRestore')) || __L('Restore UI');
       dock.appendChild(cleanCoordEl);
       dock.appendChild(rbtn);
       document.body.appendChild(dock);
@@ -159,7 +220,7 @@ const LIVE = (() => {
     const el = document.getElementById('cleanCoordBar');
     if (!el) return;
     if (!L || !L.online || L.gx == null) {
-      el.textContent = (window.I18N && window.I18N.t('map.unlocated')) || '未定位';
+      el.textContent = (window.I18N && window.I18N.t('map.unlocated')) || __L('Not located');
       return;
     }
     el.textContent = `${Math.round(L.gx)}, ${Math.round(L.gy)}, ${Math.round(L.gz)}`;
@@ -199,13 +260,29 @@ const LIVE = (() => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCleanMode);
   else initCleanMode();
 
+  const CAT_EN = {};                        // category key -> English name (dari data)
   const CAT_CN = {};                        // 类别 key -> 中文名
   const DONE_TYPES = { shrine: 'shrine', tower: 'tower', seed: 'korok', memory: 'memory', beast: 'beast' };
 
+  /* Nama kategori sesuai bahasa: kamus cat.* dulu, lalu nama Inggris dari data (via __L). */
+  function catLabel(key) {
+    const I = window.I18N;
+    if (!I || I.getLang() !== 'en') return CAT_CN[key] || key;
+    const dict = (window.BOTW_I18N && window.BOTW_I18N[I.getUiLang()]) || {};
+    if (dict['cat.' + key]) return dict['cat.' + key];
+    return __L(CAT_EN[key] || key);
+  }
+  /* Nama titik sesuai bahasa (sama dengan kartu: I18N.nameOf). */
+  function mkName(mk) {
+    if (!mk) return '';
+    return (window.I18N && window.I18N.nameOf) ? window.I18N.nameOf(mk) : (mk.name || mk.en || '');
+  }
+
   function init(m) {
     map = m;
-    m.data.categories.forEach(c => { if (c.cn) CAT_CN[c.key] = c.cn; });
+    m.data.categories.forEach(c => { if (c.cn) CAT_CN[c.key] = c.cn; if (c.en) CAT_EN[c.key] = c.en; });
     CAT_CN.chest = '宝箱';
+    CAT_EN.chest = 'Chest';
     map.live = {
       mx: null, my: null, gx: 0, gy: 0, gz: 0,
       online: false, verified: false,
@@ -223,7 +300,7 @@ const LIVE = (() => {
         b.classList.toggle('on', follow);
         if (!map.live.online) { liveKnown = true; lastProbeAt = 0; probeNow(); startProbing(); }
         if (follow && map.live.mx != null) { centerOnPlayer({ pull: true }); map.draw(); }
-        UI.toast(follow ? '已开启：视图跟随玩家' : '已关闭跟随');
+        UI.toast(follow ? __L('Follow player: on') : __L('Follow player: off'));
       });
     }
 
@@ -250,7 +327,7 @@ const LIVE = (() => {
     if (cpBtn) cpBtn.addEventListener('click', copyMirrorUrl);
 
     const cbStop = document.getElementById('collectStop');
-    if (cbStop) cbStop.addEventListener('click', () => { stopCollectMode(); UI.toast('已结束收集模式'); });
+    if (cbStop) cbStop.addEventListener('click', () => { stopCollectMode(); UI.toast(__L('Collect mode ended')); });
 
     updateStatus();
     // 仅当已知存在本地 xnavi（URL 含 ?follow=1 / 局域网镜像 / 历史曾连上过）时才在首屏自动探测端口，
@@ -832,17 +909,16 @@ const LIVE = (() => {
     const L = map.live;
     let txt, cls;
     if (!L.online) {
-      const _en = window.I18N && window.I18N.getLang() === 'en';
-      txt = _en
-        ? (window.__hoverCoord ? (__L('Offline') + ' · ' + window.__hoverCoord) : (__L('Offline') + ' · ' + __L('Upload a save to sync')))
-        : (window.__hoverCoord ? ('离线 · ' + window.__hoverCoord) : '离线 · 可上传存档');
+      txt = window.__hoverCoord
+        ? (__L('Offline') + ' · ' + window.__hoverCoord)
+        : (__L('Offline') + ' · ' + __L('Upload a save to sync'));
       cls = 'off';
     } else if (!L.verified) {
-      txt = '定位中… 请移动角色';
+      txt = __L('Locating… move your character');
       cls = 'warn';
     } else {
       txt = `X: ${Math.round(L.gx)}  Y: ${Math.round(L.gy)}  Z: ${Math.round(L.gz)}` +
-            (L.tdist != null ? ` · 目标 ${Math.round(L.tdist)}m` : '');
+            (L.tdist != null ? ` · ${__L('Target')} ${Math.round(L.tdist)}m` : '');
       cls = 'on';
     }
     if (el.dataset.txt !== txt || el.dataset.cls !== cls) {
@@ -920,8 +996,8 @@ const LIVE = (() => {
       if (!progWarned) {
         progWarned = true;
         UI.toast(urlGame === 'totk'
-          ? '当前 xnavi 识别为 TOTK，进度请查看 totk 地图'
-          : '进度数据格式不符（非 BOTW 口径），已保留当前进度');
+          ? __L('xnavi detected TOTK; check progress on the TOTK map')
+          : __L('Progress data format mismatch (not BOTW); keeping current progress'));
       }
       return;
     }
@@ -1039,7 +1115,7 @@ const LIVE = (() => {
           const hintEn = String(kp.hint_en || '').toLowerCase();
           const isFlower = hintEn.indexOf('flower') >= 0 || kp.type === '追花';
           voiceType = isFlower ? 'korok_flower' : 'korok_race';
-          startTag = isFlower ? '追花起点' : '赛跑起点';
+          startTag = isFlower ? __L('Flower trail start') : __L('Race start');
         }
       }
     }
@@ -1061,7 +1137,7 @@ const LIVE = (() => {
       // 立即更新本地绘制目标，无需等下一帧 /pos 回显
       map.live.tgt = { name: mk.name || mk.en || '', x: mk.px[0], y: mk.px[1], type: 'seed' };
       map.live.tdist = Math.hypot(mk.px[0] - map.live.mx, mk.px[1] - map.live.my) * 0.5;
-      postTarget(mk, '已到达起点 · 引导线已切换至终点');
+      postTarget(mk, __L('Reached the start · guide line switched to the finish'));
     }
   }
 
@@ -1149,7 +1225,7 @@ const LIVE = (() => {
   }
 
   function navigate(mk) {
-    if (!map.live.online) { UI.toast('服务未连接，无法导航'); return; }
+    if (!map.live.online) { UI.toast(__L('Not connected; cannot navigate')); return; }
     // 收集模式中导航其他类别标注 → 退出收集模式（当前引导线保留）
     if (mode && mk.cat !== mode.cat) stopCollectMode();
     if (mk.id !== curId) pathReachedStart.delete(mk.id);
@@ -1168,10 +1244,10 @@ const LIVE = (() => {
     targetMutateUntil = Date.now() + 1800;
     map.live.tgt = { name: mk.name || mk.en || '', x: rp.x, y: rp.y, type: rp.voiceType || mk.cat || '' };
     map.live.tdist = (map.live.mx != null) ? Math.hypot(rp.x - map.live.mx, rp.y - map.live.my) * 0.5 : null;
-    const baseName = mk.name || mk.en || '目标';
+    const baseName = mkName(mk) || __L('Target');
     const toastMsg = rp.isPathStart
-      ? ('已设置导航：' + baseName + '（' + rp.startTag + '）')
-      : ('已设置导航：' + baseName);
+      ? (__L('Navigation set:') + ' ' + baseName + ' (' + rp.startTag + ')')
+      : (__L('Navigation set:') + ' ' + baseName);
     postTarget(mk, toastMsg);
     feedVoice('start_nav', mk);
     notifyNavChange();
@@ -1201,13 +1277,13 @@ const LIVE = (() => {
   /* v1.4.0：导航/停止切换 —— 同一目标再次点击 = 停止导航（标记与材料点通用） */
   function toggleNav(mk) {
     if (!mk || !mk.px) return;
-    if (!map.live.online) { UI.toast('服务未连接，无法导航'); return; }
+    if (!map.live.online) { UI.toast(__L('Not connected; cannot navigate')); return; }
     const rp = resolveNavPoint(mk);
     const x = rp ? rp.x : mk.px[0];
     const y = rp ? rp.y : mk.px[1];
     if (isSameTarget([x, y]) || isSameTarget(mk.px)) {
       clearNav();
-      UI.toast('已停止导航：' + (mk.name || mk.en || '目标'));
+      UI.toast(__L('Navigation stopped:') + ' ' + (mkName(mk) || __L('Target')));
     } else {
       navigate(mk);
     }
@@ -1254,9 +1330,9 @@ const LIVE = (() => {
   }
   /* 标点短名：呀哈哈用 No.xxx（与地图标签、卡片标题同口径） */
   function mkLabel(mk) {
-    if (!mk) return '目标';
+    if (!mk) return __L('Target');
     if (mk.cat === 'seed') return 'No.' + (mk.extra && mk.extra.korok_no ? mk.extra.korok_no : String(mk.id).replace(/\D/g, ''));
-    return mk.name || mk.en || '目标';
+    return mkName(mk) || __L('Target');
   }
 
   /* ---------- 状态诊断条（地址带 ?dbg=1 才出现，平时零开销） ---------- */
@@ -1277,15 +1353,15 @@ const LIVE = (() => {
     const tracked = cardNav.id ? byId(cardNav.id) : null;
     const d = tracked ? distM(tracked) : (cur ? distM(cur) : Infinity);
     _dbgEl.textContent = [
-      '在线 ' + (L.online ? '√' : '×') + '  锁定 ' + (L.verified ? '√' : '×') +
-        '  掉线 ' + (offlineAt ? Math.round((Date.now() - offlineAt) / 1000) + 's' : '0'),
-      '模式 ' + (mode ? mode.cat : '单点导航') +
-        '  跟踪 ' + (tracked ? mkLabel(tracked) : '-') + '  ' + (isFinite(d) ? Math.round(d) + 'm' : '?'),
-      '到达 ' + (cardNav.arrived ? '√' : '×') +
-        '  完成 ' + (tracked && map._mkDone(tracked) ? '√' : '×') +
-        '  卡 ' + (cardNav.autoId ? 'auto' : '-'),
-      '本页已记完成 ' + (mode && mode.done ? mode.done.size : 0) +
-        '  剩余未收集 ' + (mode ? collectPool(mode.cat).length : '-'),
+      'online ' + (L.online ? '√' : '×') + '  locked ' + (L.verified ? '√' : '×') +
+        '  offline ' + (offlineAt ? Math.round((Date.now() - offlineAt) / 1000) + 's' : '0'),
+      'mode ' + (mode ? mode.cat : 'single-point nav') +
+        '  tracking ' + (tracked ? mkLabel(tracked) : '-') + '  ' + (isFinite(d) ? Math.round(d) + 'm' : '?'),
+      'arrived ' + (cardNav.arrived ? '√' : '×') +
+        '  done ' + (tracked && map._mkDone(tracked) ? '√' : '×') +
+        '  card ' + (cardNav.autoId ? 'auto' : '-'),
+      'done on page ' + (mode && mode.done ? mode.done.size : 0) +
+        '  remaining ' + (mode ? collectPool(mode.cat).length : '-'),
     ].join('\n');
   }
 
@@ -1360,7 +1436,7 @@ const LIVE = (() => {
         return {
           id: 'chest:' + e.code,
           code: e.code,
-          name: it.contentCn || it.en || it.content || '宝箱',
+          name: it.contentCn || it.en || it.content || __L('Chest'),
           en: it.en || '',
           px: [e.pt[0], e.pt[1]],
           cat: 'chest',
@@ -1379,13 +1455,13 @@ const LIVE = (() => {
       body: JSON.stringify({ name: mk.name || mk.en || '', x: rp.x, y: rp.y, type: rp.voiceType || mk.cat || '' }),
     }).then(r => r.json()).then(() => {
       if (toastTxt) UI.toast(toastTxt);
-    }).catch(() => { if (toastTxt) UI.toast('导航设置失败'); });
+    }).catch(() => { if (toastTxt) UI.toast(__L('Failed to set navigation')); });
   }
   function startCollectMode(cat, mk) {
-    if (!map.live.online) { UI.toast('服务未连接，无法开启收集模式'); return; }
+    if (!map.live.online) { UI.toast(__L('Not connected; cannot start collect mode')); return; }
     if (mode) stopCollectMode();
     const pool = collectPool(cat);
-    if (!pool.length) { UI.toast('🎉 ' + (CAT_CN[cat] || cat) + '已全部收集完成'); return; }
+    if (!pool.length) { UI.toast('🎉 ' + __L('All collected:') + ' ' + catLabel(cat)); return; }
     const near = nearestIn(pool);
     let first = null;
     if ((cat === 'seed' || cat === 'chest') && mk && !isItemDone(mk)) first = mk;  // 克洛格 / 宝箱：点哪个导航哪个
@@ -1400,7 +1476,7 @@ const LIVE = (() => {
     };
     navTgt = null;   // 进入收集模式：手动导航目标让位于自动队列
     curId = first.id;
-    UI.toast('🧭 收集模式开启 · 目标：' + mkLabel(first) + '（剩余 ' + pool.length + ' 个）');
+    UI.toast('🧭 ' + __L('Collect mode on') + ' · ' + __L('Target:') + ' ' + mkLabel(first) + ' (' + __L('remaining') + ' ' + pool.length + ')');
     postTarget(first, '');
     feedVoice('start_auto', first);
     navFollow(first);    // 卡片伴随切到这颗（呀哈哈且在 50m 内会立即弹）
@@ -1508,7 +1584,7 @@ const LIVE = (() => {
     if (!mode) return;
     const pool = collectPool(mode.cat);
     if (!pool.length) {                                          // 该类别全部收集完成
-      UI.toast('🎉 ' + (CAT_CN[mode.cat] || mode.cat) + '已全部收集完成');
+      UI.toast('🎉 ' + __L('All collected:') + ' ' + catLabel(mode.cat));
       feedVoice('all_done');
       fetch(LIVE_API + '/target', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1526,7 +1602,7 @@ const LIVE = (() => {
     postTarget(next, '');
     feedVoice('next_target', next);
     if (wasDone) {
-      UI.toast('已收集：' + mkLabel(prev) + ' · 前往下一个：' + mkLabel(next) +
+      UI.toast(__L('Collected:') + ' ' + mkLabel(prev) + ' · ' + __L('Next:') + ' ' + mkLabel(next) +
         (isFinite(d) ? ' · ' + Math.round(d) + 'm' : ''));
     }
     if (mode.cat === 'seed') {
@@ -1535,7 +1611,7 @@ const LIVE = (() => {
       navFollow(next);          // 卡片伴随切到新目标：≤50m 立刻弹，>50m 保持收起
     } else if (d <= ARRIVE_M_MEM) {
       mode.arrivedMem = true;
-      UI.toast('已到达：' + mkLabel(next) + ' · 收集后自动前往下一个');
+      UI.toast(__L('Arrived:') + ' ' + mkLabel(next) + ' · ' + __L('after collecting, next target is automatic'));
     }
     renderCollectBar();
     map.draw();
@@ -1591,7 +1667,7 @@ const LIVE = (() => {
     // 3) 回忆 / 宝箱：到达提示（呀哈哈的弹收卡已在 tickCard 里）
     if (!SEED) {
       if (d <= ARRIVE_M_MEM) {
-        if (!mode.arrivedMem) { mode.arrivedMem = true; UI.toast('已到达：' + mkLabel(cur) + ' · 收集后自动前往下一个'); }
+        if (!mode.arrivedMem) { mode.arrivedMem = true; UI.toast(__L('Arrived:') + ' ' + mkLabel(cur) + ' · ' + __L('after collecting, next target is automatic')); }
       } else if (d > ARRIVE_M_MEM * 1.5) {
         mode.arrivedMem = false;
       }
@@ -1604,14 +1680,14 @@ const LIVE = (() => {
     if (!bar) return;
     if (!mode) { bar.classList.add('hidden'); return; }
     bar.classList.remove('hidden');
-    document.getElementById('collectBarCat').textContent = CAT_CN[mode.cat] || mode.cat;
+    document.getElementById('collectBarCat').textContent = catLabel(mode.cat);
     const [d, t] = collectCounts(mode.cat);
-    document.getElementById('collectBarProg').textContent = '已收集 ' + d + '/' + t;
+    document.getElementById('collectBarProg').textContent = __L('Collected') + ' ' + d + '/' + t;
     const curEl = document.getElementById('collectBarCur');
     bar.classList.remove('arrived', 'paused');
     if (!map.live.online) {
       bar.classList.add('paused');
-      curEl.textContent = '离线暂停中…（恢复连接后继续）';
+      curEl.textContent = __L('Offline, paused… (continues when reconnected)');
     } else {
       const cur = byId(curId);
       const dm = cur ? distM(cur) : Infinity;
@@ -1619,9 +1695,9 @@ const LIVE = (() => {
       const arrived = (mode.cat === 'seed') ? (cardNav.id === curId && cardNav.arrived) : !!mode.arrivedMem;
       if (arrived && cur && !map._mkDone(cur)) {
         bar.classList.add('arrived');
-        curEl.textContent = (mode.cat === 'seed' ? '已到达 50m 内 · 收集后自动续导' : '已到达 · 收集后自动前往下一个') + dt;
+        curEl.textContent = (mode.cat === 'seed' ? __L('Within 50 m · auto-continues after collecting') : __L('Arrived · next target is automatic after collecting')) + dt;
       } else {
-        curEl.textContent = cur ? '目标：' + mkLabel(cur) + dt : '正在定位目标…';
+        curEl.textContent = cur ? __L('Target:') + ' ' + mkLabel(cur) + dt : __L('Locating target…');
       }
     }
     if (UI && UI.syncCollectBtn) UI.syncCollectBtn();
@@ -1636,7 +1712,7 @@ const LIVE = (() => {
     mirrorShown = true;
     el.classList.remove('hidden');
     b.classList.add('on');
-    if (!lastLanUrl) UI.toast('未检测到本地定位服务，请先启动定位程序');
+    if (!lastLanUrl) UI.toast(__L('Locator service not detected; start the locator first'));
   }
   function hideMirror() {
     mirrorShown = false;
@@ -1664,13 +1740,13 @@ const LIVE = (() => {
   }
   function copyMirrorUrl() {
     const input = document.getElementById('mirrorUrl');
-    if (!input || !input.value) { UI.toast('暂无可复制的链接'); return; }
+    if (!input || !input.value) { UI.toast(__L('No link to copy yet')); return; }
     input.focus();
     input.select();
     input.setSelectionRange(0, 99999);
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    UI.toast(ok ? '链接已复制 · 手机需与电脑在同一 WiFi' : '复制失败，请长按选择复制');
+    UI.toast(ok ? __L('Link copied · phone and PC must be on the same Wi-Fi') : __L('Copy failed; long-press to select and copy'));
   }
 
   /* ---------- 清除移动轨迹（V1.7.2 设置面板「清除」按钮） ---------- */

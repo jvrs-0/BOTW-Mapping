@@ -14,8 +14,8 @@
   function applySideCollapsed(c) {
     sidebar.classList.toggle('collapsed', c);
     document.body.classList.toggle('sidebar-collapsed', c);
-    sideCollapseBtn.textContent = c ? T('side.expand', '展开 ›') : '‹ ' + T('side.foldShort', '收起');
-    sideCollapseBtn.title = c ? T('side.expandTitle', '展开侧栏') : T('side.collapse', '收起侧栏');
+    sideCollapseBtn.textContent = c ? T('side.expand', 'Expand ›') : '‹ ' + T('side.foldShort', 'Fold');
+    sideCollapseBtn.title = c ? T('side.expandTitle', 'Expand sidebar') : T('side.collapse', 'Collapse sidebar');
   }
   applySideCollapsed(sideCollapsed);
 
@@ -47,8 +47,8 @@
     sideMask.classList.toggle('hidden', !open);
     document.body.classList.toggle('mobile-sidebar-open', open);
     if (window.innerWidth <= 760) {
-      sideCollapseBtn.textContent = open ? '‹ ' + T('side.foldShort', '收起') : T('side.expand', '展开 ›');
-      sideCollapseBtn.title = open ? T('side.collapse', '收起侧栏') : T('side.expandTitle', '展开侧栏');
+      sideCollapseBtn.textContent = open ? '‹ ' + T('side.foldShort', 'Fold') : T('side.expand', 'Expand ›');
+      sideCollapseBtn.title = open ? T('side.collapse', 'Collapse sidebar') : T('side.expandTitle', 'Expand sidebar');
     }
   }
   window.closeMobileSidebar = function () {
@@ -102,10 +102,7 @@
 
   // 提示
   setTimeout(() => {
-    const _isEn = window.I18N && window.I18N.getLang() === 'en';
-    UI.toast(_isEn
-      ? __L('Click a marker for details · Tick layers to show several at once · Progress is saved automatically')
-      : '点击标注查看详情 · 勾选图层可多选同显 · 完成度自动保存');
+    UI.toast(__L('Click a marker for details · Tick layers to show several at once · Progress is saved automatically'));
   }, 600);
 
   // URL 调试参数：?z=<放大倍数>&cx=<地图X归一化0-1>&cy=<地图Y归一化0-1>（仅带 z 时生效，便于分级验证）
