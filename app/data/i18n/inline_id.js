@@ -165,5 +165,11 @@ window.BOTW_INL_ID = Object.assign(window.BOTW_INL_ID || {}, {
  "Fixed canvas rendering error for completed quests": "Memperbaiki error render canvas untuk quest yang sudah selesai",
  "Added cross-device sync for manual completion marks": "Menambahkan sinkronisasi lintas perangkat untuk tanda selesai manual",
  "Real-time sync across overlay, browser, tablet, and mobile": "Sinkronisasi real-time antara overlay, browser, tablet, dan HP",
- "Improved settings popup placement and added manual mark profile management": "Memperbaiki posisi popup pengaturan dan menambah pengelolaan profil tanda manual"
+ "Improved settings popup placement and added manual mark profile management": "Memperbaiki posisi popup pengaturan dan menambah pengelolaan profil tanda manual",
+ "Plants": "Tumbuhan",
+ "Mushrooms": "Jamur",
+ "Fruits": "Buah",
+ "Insects": "Serangga",
+ "Fish": "Ikan",
+ "Minerals": "Mineral"
 });
