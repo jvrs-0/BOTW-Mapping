@@ -6,6 +6,18 @@
  * 上一下一导航 / 复制 / 拖动 / 空白与 Esc 关闭 / hover 预览态机。
  * 对外：window.QuestCard
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "Quest not found: ": "Quest tidak ditemukan: ",
+  "Unlock ": "Buka ",
+  "Blessing": "Berkah"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function (global) {
   'use strict';
 
@@ -216,6 +228,15 @@
     '沙地靴（Sand Boots）': 'Sand Boots',
     '雪地靴': 'Snow Boots',
     '克洛格面具（Korok Mask）': 'Korok Mask',
+    '克洛格的面具（Korok Mask）': 'Korok Mask',
+    '魔吉拉的面具（Majora\'s Mask）': "Majora's Mask",
+    '米多娜的王冠（Midna\'s Helmet）': "Midna's Helmet",
+    '罗维奥的头巾（Ravio\'s Hood）': "Ravio's Hood",
+    '藏特头盔（Zant\'s Helmet）': "Zant's Helmet",
+    '蓝色大虾衬衫（Island Lobster Shirt）': 'Island Lobster Shirt',
+    '幻影头盔 + 幻影铠甲 + 幻影护胫': 'Phantom Helmet + Armor + Greaves',
+    '汀空的头巾 + 汀空的衣服 + 汀空的裤子（汀空套装）': "Tingle's Hood + Shirt + Tights",
+    '幻影盖侬头盔 + 幻影盖侬铠甲 + 幻影盖侬胫甲': 'Phantom Ganon Skull + Armor + Greaves',
     '魔吉拉面具（Majora\'s Mask）': "Majora's Mask",
     '米多娜头盔（Midna\'s Helmet）': "Midna's Helmet",
     '赞特头盔（Zant\'s Helmet）': "Zant's Helmet",
@@ -299,8 +320,8 @@
       var sname = m[1].trim() + '神庙';
       var extra = m[2].trim();
       var enShrine = translateLocation(sname);
-      var exText = extra === '（祝福神庙）' ? ' (Blessing)' : (extra ? ' ' + extra : '');
-      return 'Unlock ' + enShrine + exText;
+      var exText = extra === '（祝福神庙）' ? ' (' + __L('Blessing') + ')' : (extra ? ' ' + extra : '');
+      return __L('Unlock ') + enShrine + exText;
     }
     return str;
   }
@@ -340,7 +361,7 @@
       var k = q, found = null;
       for (var i = 0; i < QUESTS.length; i++) { if (QUESTS[i].key === k) { found = QUESTS[i]; break; } }
       if (!found) {
-        if (typeof UI !== 'undefined' && UI.toast) UI.toast('未找到任务：' + k);
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast(__L('Quest not found: ') + k);
         return;
       }
       q = found;

@@ -14,6 +14,20 @@
  * 不做的事（相对 TOTK 简化）：不跨图层分段（BOTW 只有地表一层）、
  *   不做飞行动画的「先拉远再放大」两段（单次 fit 足够）。
  * ============================================================ */
+
+/* Pasangan Indonesia untuk teks tertanam di file ini (dibaca __L). Kunci yang sudah ada di inline_id.js tidak ditimpa. */
+(function () {
+  var D = {
+  "This quest has only 1 flow point; cannot draw a line": "Quest ini hanya punya 1 titik alur; garis tidak bisa digambar",
+  "This quest has no flow points": "Quest ini tidak punya titik alur",
+  "Quest line hidden": "Garis quest disembunyikan",
+  "Quest line shown (": "Garis quest ditampilkan (",
+  " flow points)": " titik alur)"
+  };
+  var T = window.BOTW_INL_ID = window.BOTW_INL_ID || {};
+  for (var k in D) if (T[k] === undefined) T[k] = D[k];
+})();
+
 (function () {
   'use strict';
 
@@ -162,7 +176,7 @@
     if (!q) return false;
     var pts = pointsOf(q);
     if (pts.length < 2) {
-      toast(pts.length === 1 ? '该任务只有 1 个流程点，无法连线' : '该任务没有流程点');
+      toast(pts.length === 1 ? __L('This quest has only 1 flow point; cannot draw a line') : __L('This quest has no flow points'));
       return false;
     }
     curKey = key;
@@ -177,8 +191,8 @@
   }
   function isOn(key) { return !!curKey && curKey === key; }
   function toggle(key) {
-    if (isOn(key)) { hide(); toast('已关闭任务连线'); return false; }
-    if (show(key)) toast('已显示任务连线（' + pointsOf(questOf(key)).length + ' 个流程点）');
+    if (isOn(key)) { hide(); toast(__L('Quest line hidden')); return false; }
+    if (show(key)) toast(__L('Quest line shown (') + pointsOf(questOf(key)).length + __L(' flow points)'));
     return true;
   }
   /* 当前连线任务被切走/数据变化时同步 */

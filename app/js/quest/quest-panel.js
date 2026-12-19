@@ -54,7 +54,7 @@
         var g1 = 0, g2 = 0, gc = 0;
         D.QUESTS.forEach(function (q) { if (q.dlc === '1') g1++; else if (q.dlc === '2') g2++; else if (q.dlc) gc++; });
         if (global.I18N && global.I18N.getLang() === 'en') {
-          row.title = 'DLC1: ' + g1 + ' · DLC2: ' + g2 + ' · Collab: ' + gc;
+          row.title = 'DLC1: ' + g1 + ' · DLC2: ' + g2 + ' · ' + __L('Collab') + ': ' + gc;
         } else {
           row.title = 'DLC1 ' + g1 + ' 项 · DLC2 ' + g2 + ' 项 · 联动 ' + gc + ' 项（联动任务无地图点，宝箱见「探索收集」组）';
         }
