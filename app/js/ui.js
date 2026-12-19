@@ -876,14 +876,12 @@ const UI = (() => {
       ver: 'v1.9.0',
       date: '2026-12-16',
       zh: [
-        '新增声之记忆 125 条（塞尔达日配原声 + 官方简中台词）',
-        '支持实机跑图接近自动共鸣播报、地图标点与一键导航',
-        '底栏新增独立声之记忆设置浮窗，PC 与手机双端适配'
+        '新增印尼语（界面与任务文本）',
+        '为安卓精简：移除声之记忆与存档修改器'
       ],
       en: [
-        'Added 125 Voice Memories (Japanese voice + official transcripts)',
-        'Added proximity auto-play, map pins, and one-tap live navigation',
-        'Added standalone Voice Memories settings panel for desktop & mobile'
+        'Added Bahasa Indonesia (UI and quest text)',
+        'Slimmed down for Android: removed Voice Memories and the save editor'
       ]
     },
     {
